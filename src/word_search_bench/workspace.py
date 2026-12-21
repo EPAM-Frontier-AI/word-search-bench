@@ -334,7 +334,18 @@ def commands(subs):
         "watch", help="Monitor all runs or selected run names (read only)"
     )
     p.add_argument("runs", nargs="*")
-    p.add_argument("--jobs", action="store_true", help="Include per-job progress")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--jobs", action="store_true", help="Include per-job progress")
+    mode.add_argument(
+        "--results",
+        action="store_true",
+        help="Live per-grid heatmap and latest trial scores",
+    )
+    p.add_argument(
+        "--effort",
+        choices=["none", "low", "medium", "high"],
+        help="Filter the results heatmap",
+    )
     p.add_argument("--once", action="store_true", help="Print a single snapshot")
     p = subs.add_parser("execute", help="run or resume a prepared selection (paid)")
     p.add_argument("run")
@@ -366,7 +377,16 @@ def dispatch(parser, args):
         if args.cmd == "watch":
             from .progress import watch
 
-            return watch(ROOT, args.runs, args.jobs, args.once)
+            if args.effort and not args.results:
+                parser.error("--effort requires --results")
+            return watch(
+                ROOT,
+                args.runs,
+                args.jobs,
+                args.once,
+                results=args.results,
+                effort=args.effort,
+            )
         if args.cmd == "browse":
             from .browser import browse
 

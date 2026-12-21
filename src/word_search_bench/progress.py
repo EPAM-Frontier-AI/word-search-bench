@@ -3,13 +3,16 @@
 import fcntl
 import json
 import time
+from collections import defaultdict
 from dataclasses import dataclass
+from statistics import mean
 
 from rich.console import Console, Group
 from rich.live import Live
 from rich.table import Table
 from rich.text import Text
 
+from .browser import load_result
 from .workspace import read, trials
 
 
@@ -161,10 +164,139 @@ def display(root, names, detail):
     )
 
 
-def watch(root, names, detail, once):
+def heat_cell(puzzles, expected):
+    if not puzzles:
+        return Text("·", style="dim")
+    score = mean(mean(repeats) for repeats in puzzles.values())
+    partial = sum(map(len, puzzles.values())) < expected
+    color = (
+        "bright_green"
+        if score >= 0.9
+        else "green"
+        if score >= 0.75
+        else "yellow"
+        if score >= 0.5
+        else "dark_orange"
+        if score >= 0.25
+        else "red"
+    )
+    return Text(f"{score * 100:.0f}" + ("*" if partial else ""), style=color)
+
+
+def results_frame(root, effort=None):
+    manifest = read(root / "run.json")
+    groups = defaultdict(list)
+    recent = []
+    overall = Progress(0)
+    for name in manifest["jobs"]:
+        folder = root / name
+        meta = read(folder / "job.json")
+        if effort and meta["effort"] != effort:
+            continue
+        task = meta["task"]
+        label = (
+            meta["model"]["id"].split("/")[-1]
+            if manifest.get("imported")
+            else name.split(".")[0]
+        )
+        label += f"/{meta['effort'][0].upper()}"
+        grids = [tuple(g) for g in task["grids"]]
+        expected = task["trials"] * task["repetitions"]
+        total = expected * len(grids)
+        overall.total += total
+        panels = defaultdict(lambda: defaultdict(list))
+        scored = 0
+        for path, out in trials(folder):
+            if not out.exists():
+                continue
+            result = load_result(out)
+            overall.add(result)
+            if result["status"] == "pending":
+                continue
+            case = read(path / "input.json")
+            grid = case["rows"], case["cols"]
+            value = result.get("points")
+            if value is not None:
+                panels[grid][path].append(value)
+                scored += 1
+            status = result.get("outcome", result["status"])
+            stamp = result.get("finished") or result.get("time", "")
+            recent.append(
+                (
+                    stamp,
+                    f"{label} {grid[0]}×{grid[1]} "
+                    + (f"{value:.1%}" if result["status"] == "ok" else status),
+                )
+            )
+        cells = [heat_cell(panels[g], expected) for g in grids]
+        groups[name.rsplit(".", 1)[-1]].append((label, task, scored, total, cells))
+    if not groups:
+        raise ValueError(f"No matching jobs in {root.name}")
+    state = (
+        "done"
+        if overall.finished == overall.total
+        else "running"
+        if locked(root / "lock")
+        else "idle"
+    )
+    blocks = [
+        Text(
+            f"{root.name} · {state} · {overall.finished}/{overall.total} finished · {overall.invalid} invalid · {overall.errors} errors · ${overall.cost:.3f}"
+            + (" + ?" if overall.unknown else ""),
+            style="bold",
+        )
+    ]
+    for profile, rows in groups.items():
+        task = rows[0][1]
+        metric = "F1" if task["type"] == "word_search" else "exact"
+        table = Table(
+            f"{profile} {metric}%" if len(groups) > 1 else f"Model / {metric}%",
+            "Scored",
+            *(f"{r}×{c}" for r, c in task["grids"]),
+            padding=0,
+            show_edge=False,
+        )
+        for column in table.columns[1:]:
+            column.justify = "right"
+        for model, _, scored, total, cells in rows:
+            table.add_row(Text(model), f"{scored}/{total}", *cells)
+        blocks.append(table)
+    blocks.append(
+        Text(
+            "* partial mean   · no score   invalid = 0   provider errors excluded",
+            style="dim",
+        )
+    )
+    if recent:
+        blocks.append(
+            Text(
+                "Latest: "
+                + "  |  ".join(msg for _, msg in sorted(recent, reverse=True)[:2])
+            )
+        )
+    return Group(*blocks)
+
+
+def watch(root, names, detail, once, *, results=False, effort=None):
     console = Console()
+    if results:
+        if not names:
+            candidates = sorted(
+                root.glob("*/run.json"), key=lambda p: read(p)["created"], reverse=True
+            )
+            names = [
+                p.parent.name for p in candidates if locked(p.parent / "lock")
+            ] or [p.parent.name for p in candidates[:1]]
+        if not names:
+            raise ValueError("No prepared runs")
+        folders = {p.parent.name: p.parent for p in root.glob("*/run.json")}
+        for name in names:
+            if name not in folders:
+                raise ValueError(f"Unknown run: {name}")
 
     def frame():
+        if results:
+            return Group(*(results_frame(folders[name], effort) for name in names))
         return display(root, names, detail)
 
     if once or not console.is_terminal:

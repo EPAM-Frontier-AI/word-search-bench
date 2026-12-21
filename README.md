@@ -25,7 +25,8 @@ Use an ensemble like `search-pilot` or a single job like `flash1214:medium:searc
 
 ```sh
 uv run word-eval watch           # Live progress and spend across runs (Ctrl+C to exit)
-uv run word-eval watch demo --jobs  # Per-job breakdown; add --once for a snapshot
+uv run word-eval watch demo --results  # Live grid scores (* = partial); add --effort high to filter
+uv run word-eval watch demo --jobs     # Per-job progress; add --once for a snapshot
 uv run word-eval browse          # List runs
 uv run word-eval browse demo     # Inspect a running or completed evaluation
 ```

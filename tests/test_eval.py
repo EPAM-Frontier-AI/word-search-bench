@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from word_search_bench.evaluation import Job, cases, score
-from word_search_bench.progress import library, study
+from word_search_bench.progress import heat_cell, library, study
 from word_search_bench.workspace import save
 
 
@@ -56,6 +56,12 @@ class EvalTests(unittest.TestCase):
         self.assertEqual(result["score"], 0.5)
         self.assertEqual(result["precision"], 1 / 3)
         self.assertEqual(result["missed"], ["VENT"])
+
+    def test_rolling_scores(self):
+        self.assertEqual(heat_cell({}, 4).plain, "·")
+        self.assertEqual(heat_cell({"first": [0]}, 4).plain, "0*")
+        self.assertEqual(heat_cell({"first": [1, 1], "second": [0]}, 4).plain, "50*")
+        self.assertEqual(heat_cell({"first": [1, 1], "second": [0, 1]}, 4).plain, "75")
 
     def test_progress_and_billing(self):
         with TemporaryDirectory() as tmp:
