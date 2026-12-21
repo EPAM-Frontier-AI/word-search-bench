@@ -155,6 +155,8 @@ def view(config, events, efforts, detail):
             padding=0,
         )
         ranks = []
+        incomplete = []
+        expected = n * sum(len(config[t]) for t in tasks)
         for model in config["models"]:
             rows = by_model[model, effort]
             if not rows:
@@ -167,6 +169,13 @@ def view(config, events, efforts, detail):
                 boot = np.mean([estimates[model, effort, t][1] for t in tasks], axis=0)
                 estimates[model, effort, "all"] = (value, boot)
                 ci = interval(boot)
+            else:
+                failed = sum(r["status"] == "error" for r in rows)
+                incomplete.append(
+                    Text(
+                        f"– {model.split('/')[-1]}: {len(rows) - failed}/{expected} scored, {expected - len(rows)} outstanding, {failed} provider errors"
+                    )
+                )
             usage = [r.get("usage", {}) for r in rows]
             reasoning = [
                 (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
@@ -190,6 +199,7 @@ def view(config, events, efforts, detail):
         for value, name, *rest in sorted(ranks, reverse=True):
             board.add_row(name, f"{100 * value:.1f}" if value >= 0 else "–", *rest)
         blocks.append(board)
+        blocks.extend(incomplete)
     if len(efforts) == 2:
         delta = Table(
             "Model", "High − medium (pp)", "Paired 95% CI", title="Reasoning gain"

@@ -6,6 +6,7 @@ import math
 import os
 import secrets
 import shutil
+import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
@@ -127,6 +128,8 @@ def execute(root, token, budget, workers):
                 spent += row["cost"] if row.get("cost") is not None else row["reserved"]
         if not todo:
             return
+        # Interleave jobs instead of sending every worker to one provider.
+        todo.sort(key=lambda t: (t[1].name, t[2].name))
         response = httpx.get("https://openrouter.ai/api/v1/models", timeout=30)
         response.raise_for_status()
         specs = {m["id"]: m for m in response.json()["data"]}
@@ -154,13 +157,28 @@ def execute(root, token, budget, workers):
                 raise ValueError(f"Modified request: {path}")
             start = {"started": now(), "reserved": amounts[key]}
             save(out, start | {"status": "pending"})
-            result = request(
-                client,
-                jobs[key].adapter(),
-                case,
-                path / "input.jpg",
-                saved_payload=payload,
-            )
+            rejections = []
+            for attempt in range(5):
+                result = request(
+                    client,
+                    jobs[key].adapter(),
+                    case,
+                    path / "input.jpg",
+                    saved_payload=payload,
+                )
+                if (
+                    result.get("http_status") != 429
+                    or result.get("cost")
+                    or attempt == 4
+                ):
+                    break
+                rejections.append(result)
+                save(out, start | {"status": "pending", "rejections": rejections})
+                time.sleep(
+                    max(10 * 2**attempt, result.get("retry_after", 0))
+                    + secrets.randbelow(6)
+                )
+            result["rejections"] = rejections
             save(
                 out,
                 start | result | {"finished": now(), "points": points(case, result)},
@@ -189,6 +207,8 @@ def execute(root, token, budget, workers):
                         break
                     pending[pool.submit(submit, key, path, out)] = amount
                     sent += 1
+                if not pending:
+                    break
                 for future in wait(pending, return_when=FIRST_COMPLETED)[0]:
                     reserved = pending.pop(future)
                     result = future.result()

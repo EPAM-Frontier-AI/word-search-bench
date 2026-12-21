@@ -83,9 +83,19 @@ class LibraryTests(unittest.TestCase):
                     ],
                 },
             )
+            rejected = httpx.Response(
+                429,
+                request=httpx.Request("POST", "https://example.com"),
+                headers={"retry-after": "30"},
+                json={"error": {"message": "rate limited"}},
+            )
+            post.side_effect = [rejected, post.return_value, post.return_value]
+            with patch("word_search_bench.workspace.time.sleep") as delay:
+                execute(root, "dummy-key", 2, 1)
+                self.assertGreaterEqual(delay.call_args.args[0], 30)
             execute(root, "dummy-key", 2, 1)
-            execute(root, "dummy-key", 2, 1)
-            self.assertEqual(post.call_count, 2)
+            self.assertEqual(post.call_count, 3)
+            self.assertEqual(read(inputs[0][1])["rejections"][0]["http_status"], 429)
             self.assertEqual(summary(folder)[:4], (1, "–", 2, 2))
             output = read(inputs[0][1])
             self.assertIn("raw_response", output)

@@ -62,6 +62,9 @@ def request(client, job, case, path, *, prices=None, saved_payload=None):
             result["http_status"] = response.status_code
         if response.is_error:
             result["http_status"] = response.status_code
+            delay = response.headers.get("retry-after", "")
+            if response.status_code == 429 and delay.isdecimal():
+                result["retry_after"] = int(delay)
             result["message"] = str(
                 response.json().get("error", {}).get("message", "")
             )[:240]
