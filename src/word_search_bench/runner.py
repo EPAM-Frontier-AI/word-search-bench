@@ -18,13 +18,12 @@ def now():
     return datetime.now(UTC).isoformat()
 
 
-def request(client, job, case, path, *, prices=None):
-    encoded = base64.b64encode(path.read_bytes()).decode()
+def make_payload(job, case, image_url, *, prices=None, detail=None):
     content = [
         {"type": "text", "text": case["prompt"]},
         {
             "type": "image_url",
-            "image_url": {"url": "data:image/jpeg;base64," + encoded},
+            "image_url": {"url": image_url},
         },
     ]
     payload = {
@@ -39,14 +38,28 @@ def request(client, job, case, path, *, prices=None):
             "require_parameters": True,
             "max_price": {"prompt": prices[0], "completion": prices[1]},
         }
-        if job.model.startswith("openai/"):
-            content[1]["image_url"]["detail"] = "original"
+        if detail is None and job.model.startswith("openai/"):
+            detail = "original"
+    if detail and detail != "default":
+        content[1]["image_url"]["detail"] = detail
+    return payload
+
+
+def request(client, job, case, path, *, prices=None, saved_payload=None):
+    encoded = base64.b64encode(path.read_bytes()).decode()
+    url = "data:image/jpeg;base64," + encoded
+    payload = saved_payload or make_payload(job, case, url, prices=prices)
+    if saved_payload:
+        payload["messages"][0]["content"][1]["image_url"]["url"] = url
     start = time.monotonic()
     result = {"cost": None}
     try:
         response = client.post(
             "https://openrouter.ai/api/v1/chat/completions", json=payload
         )
+        if saved_payload:
+            result["raw_response"] = response.text
+            result["http_status"] = response.status_code
         if response.is_error:
             result["http_status"] = response.status_code
             result["message"] = str(
@@ -153,8 +166,13 @@ def run(job, plans, key, output):
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    from . import workspace
+
+    parser = argparse.ArgumentParser(
+        description="Plan, run and compare vision evaluation jobs"
+    )
     subs = parser.add_subparsers(dest="cmd", required=True)
+    workspace.commands(subs)
     for cmd in ("validate", "run"):
         p = subs.add_parser(cmd)
         p.add_argument("job", type=Path)
@@ -167,6 +185,8 @@ def main():
     view.add_argument("--case", type=int)
     try:
         args = parser.parse_args()
+        if args.cmd not in {"view", "validate", "run"}:
+            return workspace.dispatch(parser, args)
         if args.cmd == "view":
             from .viewer import show
 

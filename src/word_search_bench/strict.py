@@ -80,7 +80,7 @@ def audit(grid, words, answers, lexicon):
 
 
 @lru_cache(maxsize=1)
-def vocabulary(language):
+def vocabulary(language, lengths=range(4, 8)):
     ranked = load_words(language)
     lexicon = frozenset(ranked)
     targets = set(load_words(language, targets=True))
@@ -92,27 +92,29 @@ def vocabulary(language):
             for w in spelling.read_text(encoding="utf8").split()
             if w.islower()
         )
-    pools = {n: [] for n in range(4, 8)}
-    for word in ranked[:40000]:
+    pools = {n: [] for n in lengths}
+    for word in ranked:
         if len(word) in pools and word in targets and not conflict(word, lexicon):
             pools[len(word)].append(word)
     return lexicon, pools
 
 
-def sample_words(rows, cols, pools, rng, cells_per_word):
-    count = max(1, round(rows * cols / cells_per_word))
+def sample_words(rows, cols, pools, rng, cells_per_word, count=None):
+    if count is None:
+        count = max(1, round(rows * cols / cells_per_word))
     bins = {
         n: words.copy() for n, words in pools.items() if n <= max(rows, cols) and words
     }
     if sum(map(len, bins.values())) < count:
         raise ValueError("Not enough distinct compatible words for this grid")
     # Mix lengths instead of letting the much larger four-letter pool dominate.
-    lengths = [4, 5, 6, 4, 5, 6, 4, 5, 6, 7]
     chosen = []
-    for i in range(count):
-        n = lengths[i % len(lengths)]
-        if n not in bins:
-            n = rng.choice(list(bins))
+    cycle = []
+    while len(chosen) < count:
+        if not cycle:
+            cycle = list(bins)
+            rng.shuffle(cycle)
+        n = cycle.pop()
         bucket = bins[n]
         chosen.append(bucket.pop(int(len(bucket) * rng.random() ** 2)))
         if not bucket:
@@ -121,12 +123,22 @@ def sample_words(rows, cols, pools, rng, cells_per_word):
     return chosen
 
 
-def generate(rows, cols, language, words, seed, *, cells_per_word=24):
+def generate(
+    rows,
+    cols,
+    language,
+    words,
+    seed,
+    *,
+    cells_per_word=24,
+    count=None,
+    lengths=range(4, 8),
+):
     rng = random.Random(f"{seed}:{rows}x{cols}" if words is None else seed)
     alphabet = ALPHABETS[language]
     if words is None:
-        lexicon, pools = vocabulary(language)
-        words = sample_words(rows, cols, pools, rng, cells_per_word)
+        lexicon, pools = vocabulary(language, tuple(lengths))
+        words = sample_words(rows, cols, pools, rng, cells_per_word, count)
     else:
         lexicon = set(load_words(language))
         lexicon.update(words)

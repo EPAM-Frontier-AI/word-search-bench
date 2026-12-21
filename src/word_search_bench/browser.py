@@ -1,0 +1,228 @@
+"""Read-only navigator for completed and in-progress runs."""
+
+import json
+from collections import defaultdict
+from statistics import mean
+from typing import NamedTuple
+
+import numpy as np
+from rich.console import Console
+from rich.table import Table
+
+from .workspace import read, trials
+
+
+class Summary(NamedTuple):
+    score: float | None
+    ci: str
+    done: int
+    total: int
+    bad: int
+    cost: float
+    unknown: bool
+    tokens: int
+    elapsed: float
+
+
+def summary(folder):
+    grouped = defaultdict(lambda: defaultdict(list))
+    cost = tokens = elapsed = done = bad = total = 0
+    unknown = False
+    for path, out in trials(folder):
+        total += 1
+        if not out.exists():
+            continue
+        result = read(out)
+        if result["status"] == "pending":
+            continue
+        done += 1
+        bad += result["status"] != "ok"
+        unknown |= result.get("cost") is None
+        cost += result.get("cost") or 0
+        tokens += result.get("usage", {}).get("total_tokens", 0)
+        elapsed += result.get("seconds", 0)
+        if result.get("points") is None:
+            continue
+        case = read(path / "input.json")
+        grouped[case["rows"], case["cols"]][path].append(result["points"])
+    score, ci = None, "–"
+    if sum(len(v) for g in grouped.values() for v in g.values()) == total:
+        # Average repetitions per puzzle before sampling independent trials.
+        panels = [[mean(v) for v in g.values()] for g in grouped.values()]
+        score = mean(map(mean, panels))
+        if min(map(len, panels)) > 1:
+            rng = np.random.default_rng(42)
+            draws = [rng.choice(p, (10000, len(p))).mean(axis=1) for p in panels]
+            lo, hi = np.percentile(np.mean(draws, axis=0), [2.5, 97.5])
+            ci = f"{lo:.1%}–{hi:.1%}"
+    return Summary(score, ci, done, total, bad, cost, unknown, tokens, elapsed)
+
+
+def board(console, root):
+    comparing = isinstance(root, list)
+    groups = defaultdict(list)
+    for run in root if comparing else [root]:
+        manifest = read(run / "run.json")
+        cost = tokens = completed = planned = 0
+        unknown = False
+        for name in manifest["jobs"]:
+            folder = run / name
+            meta = read(folder / "job.json")
+            settings = {
+                k: v
+                for k, v in meta["task"].items()
+                if v is not None and k not in ("trials", "repetitions")
+            }
+            result = summary(folder)
+            groups[json.dumps(settings, sort_keys=True)].append((folder, meta, result))
+            completed += result.done
+            planned += result.total
+            cost += result.cost
+            unknown |= result.unknown
+            tokens += result.tokens
+        status = "snapshot" if manifest.get("imported") else "run"
+        console.print(
+            f"{run.name} ({status}) · {completed}/{planned} · ${cost:.4f}"
+            + (" + unknown" if unknown else "")
+            + f" · {tokens:,} tokens",
+            markup=False,
+        )
+    choices = []
+    for profile, items in groups.items():
+        settings = json.loads(profile)
+        kind = settings.pop("type")
+        grids = " ".join(f"{r}×{c}" for r, c in settings.pop("grids"))
+        language = settings.pop("language")
+        label = ", ".join(f"{k}={v}" for k, v in settings.items())
+        metric = "F1" if kind == "word_search" else "exact"
+        table = Table(
+            "#",
+            "Model",
+            "Effort",
+            "Done",
+            metric,
+            "95% CI",
+            "Bad",
+            "USD",
+            "Tokens",
+            "API s",
+            title=f"{kind} · {language} · {grids} {label}",
+            padding=0,
+        )
+        for path, meta, result in sorted(
+            items, key=lambda x: -1 if x[2].score is None else x[2].score, reverse=True
+        ):
+            choices.append(path)
+            table.add_row(
+                str(len(choices)),
+                (path.parent.name + " / " if comparing else "")
+                + meta["model"]["id"].split("/")[-1],
+                meta["effort"],
+                f"{result.done}/{result.total}",
+                "–" if result.score is None else f"{result.score:.1%}",
+                result.ci,
+                str(result.bad),
+                f"{result.cost:.5f}" + (" + ?" if result.unknown else ""),
+                str(result.tokens),
+                f"{result.elapsed:.1f}",
+            )
+        console.print(table)
+    return choices
+
+
+def detail(console, folder):
+    meta = read(folder / "job.json")
+    console.print_json(data=meta)
+    table = Table(
+        "#", "Grid", "Trial seed", "Repeat", "Status", "Score", "USD", "API s"
+    )
+    choices = list(trials(folder))
+    panels = defaultdict(lambda: defaultdict(list))
+    for i, (path, out) in enumerate(choices, 1):
+        case = read(path / "input.json") if (path / "input.json").exists() else None
+        result = read(out) if out.exists() else {}
+        if case and result.get("points") is not None:
+            panels[case["rows"], case["cols"]][path].append(result["points"])
+        table.add_row(
+            str(i),
+            f"{case['rows']}×{case['cols']}" if case else "–",
+            str(case["seed"]) if case else "–",
+            out.stem.split("-")[-1],
+            result.get("status", "–"),
+            f"{result['points']:.1%}" if result.get("points") is not None else "–",
+            str(result.get("cost", "–")),
+            f"{result['seconds']:.1f}" if "seconds" in result else "–",
+        )
+    breakdown = Table("Grid", "Complete puzzles", "Mean", "SD", "Sample variance")
+    for r, c in meta["task"]["grids"]:
+        scores = [
+            mean(v)
+            for v in panels[r, c].values()
+            if len(v) == meta["task"]["repetitions"]
+        ]
+        breakdown.add_row(
+            f"{r}×{c}",
+            str(len(scores)),
+            f"{mean(scores):.1%}" if scores else "–",
+            f"{np.std(scores, ddof=1):.1%}" if len(scores) > 1 else "–",
+            f"{np.var(scores, ddof=1):.4f}" if len(scores) > 1 else "–",
+        )
+    console.print(breakdown)
+    console.print(table)
+    return choices
+
+
+def browse(root, name, plain):
+    console = Console()
+    stack = []
+    if name:
+        from .workspace import directory
+
+        stack.append(
+            [directory(s) for s in name] if len(name) > 1 else directory(name[0])
+        )
+    while True:
+        if not stack:
+            choices = sorted(
+                (p.parent for p in root.glob("*/run.json")),
+                key=lambda p: read(p / "run.json")["created"],
+                reverse=True,
+            )
+            table = Table("#", "Run", "Selection", "Jobs", "Created (UTC)")
+            for i, path in enumerate(choices, 1):
+                info = read(path / "run.json")
+                table.add_row(
+                    str(i),
+                    path.name,
+                    info["selector"],
+                    str(len(info["jobs"])),
+                    info["created"][:19],
+                )
+            console.print(table)
+        elif len(stack) == 1:
+            choices = board(console, stack[-1])
+        elif len(stack) == 2:
+            choices = detail(console, stack[-1])
+        else:
+            path, out = stack[-1]
+            choices = []
+            console.print(str(path.resolve()), markup=False)
+            for p in (path / "input.json", out):
+                if p.exists():
+                    data = read(p)
+                    data.pop("raw_response", None)
+                    console.print_json(data=data)
+        if plain or not console.is_terminal:
+            return
+        try:
+            cmd = console.input(
+                "Number to open · Enter refresh · b back · q quit > "
+            ).strip()
+        except EOFError, KeyboardInterrupt:
+            return
+        if cmd == "q":
+            return
+        if cmd == "b" and stack:
+            stack.pop()
+        elif cmd.isdecimal() and 1 <= int(cmd) <= len(choices):
+            stack.append(choices[int(cmd) - 1])

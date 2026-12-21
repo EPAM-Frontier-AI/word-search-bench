@@ -1,0 +1,100 @@
+import json
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+import httpx
+from PIL import Image
+
+from word_search_bench.browser import summary
+from word_search_bench.catalog import Catalog
+from word_search_bench.workspace import execute, prepare, read, trials
+
+
+class LibraryTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog = Catalog.model_validate_json(
+            Path("jobs/catalog.json").read_text()
+        )
+
+    def test_selectors(self):
+        self.assertEqual(len(self.catalog.resolve("combined")), 18)
+        self.catalog.ensembles["duplicate"] = ["counting", "counting"]
+        self.assertEqual(len(self.catalog.resolve("duplicate")), 16)
+        self.catalog.ensembles["bad"] = ["bad"]
+        with self.assertRaises(ValueError):
+            self.catalog.resolve("bad")
+        with self.assertRaises(ValueError):
+            self.catalog.resolve("missing:high:search")
+
+    def test_length_and_count(self):
+        import random
+
+        from word_search_bench.strict import sample_words
+
+        pool = {6: ["OXYGEN", "PENCIL"], 7: ["INQUIRY"]}
+        chosen = sample_words(15, 15, pool, random.Random(2), 24, 3)
+        self.assertEqual(set(map(len, chosen)), {6, 7})
+        with self.assertRaises(ValueError):
+            sample_words(5, 5, pool, random.Random(2), 24, 2)
+
+    @patch(
+        "word_search_bench.workspace.render", return_value=Image.new("RGB", (512, 384))
+    )
+    @patch("word_search_bench.workspace.httpx.get")
+    @patch("word_search_bench.runner.httpx.Client.post")
+    def test_prepare_execute_resume(self, post, get, render):
+        task = self.catalog.tasks["frequency"]
+        task.grids = [(5, 6)]
+        task.trials = 1
+        task.repetitions = 2
+        selector = "flash:high:frequency"
+        jobs = self.catalog.resolve(selector)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "trial"
+            prepare(jobs, root, selector)
+            post.assert_not_called()
+            folder = root / "flash.high.frequency"
+            inputs = list(trials(folder))
+            self.assertEqual(len(inputs), 2)
+            self.assertEqual(inputs[0][0], inputs[1][0])
+            path = inputs[0][0]
+            truth = read(path / "input.json")["truth"]
+            get.return_value.json.return_value = {
+                "data": [
+                    {
+                        "id": jobs[selector].model.id,
+                        "architecture": {"input_modalities": ["image"]},
+                        "context_length": 1000000,
+                    }
+                ]
+            }
+            post.return_value = httpx.Response(
+                200,
+                request=httpx.Request("POST", "https://example.com"),
+                json={
+                    "usage": {"cost": 0.003, "total_tokens": 21},
+                    "choices": [
+                        {
+                            "message": {"content": json.dumps({"frequency": truth})},
+                            "finish_reason": "stop",
+                        }
+                    ],
+                },
+            )
+            execute(root, "dummy-key", 2, 1)
+            execute(root, "dummy-key", 2, 1)
+            self.assertEqual(post.call_count, 2)
+            self.assertEqual(summary(folder)[:4], (1, "–", 2, 2))
+            output = read(inputs[0][1])
+            self.assertIn("raw_response", output)
+            self.assertNotIn("dummy-key", str(output))
+            self.assertEqual(
+                set(post.call_args.kwargs["json"]),
+                {"model", "reasoning", "messages", "provider"},
+            )
+            with self.assertRaises(FileExistsError):
+                prepare(jobs, root, selector)
+            with self.assertRaises(ValueError):
+                execute(root, "dummy-key", 3, 1)

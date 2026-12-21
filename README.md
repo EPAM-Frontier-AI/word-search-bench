@@ -17,7 +17,25 @@ uv run word-search-bench render russian.jpg --language ru --seed 17
 
 - `--grid` reads a rectangular UTF-8 text file, one row per line, ignoring whitespace. Case and accents are preserved. For example, `printf 'CAT\nAPE\nTEN\n' > grid.txt`.
 - `--size ROWS COLS` defaults to 18 × 20 for fill and puzzle modes. Cells are square before perspective projection; unmatched proportions leave margins. `--width` preserves the 4:3 photo, defaults to 4096 and supports 64–8192 pixels subject to a 10-pixel cell minimum. Higher resolutions redraw the ink but upscale the original paper.
-- `--language en|fr|ru` places supplied words or samples one target per 24 grid cells (rounded, minimum one). Words may cross and run in any of eight directions. If placement fails, change the seed or increase the grid. A sibling JSON file records the grid, targets and intended start/end coordinates (one-based row, column). Automatic selection mixes 4–7 letter words from the 100,000-word target list that rank in the top 40,000 and pass strict exclusion. When installed, `/usr/share/dict/american-english` filters out names and abbreviations by requiring a lowercase spelling.
+- `--language en|fr|ru` places supplied words or samples one target per 24 grid cells (rounded, minimum one). Words may cross and run in any of eight directions. If placement fails, change the seed or increase the grid. A sibling JSON file records the grid, targets and intended start/end coordinates (one-based row, column). Automatic selection mixes 4–7 letter words from the 100,000-word target list that pass strict exclusion. When installed, `/usr/share/dict/american-english` filters out names and abbreviations by requiring a lowercase spelling.
+
+## Job library
+
+Use `jobs/catalog.json` to define named models, tasks and ensembles. A job is `model:effort:task`. Ensembles can contain job IDs, other ensemble names, or matrices; duplicate IDs run once. Each task explicitly sets the grids, language and number of independent `trials` per grid. `repetitions` makes multiple requests for the **same** puzzle. Word search requires `word_lengths` (eligible lengths, minimum four) and either `word_count` or `cells_per_word`. Infeasible puzzles fail during preparation, before inference.
+
+```sh
+uv run word-eval plan combined
+uv run word-eval prepare flash1214:medium:search trial-01
+uv run word-eval browse trial-01
+# Paid, separate USD budget for this run. Repeat to resume unsent trials.
+uv run word-eval execute trial-01 --env .env --budget 5 --workers 2
+```
+
+`prepare` also accepts an ensemble. Each new run gets fresh inputs by default; `--seed` reuses a generation seed with the same job IDs. Inputs are independent across jobs. Run names cannot overwrite existing runs. Each `runs/library/<run>/<job>/` contains the resolved configuration and numbered puzzle directories: `input.jpg`, `input.json` (prompt and ground truth), `request.json` (local image reference instead of base64), `output-N.json` (provider response, score, time, usage and cost). Unknown in-flight calls require manual reconciliation; finished trials including errors are never automatically rebilled. Only `execute` makes paid requests in this workflow. Its budget is per run, not shared with `study.py`.
+
+`uv run word-eval browse` opens the interactive browser. Choose a number to drill down; Enter refreshes, `b` goes back, `q` quits. Pass multiple run names to compare, or `--plain` for noninteractive output. Results are grouped by task settings; no comparison across incompatible tasks. Exact accuracy or word-set F1 is averaged over repetitions, puzzles and grids in that order. Bootstrap intervals resample puzzles within grids, not individual repetitions. Invalid outputs score zero; incomplete jobs and jobs with provider errors are unranked.
+
+`uv run word-eval import-study snapshot-name` creates a read-only point-in-time copy from `runs/ensemble/` without modifying the live study. Historical inputs, images and recorded events are preserved; unrecorded raw responses cannot be reconstructed.
 
 ## Multi-model research
 

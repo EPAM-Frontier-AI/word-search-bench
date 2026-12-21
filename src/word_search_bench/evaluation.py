@@ -22,7 +22,9 @@ class Job(BaseModel):
     seeds: list[int] = [42]
     language: Literal["en", "fr", "ru"] = "en"
     words: list[str] | None = None
-    cells_per_word: int = Field(default=24, ge=12)
+    cells_per_word: int = Field(default=24, ge=1)
+    word_count: int | None = Field(default=None, ge=1)
+    word_lengths: list[Annotated[int, Field(ge=4)]] = [4, 5, 6, 7]
     reasoning: Literal["none", "low", "medium", "high"] = "low"
     threshold: float = Field(default=0.5, ge=0, le=1)
 
@@ -65,11 +67,13 @@ def cases(job, *, word_salt=""):
                 job.words,
                 puzzle_seed,
                 cells_per_word=job.cells_per_word,
+                count=job.word_count,
+                lengths=job.word_lengths,
             )
             lang = {"en": "English", "fr": "French", "ru": "Russian"}[job.language]
             prompt = f'Find all {len(truth)} hidden {lang} words of at least four letters in this grid. Search straight lines in all eight directions, including backwards and diagonals. Preserve accents. Return only JSON: {{"words":["..."]}}.'
         else:
-            rng = random.Random(seed)
+            rng = random.Random(f"{word_salt}:{r}:{c}:{seed}" if word_salt else seed)
             grid = ["".join(rng.choices(alphabet, k=c)) for _ in range(r)]
             answers = None
             if task == "count":
