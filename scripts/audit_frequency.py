@@ -32,7 +32,11 @@ def audit(run):
             raise ValueError(f"Ground truth mismatch: {key}")
         old = r.get("status", "pending")
         if old in ("pending", "error"):
-            new = {"outcome": "pending" if old == "pending" else "transport_error"}
+            new = {
+                "outcome": "pending"
+                if old == "pending"
+                else r.get("outcome", "transport_error")
+            }
         else:
             new = grade(truth, r.get("response"), r.get("finish_reason"))
         if new.get("parsed"):
@@ -58,6 +62,18 @@ if __name__ == "__main__":
                 print(json.dumps({"run": run, **row}, ensure_ascii=False))
             continue
         print(run, len(rows), Counter(r["outcome"] for r in rows))
+        attempts = [
+            r
+            for r in rows
+            if r["outcome"] not in ("pending", "provider_error", "transport_error")
+        ]
+        parsed = [r["score"] for r in attempts if r.get("parsed")]
+        if attempts:
+            print(
+                f"Answer rate: {len(parsed) / len(attempts):.2%} ({len(parsed)}/{len(attempts)}) · end-to-end: {sum(parsed) / len(attempts):.2%}"
+            )
+        if parsed:
+            print(f"Accuracy on parsed answers: {sum(parsed) / len(parsed):.2%}")
         print("Formats:", Counter(r["parse_method"] for r in rows if r.get("parsed")))
         print(
             "Changed accepted answers:",

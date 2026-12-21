@@ -9,7 +9,24 @@ import numpy as np
 from rich.console import Console
 from rich.table import Table
 
+from .frequency import grade
 from .workspace import read, trials
+
+
+def load_result(out):
+    """Apply the same parser to pre-update and resumed trials without rewriting them."""
+    row = read(out)
+    if row["status"] not in ("ok", "invalid") or "parsed" in row:
+        return row
+    case = read(out.parent / "input.json")
+    if case["task"] != "frequency":
+        return row
+    parsed = grade(case["truth"], row.get("response"), row.get("finish_reason"))
+    row["original_status"] = row["status"]
+    row["original_points"] = row.get("points")
+    row.pop("error", None)
+    row.pop("score", None)
+    return row | parsed | {"points": parsed.get("score")}
 
 
 class Summary(NamedTuple):
@@ -32,7 +49,7 @@ def summary(folder):
         total += 1
         if not out.exists():
             continue
-        result = read(out)
+        result = load_result(out)
         if result["status"] == "pending":
             continue
         done += 1
@@ -140,11 +157,14 @@ def detail(console, folder):
     )
     choices = list(trials(folder))
     panels = defaultdict(lambda: defaultdict(list))
+    valid = defaultdict(list)
     for i, (path, out) in enumerate(choices, 1):
         case = read(path / "input.json") if (path / "input.json").exists() else None
-        result = read(out) if out.exists() else {}
+        result = load_result(out) if out.exists() else {}
         if case and result.get("points") is not None:
             panels[case["rows"], case["cols"]][path].append(result["points"])
+            if result["status"] == "ok":
+                valid[case["rows"], case["cols"]].append(result["points"])
         table.add_row(
             str(i),
             f"{case['rows']}×{case['cols']}" if case else "–",
@@ -155,7 +175,9 @@ def detail(console, folder):
             str(result.get("cost", "–")),
             f"{result['seconds']:.1f}" if "seconds" in result else "–",
         )
-    breakdown = Table("Grid", "Complete puzzles", "Mean", "SD", "Sample variance")
+    breakdown = Table(
+        "Grid", "Puzzles", "Mean", "SD", "Variance", "Parsed", "Parsed mean"
+    )
     for r, c in meta["task"]["grids"]:
         scores = [
             mean(v)
@@ -168,6 +190,8 @@ def detail(console, folder):
             f"{mean(scores):.1%}" if scores else "–",
             f"{np.std(scores, ddof=1):.1%}" if len(scores) > 1 else "–",
             f"{np.var(scores, ddof=1):.4f}" if len(scores) > 1 else "–",
+            f"{len(valid[r, c])}/{sum(map(len, panels[r, c].values()))}",
+            f"{mean(valid[r, c]):.1%}" if valid[r, c] else "–",
         )
     console.print(breakdown)
     console.print(table)
@@ -211,7 +235,7 @@ def browse(root, name, plain):
             console.print(str(path.resolve()), markup=False)
             for p in (path / "input.json", out):
                 if p.exists():
-                    data = read(p)
+                    data = load_result(p) if p == out else read(p)
                     data.pop("raw_response", None)
                     console.print_json(data=data)
         if plain or not console.is_terminal:

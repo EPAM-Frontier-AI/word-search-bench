@@ -64,16 +64,7 @@ def extract(text):
             method += "_flat"
             partial = False
     else:
-        # Only a complete list, never numbers extracted from arbitrary prose.
-        pairs = []
-        for part in re.split(r"[,;\n]+", text):
-            match = re.fullmatch(r"\s*([^\W\d_])\s*[:=]\s*([0-9]+)\s*", part)
-            if not match:
-                raise InvalidAnswer("unstructured")
-            pairs.append(match.groups())
-        answer = unique(pairs)
-        method = "pairs"
-        partial = False
+        raise InvalidAnswer("unstructured")
     if not isinstance(answer, dict) or not answer:
         raise InvalidAnswer("invalid_map")
     counts = {}

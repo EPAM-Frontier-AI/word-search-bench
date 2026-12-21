@@ -122,6 +122,13 @@ def execute(root, token, budget, workers):
                     todo.append((key, path, out))
                     continue
                 row = read(out)
+                if (
+                    row["status"] == "error"
+                    and row.get("http_status") == 429
+                    and not row.get("cost")
+                ):
+                    todo.append((key, path, out))
+                    continue
                 if row["status"] == "pending":
                     raise ValueError(
                         f"Unresolved request: {out}; reconcile before resuming"
@@ -157,8 +164,11 @@ def execute(root, token, budget, workers):
             ):
                 raise ValueError(f"Modified request: {path}")
             start = {"started": now(), "reserved": amounts[key]}
-            save(out, start | {"status": "pending"})
             rejections = []
+            if out.exists():
+                prior = read(out)
+                rejections = prior.pop("rejections", []) + [prior]
+            save(out, start | {"status": "pending", "rejections": rejections})
             for attempt in range(5):
                 result = request(
                     client,
@@ -214,10 +224,17 @@ def execute(root, token, budget, workers):
                     reserved = pending.pop(future)
                     result = future.result()
                     cost = result.get("cost")
-                    spent += cost if cost is not None else reserved
-                    stop |= (
-                        result["status"] == "error" or cost is None or cost > reserved
-                    )
+                    rejected = result.get("http_status") == 429 and not cost
+                    if not rejected:
+                        spent += cost if cost is not None else reserved
+                        stop |= (
+                            (
+                                result["status"] == "error"
+                                and result.get("outcome") != "provider_error"
+                            )
+                            or cost is None
+                            or cost > reserved
+                        )
                     print(
                         f"{sent - len(pending)}/{len(todo)} {result['status']} ${spent:.5f}",
                         flush=True,

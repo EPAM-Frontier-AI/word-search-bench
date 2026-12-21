@@ -12,7 +12,6 @@ class FrequencyTests(unittest.TestCase):
             '{"frequency":{"A":2,"B":1}}',
             '```json\n{"frequency":{"A":2,"B":1}}\n```\nThese counts are estimates.',
             'My answer: {"b":"1","a":2}',
-            "A: 2\nB=1",
         ]:
             with self.subTest(response=response):
                 result = grade(self.truth, response)
@@ -31,6 +30,7 @@ class FrequencyTests(unittest.TestCase):
             '{"A":-1}',
             '{"frequency":{}}',
             "I see 2 columns",
+            "A: 2\nB=1",
         ]:
             with self.subTest(response=response):
                 self.assertFalse(grade(self.truth, response)["parsed"])
