@@ -70,6 +70,7 @@ def prepare(jobs, root, selector, seed=None):
         root / "run.json",
         {
             "selector": selector,
+            "frequency_protocol": 2,
             "created": now(),
             "seed": seed,
             "jobs": [k.replace(":", ".") for k in jobs],

@@ -11,6 +11,7 @@ from dotenv import dotenv_values
 from PIL import Image
 
 from .evaluation import Job, cases, score
+from .frequency import grade
 from .photo import BASELINE, ORIGINAL, erase, render
 
 
@@ -82,7 +83,10 @@ def request(client, job, case, path, *, prices=None, saved_payload=None):
         text = choice["message"]["content"]
         result.update(response=text, finish_reason=choice.get("finish_reason"))
         try:
-            result.update(score(case["task"], case["truth"], text), status="ok")
+            if case["task"] == "frequency":
+                result.update(grade(case["truth"], text, choice.get("finish_reason")))
+            else:
+                result.update(score(case["task"], case["truth"], text), status="ok")
         except (TypeError, ValueError) as e:
             result.update(
                 status="invalid",
@@ -92,7 +96,9 @@ def request(client, job, case, path, *, prices=None, saved_payload=None):
                 else str(e),
             )
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as e:
-        result.update(status="error", error=str(e))
+        result.update(
+            status="error", error=str(e), outcome="transport_error", parsed=False
+        )
     result["seconds"] = time.monotonic() - start
     return result
 

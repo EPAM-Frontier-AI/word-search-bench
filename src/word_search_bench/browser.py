@@ -73,6 +73,8 @@ def board(console, root):
                 for k, v in meta["task"].items()
                 if v is not None and k not in ("trials", "repetitions")
             }
+            if settings["type"] == "letter_frequency":
+                settings["protocol"] = manifest.get("frequency_protocol", 1)
             result = summary(folder)
             groups[json.dumps(settings, sort_keys=True)].append((folder, meta, result))
             completed += result.done
@@ -148,7 +150,7 @@ def detail(console, folder):
             f"{case['rows']}×{case['cols']}" if case else "–",
             str(case["seed"]) if case else "–",
             out.stem.split("-")[-1],
-            result.get("status", "–"),
+            result.get("outcome", result.get("status", "–")),
             f"{result['points']:.1%}" if result.get("points") is not None else "–",
             str(result.get("cost", "–")),
             f"{result['seconds']:.1f}" if "seconds" in result else "–",

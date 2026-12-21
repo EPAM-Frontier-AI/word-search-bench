@@ -36,7 +36,9 @@ def plans(config, stage):
         widths=[4096],
         cells_per_word=config.get("cells_per_word", 24),
     )
-    for case in cases(base, word_salt=config.get("word_salt", "")):
+    for case in cases(
+        base, word_salt=config.get("word_salt", ""), legacy_frequency=True
+    ):
         for effort in config["efforts"]:
             for model, (width, *prices) in models.items():
                 job = base.model_copy(
