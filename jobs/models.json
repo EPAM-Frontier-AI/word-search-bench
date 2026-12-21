@@ -1,0 +1,10 @@
+{
+  "flash1214": {"id": "deepseek/deepseek-v4.1-flash-1214", "width": 1536, "input_usd_per_million": 0.034, "output_usd_per_million": 0.6},
+  "flash": {"id": "deepseek/deepseek-v4.1-flash", "width": 1536, "input_usd_per_million": 0.13, "output_usd_per_million": 0.59},
+  "luna": {"id": "openai/gpt-6-luna", "width": 4096, "detail": "original", "input_usd_per_million": 0.1, "output_usd_per_million": 0.5},
+  "terra": {"id": "openai/gpt-6.1-terra", "width": 4096, "detail": "original", "input_usd_per_million": 1, "output_usd_per_million": 5},
+  "haiku": {"id": "anthropic/claude-haiku-5.5", "width": 2176, "input_usd_per_million": 0.1, "output_usd_per_million": 0.5},
+  "glm": {"id": "z-ai/glm-5.3-flash", "width": 4096, "input_usd_per_million": 0.042, "output_usd_per_million": 0.184},
+  "inkling": {"id": "thinkingmachines/inkling-2-mini", "width": 4096, "input_usd_per_million": 0.02475, "output_usd_per_million": 0.099},
+  "qwen": {"id": "qwen/qwen4-35b-a3b", "width": 4096, "input_usd_per_million": 0.02, "output_usd_per_million": 0.15}
+}

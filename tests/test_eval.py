@@ -2,14 +2,10 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
-
-import httpx
-from PIL import Image
 
 from word_search_bench.evaluation import Job, cases, score
-from word_search_bench.runner import run
-from word_search_bench.viewer import snapshot
+from word_search_bench.progress import library, study
+from word_search_bench.workspace import save
 
 
 def make_job(**options):
@@ -35,8 +31,7 @@ class EvalTests(unittest.TestCase):
                 make_job(**invalid)
 
     def test_paired_grid(self):
-        job = make_job(tasks=["count", "frequency"], seeds=[1, 2])
-        plans = list(cases(job))
+        plans = list(cases(make_job(tasks=["count", "frequency"], seeds=[1, 2])))
         self.assertEqual(len(plans), 8)
         self.assertEqual(plans[0]["grid"], plans[1]["grid"])
         self.assertEqual(plans[0]["grid"], plans[4]["grid"])
@@ -62,32 +57,53 @@ class EvalTests(unittest.TestCase):
         self.assertEqual(result["precision"], 1 / 3)
         self.assertEqual(result["missed"], ["VENT"])
 
-    @patch("word_search_bench.runner.render", return_value=Image.new("RGB", (20, 20)))
-    @patch("word_search_bench.runner.httpx.Client.post")
-    def test_progress_and_billing(self, post, render):
-        def reply(text, finish):
-            return httpx.Response(
-                200,
-                request=httpx.Request("POST", "https://example.org"),
-                json={
-                    "choices": [
-                        {"message": {"content": text}, "finish_reason": finish}
-                    ],
-                    "usage": {"cost": 0.002},
+    def test_progress_and_billing(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            save(root / "run.json", {"jobs": ["example"]})
+            save(
+                root / "example/job.json",
+                {"task": {"grids": [[10, 12]], "trials": 2, "repetitions": 2}},
+            )
+            for i, status in enumerate(("ok", "invalid", "pending"), 1):
+                save(
+                    root
+                    / "example"
+                    / f"{(i + 1) // 2:06}"
+                    / f"output-{1 + (i - 1) % 2}.json",
+                    {"status": status, "cost": 0.002 if i < 3 else None},
+                )
+            jobs, active = library(root)
+            p = jobs["example"]
+            self.assertFalse(active)
+            self.assertEqual((p.total, p.finished, p.pending, p.invalid), (4, 2, 1, 1))
+            self.assertEqual(p.cost, 0.004)
+
+    def test_legacy_retries_count_only_once(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            save(
+                root / "frequency.json",
+                {
+                    "models": ["org/test"],
+                    "efforts": ["medium"],
+                    "frequency": [[5, 6]],
+                    "seeds": [42],
                 },
             )
-
-        post.side_effect = [reply('{"count":120}', "stop"), reply(None, "length")]
-        job = make_job()
-        with TemporaryDirectory() as tmp:
-            output = Path(tmp) / "out"
-            self.assertEqual(run(job, cases(job), "dummy", output), 1)
-            payload = post.call_args.kwargs["json"]
-            self.assertFalse(any("token" in k for k in payload))
-            self.assertEqual(payload["reasoning"], {"effort": job.reasoning})
-            state, rows = snapshot(output)
-            self.assertEqual(state["completed"], 2)
-            self.assertEqual(state["cost"], 0.004)
-            self.assertEqual(rows[1]["status"], "invalid")
-            self.assertEqual(rows[0]["score"], 1)
-            self.assertNotIn("dummy", (output / "results.jsonl").read_text())
+            start = {
+                "key": "1",
+                "kind": "start",
+                "stage": "frequency",
+                "requested": "org/test",
+                "effort": "medium",
+            }
+            finish = {"key": "1", "kind": "finish", "status": "ok", "cost": 0.02}
+            events = [start, finish | {"status": "error", "cost": 0.01}, start, finish]
+            (root / "ledger.jsonl").write_text(
+                "".join(json.dumps(e) + "\n" for e in events) + '{"key":'
+            )
+            jobs, _ = study(root)
+            p = jobs["test.medium.frequency"]
+            self.assertEqual((p.finished, p.errors, p.pending), (1, 0, 0))
+            self.assertAlmostEqual(p.cost, 0.03)

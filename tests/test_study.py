@@ -1,35 +1,46 @@
-import json
 import unittest
 from io import StringIO
-from pathlib import Path
-from unittest.mock import Mock
 
 import numpy as np
 from rich.console import Console
 
 from scripts.report import bootstrap, metric, view
 from scripts.select_grids import select
-from scripts.study import CONFIG, balances, plans
-from word_search_bench.runner import request
+from scripts.study import balances
+from word_search_bench.catalog import Catalog
+from word_search_bench.evaluation import cases
+from word_search_bench.runner import make_payload
 
 
 class StudyTests(unittest.TestCase):
     def setUp(self):
-        self.cfg = json.loads(CONFIG.read_text())
+        self.jobs = Catalog.load().resolve("counting-original")
+        original = next(iter(self.jobs.values())).adapter()
+        self.cfg = {
+            "models": list(dict.fromkeys(j.model.id for j in self.jobs.values())),
+            "efforts": ["medium", "high"],
+            "seeds": original.seeds,
+            "frequency": [list(g) for g in original.grids],
+            "words": [],
+            "budget": 30,
+            "prior_spend": 0,
+        }
+
+    def panel(self):
+        for key, definition in self.jobs.items():
+            job = definition.adapter()
+            for i, case in enumerate(cases(job)):
+                yield f"{key}-{i}", job, case, definition.model.prices
 
     def test_plans_and_budget(self):
-        panel = list(plans(self.cfg, "frequency"))
+        panel = list(self.panel())
         self.assertEqual(len({k for k, *_ in panel}), 560)
         self.assertEqual(len({tuple(case["grid"]) for _, _, case, _ in panel}), 35)
-        self.assertLess(self.cfg["prior_spend"], self.cfg["budget"])
+        self.assertEqual(len(self.jobs), 16)
 
     def test_no_token_caps(self):
-        for _, job, case, prices in plans(self.cfg, "pilot"):
-            client = Mock()
-            client.post.return_value.is_error = False
-            client.post.return_value.json.return_value = {"choices": []}
-            request(client, job, case, Path("README.md"), prices=prices)
-            payload = client.post.call_args.kwargs["json"]
+        for _, job, case, prices in self.panel():
+            payload = make_payload(job, case, "input.jpg", prices=prices)
             self.assertEqual(payload["reasoning"], {"effort": job.reasoning})
             self.assertEqual(
                 set(payload), {"model", "messages", "provider", "reasoning"}
@@ -85,7 +96,7 @@ class StudyTests(unittest.TestCase):
 
     def test_selection_and_report(self):
         events = []
-        for key, job, case, _ in plans(self.cfg, "frequency"):
+        for key, job, case, _ in self.panel():
             score = 1.0 if case["rows"] < 14 else 0.3
             events.append(
                 dict(

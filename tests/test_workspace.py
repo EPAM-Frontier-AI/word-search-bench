@@ -14,9 +14,7 @@ from word_search_bench.workspace import execute, prepare, read, trials
 
 class LibraryTests(unittest.TestCase):
     def setUp(self):
-        self.catalog = Catalog.model_validate_json(
-            Path("jobs/catalog.json").read_text()
-        )
+        self.catalog = Catalog.load()
 
     def test_selectors(self):
         self.assertEqual(len(self.catalog.resolve("combined")), 18)

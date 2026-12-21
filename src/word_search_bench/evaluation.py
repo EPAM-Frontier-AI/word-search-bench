@@ -56,7 +56,7 @@ def normalize(word):
     return unicodedata.normalize("NFC", word.strip().upper())
 
 
-def cases(job, *, word_salt="", legacy_frequency=False):
+def cases(job, *, word_salt=""):
     alphabet = ALPHABETS[job.language]
     for task, (r, c), seed in product(job.tasks, job.grids, job.seeds):
         if task == "words":
@@ -82,11 +82,7 @@ def cases(job, *, word_salt="", legacy_frequency=False):
                 prompt = 'Count the total number of letters inside the grid. Count each cell once. Return only JSON: {"count": integer}.'
             else:
                 truth = dict(Counter("".join(grid)))
-                prompt = (
-                    'Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {"frequency":{"A": integer, ...}}.'
-                    if legacy_frequency
-                    else PROMPT
-                )
+                prompt = PROMPT
         for width in job.widths:
             yield {
                 "task": task,

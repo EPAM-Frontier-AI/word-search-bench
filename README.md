@@ -19,11 +19,13 @@ uv run word-eval execute demo --env .env --budget 5 --workers 2
 
 `plan` shows the request count. `prepare` generates the puzzles locally. **Only `execute` spends money**; `--budget` is the USD budget for this run. Repeat the same command to resume unsent requests.
 
-Use an ensemble like `search-pilot` or a single job like `flash1214:medium:search` (`model:effort:task`). Edit [jobs/catalog.json](jobs/catalog.json) to change models, grid sizes, or trial counts. `trials` generates different puzzles per grid size; `repetitions` repeats each puzzle.
+Use an ensemble like `search-pilot` or a single job like `flash1214:medium:search` (`model:effort:task`). Configure [models](jobs/models.json), [tasks](jobs/tasks.json) and [ensembles](jobs/ensembles.json) separately. `trials` generates different puzzles per grid size; `repetitions` repeats each puzzle.
 
 ## Check results
 
 ```sh
+uv run word-eval watch           # Live progress and spend across runs (Ctrl+C to exit)
+uv run word-eval watch demo --jobs  # Per-job breakdown; add --once for a snapshot
 uv run word-eval browse          # List runs
 uv run word-eval browse demo     # Inspect a running or completed evaluation
 ```

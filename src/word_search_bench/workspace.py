@@ -170,13 +170,7 @@ def execute(root, token, budget, workers):
                 rejections = prior.pop("rejections", []) + [prior]
             save(out, start | {"status": "pending", "rejections": rejections})
             for attempt in range(5):
-                result = request(
-                    client,
-                    jobs[key].adapter(),
-                    case,
-                    path / "input.jpg",
-                    saved_payload=payload,
-                )
+                result = request(client, case, path / "input.jpg", payload)
                 if (
                     result.get("http_status") != 429
                     or result.get("cost")
@@ -265,6 +259,7 @@ def import_study(source, stage, root):
                 latest[key] = (latest[key][0], entry)
     root.mkdir(parents=True, exist_ok=False)
     folders = {}
+    images = {}
     stage_name = {v: k for k, v in KINDS.items()}[stage]
     for model, (width, ip, op) in config["models"].items():
         for effort in config["efforts"]:
@@ -298,7 +293,13 @@ def import_study(source, stage, root):
         path = root / folders[case["requested"], case["effort"]] / f"{i:06}"
         save(path / "input.json", case)
         save(path / "events.json", attempts[key])
-        shutil.copyfile(source / case["image"], path / "input.jpg")
+        # Keep a self-contained snapshot without copying each shared JPEG per model.
+        target = path / "input.jpg"
+        if case["image"] in images:
+            target.hardlink_to(images[case["image"]])
+        else:
+            shutil.copyfile(source / case["image"], target)
+            images[case["image"]] = target
         if result:
             save(path / "output-1.json", result | {"points": points(case, result)})
     save(
@@ -320,10 +321,21 @@ def commands(subs):
     ]:
         p = subs.add_parser(cmd, help=description)
         p.add_argument("selector", help="ensemble name or model:effort:task")
-        p.add_argument("--catalog", type=Path, default=Path("jobs/catalog.json"))
+        p.add_argument(
+            "--catalog",
+            type=Path,
+            default=Path("jobs"),
+            help="Directory with models.json, tasks.json and ensembles.json",
+        )
         if cmd == "prepare":
             p.add_argument("run")
             p.add_argument("--seed")
+    p = subs.add_parser(
+        "watch", help="Monitor all runs or selected run names (read only)"
+    )
+    p.add_argument("runs", nargs="*")
+    p.add_argument("--jobs", action="store_true", help="Include per-job progress")
+    p.add_argument("--once", action="store_true", help="Print a single snapshot")
     p = subs.add_parser("execute", help="run or resume a prepared selection (paid)")
     p.add_argument("run")
     p.add_argument(
@@ -351,6 +363,10 @@ def commands(subs):
 
 def dispatch(parser, args):
     try:
+        if args.cmd == "watch":
+            from .progress import watch
+
+            return watch(ROOT, args.runs, args.jobs, args.once)
         if args.cmd == "browse":
             from .browser import browse
 
@@ -366,9 +382,7 @@ def dispatch(parser, args):
             return execute(directory(args.run), token, args.budget, args.workers)
         if args.cmd == "import-study":
             return import_study(args.source, args.stage, directory(args.run))
-        jobs = Catalog.model_validate_json(args.catalog.read_text()).resolve(
-            args.selector
-        )
+        jobs = Catalog.load(args.catalog).resolve(args.selector)
         total = 0
         for key, j in jobs.items():
             count = j.adapter().total * j.task.repetitions

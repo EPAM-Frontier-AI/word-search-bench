@@ -1,6 +1,8 @@
 """Expand reusable model/task profiles into atomic, validated jobs."""
 
+import json
 from itertools import product
+from pathlib import Path
 from typing import Annotated, Literal
 
 from pydantic import (
@@ -102,6 +104,14 @@ class Catalog(Schema):
     models: dict[Name, Model]
     tasks: dict[Name, Task]
     ensembles: dict[Name, list[str | Matrix]]
+
+    @classmethod
+    def load(cls, directory=Path("jobs")):
+        profiles = {
+            name: json.loads((directory / f"{name}.json").read_text(encoding="utf8"))
+            for name in ("models", "tasks", "ensembles")
+        }
+        return cls.model_validate_json(json.dumps(profiles))
 
     def resolve(self, selector):
         jobs = {}

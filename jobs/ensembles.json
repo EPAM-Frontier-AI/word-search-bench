@@ -1,0 +1,7 @@
+{
+  "counting": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "inkling", "qwen"], "efforts": ["medium", "high"], "tasks": ["frequency"]}],
+  "counting-large": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "inkling", "qwen"], "efforts": ["medium", "high"], "tasks": ["frequency-large"]}],
+  "search-pilot": [{"models": ["flash1214", "qwen"], "efforts": ["medium"], "tasks": ["search"]}],
+  "combined": ["counting", "search-pilot"],
+  "counting-original": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "inkling", "qwen"], "efforts": ["medium", "high"], "tasks": ["frequency-original"]}]
+}

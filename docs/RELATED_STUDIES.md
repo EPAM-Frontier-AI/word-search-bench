@@ -22,7 +22,7 @@ Related but different objectives: [PUZZLED](https://arxiv.org/abs/2508.01306) us
 - **Word discovery:** the prompt gives the target count, not the words. Score word-set F1, with precision and recall as diagnostics. A generator checks all eight directions against a larger exclusion dictionary and rejects unintended matches, including duplicate occurrences. This guarantee applies only to that dictionary and its four-letter minimum.
 - **Scaling and economics:** report per-size scores, uncertainty across puzzles, completion rates, tokens, latency and cost. The 112×126 upper bound belongs to the **letter-frequency** configuration, not a completed word-search result. Image resolution is fixed per model, not independently swept.
 
-See [study protocol](STUDY.md) for the original experiment and [job catalog](../jobs/catalog.json) for current configurations. Keep results from different protocols separate.
+See [study protocol](STUDY.md) for the original experiment and [job catalog](../jobs/) for current configurations. Keep results from different protocols separate.
 
 ## Weaknesses and proposed controls
 
