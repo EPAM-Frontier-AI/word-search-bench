@@ -15,7 +15,7 @@ from dotenv import dotenv_values
 from PIL import Image
 
 from word_search_bench.evaluation import Job, cases
-from word_search_bench.photo import render
+from word_search_bench.photo import BASELINE, render
 from word_search_bench.runner import now, request
 
 ROOT = Path("runs/ensemble")
@@ -137,7 +137,7 @@ def run(config, stage, token):
         }
         queue = deque(t for t in tasks if t[0] not in spent or t[0] in limited)
         pending = {}
-        page = Image.open("baseline.jpg").convert("RGB")
+        page = Image.open(BASELINE).convert("RGB")
         workers = config["workers"]
         stop = False
         failures = 0

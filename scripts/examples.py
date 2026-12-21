@@ -1,4 +1,4 @@
-"""Run from the repository root with uv run examples.py."""
+"""Run from the repository root with uv run -m scripts.examples."""
 
 import json
 import subprocess
@@ -20,7 +20,7 @@ preview = Image.new("RGB", (1440, 1080), "white")
 
 def sample(index, name, width, *args):
     path = out / f"{name}.jpg"
-    cli("render", path, "--source", "baseline.jpg", "--width", width, *args)
+    cli("render", path, "--source", "assets/baseline.jpg", "--width", width, *args)
     with Image.open(path) as image:
         assert image.size == (width, width * 3 // 4)
         preview.paste(

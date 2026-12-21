@@ -12,7 +12,7 @@ from rich.live import Live
 from rich.table import Table
 from rich.text import Text
 
-from study import CONFIG, balances, read_log
+from scripts.study import CONFIG, balances, read_log
 
 
 def metric(row):

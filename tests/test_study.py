@@ -7,9 +7,9 @@ from unittest.mock import Mock
 import numpy as np
 from rich.console import Console
 
-from report import bootstrap, metric, view
-from select_grids import select
-from study import CONFIG, balances, plans
+from scripts.report import bootstrap, metric, view
+from scripts.select_grids import select
+from scripts.study import CONFIG, balances, plans
 from word_search_bench.runner import request
 
 

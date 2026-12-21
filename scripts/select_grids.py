@@ -3,8 +3,8 @@
 import json
 from statistics import mean, median, pstdev
 
-from report import combine
-from study import CONFIG, ROOT, read_log
+from scripts.report import combine
+from scripts.study import CONFIG, ROOT, read_log
 
 
 def select(config, records):

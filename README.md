@@ -1,11 +1,11 @@
 # word-search-bench
 
-Render puzzles on the page photographed in `img.jpg`. Run from the repository root with uv and Python 3.15.2 (`uv sync` creates `.venv`). Install Liberation Sans Bold or supply `--font /path/to/font.ttf` with Latin and Cyrillic support.
+Render puzzles on the page photographed in `assets/img.jpg`. Run from the repository root with uv and Python 3.15.2 (`uv sync` creates `.venv`). Install Liberation Sans Bold or supply `--font /path/to/font.ttf` with Latin and Cyrillic support.
 
 ```sh
 uv sync
 uv run word-search-bench erase
-uv run word-search-bench render trial.jpg --source baseline.jpg --size 12 18 --fill c --width 1280
+uv run word-search-bench render trial.jpg --source assets/baseline.jpg --size 12 18 --fill c --width 1280
 uv run word-search-bench render custom.jpg --grid grid.txt --width 5120
 uv run word-search-bench dictionaries
 uv run word-search-bench render french.jpg --language fr --words FORÊT OCÉAN NUAGE
@@ -13,7 +13,7 @@ uv run word-search-bench verify french.json
 uv run word-search-bench render russian.jpg --language ru --seed 17
 ```
 
-`erase` reconstructs the field from local paper colours and simulated grain. Its geometry is specific to the original 4096×3072 photograph. `render` erases `img.jpg` in memory unless given the cached blank via `--source baseline.jpg`. The original is never needed as an output.
+`erase` reconstructs the field from local paper colours and simulated grain. Its geometry is specific to the original 4096×3072 photograph. `render` erases `assets/img.jpg` in memory unless given the cached blank via `--source assets/baseline.jpg`. The original is never needed as an output.
 
 - `--grid` reads a rectangular UTF-8 text file, one row per line, ignoring whitespace. Case and accents are preserved. For example, `printf 'CAT\nAPE\nTEN\n' > grid.txt`.
 - `--size ROWS COLS` defaults to 18 × 20 for fill and puzzle modes. Cells are square before perspective projection; unmatched proportions leave margins. `--width` preserves the 4:3 photo, defaults to 4096 and supports 64–8192 pixels subject to a 10-pixel cell minimum. Higher resolutions redraw the ink but upscale the original paper.
@@ -31,7 +31,7 @@ uv run word-eval browse trial-01
 uv run word-eval execute trial-01 --env .env --budget 5 --workers 2
 ```
 
-`prepare` also accepts an ensemble. Each new run gets fresh inputs by default; `--seed` reuses a generation seed with the same job IDs. Inputs are independent across jobs. Run names cannot overwrite existing runs. Each `runs/library/<run>/<job>/` contains the resolved configuration and numbered puzzle directories: `input.jpg`, `input.json` (prompt and ground truth), `request.json` (local image reference instead of base64), `output-N.json` (provider response, score, time, usage and cost). Unknown in-flight calls require manual reconciliation; finished trials including errors are never automatically rebilled. Only `execute` makes paid requests in this workflow. Its budget is per run, not shared with `study.py`.
+`prepare` also accepts an ensemble. Each new run gets fresh inputs by default; `--seed` reuses a generation seed with the same job IDs. Inputs are independent across jobs. Run names cannot overwrite existing runs. Each `runs/library/<run>/<job>/` contains the resolved configuration and numbered puzzle directories: `input.jpg`, `input.json` (prompt and ground truth), `request.json` (local image reference instead of base64), `output-N.json` (provider response, score, time, usage and cost). Unknown in-flight calls require manual reconciliation; finished trials including errors are never automatically rebilled. Only `execute` makes paid requests in this workflow. Its budget is per run, not shared with `scripts/study.py`.
 
 `uv run word-eval browse` opens the interactive browser. Choose a number to drill down; Enter refreshes, `b` goes back, `q` quits. Pass multiple run names to compare, or `--plain` for noninteractive output. Results are grouped by task settings; no comparison across incompatible tasks. Exact accuracy or word-set F1 is averaged over repetitions, puzzles and grids in that order. Bootstrap intervals resample puzzles within grids, not individual repetitions. Invalid outputs score zero; incomplete jobs and jobs with provider errors are unranked.
 
@@ -39,7 +39,7 @@ uv run word-eval execute trial-01 --env .env --budget 5 --workers 2
 
 ## Multi-model research
 
-See [STUDY.md](STUDY.md) for the eight-model experiment, budget ledger, image profiles, task definitions, confidence intervals, and stage selection. Use `uv run report.py --watch` for the live ensemble heatmaps and leaderboard.
+See [docs/STUDY.md](docs/STUDY.md) for the eight-model experiment, budget ledger, image profiles, task definitions, confidence intervals, and stage selection. Use `uv run -m scripts.report --watch` for the live ensemble heatmaps and leaderboard.
 
 ## OpenRouter evaluation
 
@@ -74,4 +74,4 @@ Run `uv run word-search-bench dictionaries` once after updating from the old 20k
 
 `dictionaries` exports all distinct alphabetic entries of at least four letters in each supported alphabet from the downloaded [wordfreq 3.1.1](https://pypi.org/project/wordfreq/3.1.1/) data into `dictionaries/full/{en,fr,ru}.txt` in frequency order. The 100,000 most frequent entries per language are shuffled reproducibly into `dictionaries/{en,fr,ru}.txt` for target selection. Accidental-word detection still uses the full lists. Entries are uppercase and accent-preserving. These are corpus lists, not curated dictionaries: expect names, inflections and potentially sensitive words. Use `--words` for controlled content. The derived lists are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see [wordfreq's source credits and terms](https://github.com/rspeer/wordfreq#license) before redistribution.
 
-`uv run examples.py` regenerates the baseline, lists and `evidence/preview.jpg` with five all-`c` grids, a supplied-grid render and three themed puzzles. It checks JPEG dimensions and reads each target back from the recorded solution. `evidence/` and `dictionaries/` are gitignored.
+`uv run -m scripts.examples` regenerates the baseline, lists and `evidence/preview.jpg` with five all-`c` grids, a supplied-grid render and three themed puzzles. It checks JPEG dimensions and reads each target back from the recorded solution. `evidence/` and `dictionaries/` are gitignored.

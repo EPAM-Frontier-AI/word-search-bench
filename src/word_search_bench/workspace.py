@@ -16,7 +16,7 @@ from PIL import Image
 
 from .catalog import KINDS, Catalog, Definition
 from .evaluation import cases
-from .photo import render
+from .photo import BASELINE, render
 from .runner import make_payload, now, request
 
 ROOT = Path("runs/library")
@@ -44,7 +44,7 @@ def directory(name):
 def prepare(jobs, root, selector, seed=None):
     root.mkdir(parents=True, exist_ok=False)
     seed = seed if seed is not None else secrets.token_hex(12)
-    page = Image.open("baseline.jpg").convert("RGB")
+    page = Image.open(BASELINE).convert("RGB")
     for key, definition in jobs.items():
         folder = root / key.replace(":", ".")
         save(folder / "job.json", definition.model_dump())

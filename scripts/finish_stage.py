@@ -8,9 +8,9 @@ import time
 from dotenv import dotenv_values
 from rich.console import Console
 
-from report import combine, view
-from select_grids import select
-from study import CONFIG, ROOT, read_log, run
+from scripts.report import combine, view
+from scripts.select_grids import select
+from scripts.study import CONFIG, ROOT, read_log, run
 
 
 def finish(stage, env):

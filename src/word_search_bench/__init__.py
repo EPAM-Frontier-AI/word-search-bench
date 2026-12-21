@@ -5,7 +5,7 @@ from unicodedata import normalize
 
 from PIL import Image
 
-from .photo import SIZE, erase, render
+from .photo import BASELINE, ORIGINAL, SIZE, erase, render
 from .puzzles import ALPHABETS, dictionaries
 from .strict import audit, generate, load_words
 
@@ -22,8 +22,8 @@ def main():
         "--language", choices=ALPHABETS, help="For older JSON without a language"
     )
     blank = commands.add_parser("erase")
-    blank.add_argument("--source", type=Path, default=Path("img.jpg"))
-    blank.add_argument("--output", type=Path, default=Path("baseline.jpg"))
+    blank.add_argument("--source", type=Path, default=ORIGINAL)
+    blank.add_argument("--output", type=Path, default=BASELINE)
     draw = commands.add_parser("render")
     draw.add_argument("output", type=Path)
     draw.add_argument(
@@ -55,7 +55,7 @@ def main():
             )
             return
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        if args.output.resolve() == Path("img.jpg").resolve() or (
+        if args.output.resolve() == ORIGINAL.resolve() or (
             args.source and args.output.resolve() == args.source.resolve()
         ):
             parser.error("Choose an output different from the source")
@@ -85,9 +85,7 @@ def main():
             )
             grid, answers, words = generate(rows, cols, args.language, words, args.seed)
         page = (
-            Image.open(args.source).convert("RGB")
-            if args.source
-            else erase(Path("img.jpg"))
+            Image.open(args.source).convert("RGB") if args.source else erase(ORIGINAL)
         )
         if page.size != SIZE:
             parser.error("Use the full-size erased page")

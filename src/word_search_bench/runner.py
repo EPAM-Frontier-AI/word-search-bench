@@ -11,7 +11,7 @@ from dotenv import dotenv_values
 from PIL import Image
 
 from .evaluation import Job, cases, score
-from .photo import erase, render
+from .photo import BASELINE, ORIGINAL, erase, render
 
 
 def now():
@@ -120,9 +120,9 @@ def run(job, plans, key, output):
     progress("running")
     try:
         page = (
-            Image.open("baseline.jpg").convert("RGB")
-            if Path("baseline.jpg").exists()
-            else erase(Path("img.jpg"))
+            Image.open(BASELINE).convert("RGB")
+            if BASELINE.exists()
+            else erase(ORIGINAL)
         )
         with (
             httpx.Client(

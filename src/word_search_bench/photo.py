@@ -3,6 +3,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+ORIGINAL = Path("assets/img.jpg")
+BASELINE = Path("assets/baseline.jpg")
 SIZE = (4096, 3072)
 CORNERS = [(382, 183), (3621, 164), (3871, 3055), (121, 3065)]
 
