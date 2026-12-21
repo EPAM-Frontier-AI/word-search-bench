@@ -48,12 +48,18 @@ class Task(Schema):
     trials: PositiveInt
     repetitions: PositiveInt = 1
     word_lengths: list[Annotated[int, Field(ge=4)]] | None = None
+    frequency_protocol: Literal[1, 2] | None = None
+    directions: Literal["right_down"] | None = None
     cells_per_word: PositiveInt | None = None
     word_count: PositiveInt | None = None
 
     @model_validator(mode="after")
     def validate_settings(self):
+        if self.frequency_protocol and self.type != "letter_frequency":
+            raise ValueError("frequency_protocol requires letter_frequency")
         if self.type == "word_search":
+            if self.directions != "right_down":
+                raise ValueError("Specify directions: right_down for word search")
             if (
                 not self.word_lengths
                 or len(set(self.word_lengths)) != len(self.word_lengths)
@@ -66,7 +72,12 @@ class Task(Schema):
                 raise ValueError("Grid cannot fit requested length range")
         elif any(
             v is not None
-            for v in (self.word_lengths, self.word_count, self.cells_per_word)
+            for v in (
+                self.word_lengths,
+                self.word_count,
+                self.cells_per_word,
+                self.directions,
+            )
         ):
             raise ValueError("Word settings only apply to word_search")
         return self
@@ -94,7 +105,12 @@ class Definition(Schema):
             language=t.language,
             seeds=list(range(1, t.trials + 1)),
             **t.model_dump(
-                include={"word_lengths", "word_count", "cells_per_word"},
+                include={
+                    "word_lengths",
+                    "word_count",
+                    "cells_per_word",
+                    "frequency_protocol",
+                },
                 exclude_none=True,
             ),
         )

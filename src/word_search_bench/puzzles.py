@@ -41,13 +41,15 @@ def dictionaries():
         print(f"{lang}: {len(targets):,} targets, {len(words):,} full")
 
 
-def place(rows, cols, words, rng, valid):
+def place(rows, cols, words, rng, valid, *, forward_only=False):
     grid = [[""] * cols for _ in range(rows)]
     answers = {}
     for word in sorted(words, key=len, reverse=True):
         candidates = []
         for dr in (-1, 0, 1):
             for dc in (-1, 0, 1):
+                if forward_only and (dr, dc) not in ((0, 1), (1, 0)):
+                    continue
                 if not (dr or dc):
                     continue
                 dy, dx = dr * (len(word) - 1), dc * (len(word) - 1)

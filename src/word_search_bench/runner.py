@@ -77,10 +77,18 @@ def request(client, case, path, payload):
             if case["task"] == "frequency":
                 result.update(grade(case["truth"], text, choice.get("finish_reason")))
             else:
-                result.update(score(case["task"], case["truth"], text), status="ok")
+                result.update(
+                    score(case["task"], case["truth"], text, grid=case["grid"]),
+                    status="ok",
+                    parsed=True,
+                )
         except (TypeError, ValueError) as e:
             result.update(
                 status="invalid",
+                parsed=False,
+                outcome="truncated"
+                if choice.get("finish_reason") == "length"
+                else "malformed",
                 score=0,
                 error="Token limit reached"
                 if choice.get("finish_reason") == "length"

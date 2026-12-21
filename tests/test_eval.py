@@ -54,7 +54,7 @@ class EvalTests(unittest.TestCase):
             '```json\n{"words":["forêt","FORÊT","CHAT","ROSE"]}\n```',
         )
         self.assertEqual(result["score"], 0.5)
-        self.assertEqual(result["precision"], 1 / 3)
+        self.assertEqual(result["hallucinated"], ["CHAT", "ROSE"])
         self.assertEqual(result["missed"], ["VENT"])
 
     def test_rolling_scores(self):

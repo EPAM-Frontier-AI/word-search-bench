@@ -23,6 +23,7 @@ class Job(BaseModel):
     seeds: list[int] = [42]
     language: Literal["en", "fr", "ru"] = "en"
     words: list[str] | None = None
+    frequency_protocol: Literal[1, 2] = 2
     cells_per_word: int = Field(default=24, ge=1)
     word_count: int | None = Field(default=None, ge=1)
     word_lengths: list[Annotated[int, Field(ge=4)]] = [4, 5, 6, 7]
@@ -70,9 +71,13 @@ def cases(job, *, word_salt=""):
                 cells_per_word=job.cells_per_word,
                 count=job.word_count,
                 lengths=job.word_lengths,
+                forward_only=True,
             )
             lang = {"en": "English", "fr": "French", "ru": "Russian"}[job.language]
-            prompt = f'Find all {len(truth)} hidden {lang} words of at least four letters in this grid. Search straight lines in all eight directions, including backwards and diagonals. Preserve accents. Return only JSON: {{"words":["..."]}}.'
+            prompt = (
+                f"Find all hidden {lang} words in the grid. Read horizontally from left to right or vertically from top to bottom only. "
+                'Return only a JSON object with a single key "words" containing an array of distinct words. Preserve accents. If none are found, return {"words":[]}.'
+            )
         else:
             rng = random.Random(f"{word_salt}:{r}:{c}:{seed}" if word_salt else seed)
             grid = ["".join(rng.choices(alphabet, k=c)) for _ in range(r)]
@@ -82,7 +87,11 @@ def cases(job, *, word_salt=""):
                 prompt = 'Count the total number of letters inside the grid. Count each cell once. Return only JSON: {"count": integer}.'
             else:
                 truth = dict(Counter("".join(grid)))
-                prompt = PROMPT
+                prompt = (
+                    PROMPT
+                    if job.frequency_protocol == 2
+                    else 'Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {"frequency":{"A": integer, ...}}.'
+                )
         for width in job.widths:
             yield {
                 "task": task,
@@ -97,7 +106,7 @@ def cases(job, *, word_salt=""):
             }
 
 
-def score(task, truth, text):
+def score(task, truth, text, *, grid=None):
     if task == "frequency":
         result = grade(truth, text)
         if not result["parsed"]:
@@ -105,9 +114,12 @@ def score(task, truth, text):
         return result
     if not isinstance(text, str):
         raise TypeError("No text answer")
-    obj = json.loads(
+    from .frequency import unique
+
+    cleaned = (
         text.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
     )
+    obj = json.loads(cleaned, object_pairs_hook=unique)
     if not isinstance(obj, dict) or task not in obj:
         raise ValueError(f"Expected JSON key {task}")
     answer = obj[task]
@@ -120,15 +132,23 @@ def score(task, truth, text):
     if (
         task == "words"
         and isinstance(answer, list)
-        and all(isinstance(w, str) and w.strip() for w in answer)
+        and set(obj) == {"words"}
+        and all(isinstance(w, str) and normalize(w).isalpha() for w in answer)
     ):
         found = {normalize(w) for w in answer}
         hits = found.intersection(truth)
+        # The prompt has no minimum length. A real, unplanted substring
+        # (e.g. CAT inside CATCH) is neither a hit nor a hallucination.
+        lines = [*grid, *("".join(col) for col in zip(*grid))] if grid else []
+        extra = found - set(truth)
+        incidental = {w for w in extra if any(w in line for line in lines)}
         return {
             "score": len(hits) / len(truth),
-            "precision": len(hits) / max(1, len(found)),
+            "predicted": sorted(found),
+            "incidental": sorted(incidental),
+            "hallucinated": sorted(extra - incidental),
             "found": sorted(hits),
             "missed": sorted(set(truth) - found),
-            "extra": sorted(found - set(truth)),
+            "extra": sorted(extra),
         }
     raise ValueError("Invalid answer type")

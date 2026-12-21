@@ -40,10 +40,12 @@ class Summary(NamedTuple):
     unknown: bool
     tokens: int
     elapsed: float
+    hallucinations: float | None
 
 
 def summary(folder):
     grouped = defaultdict(lambda: defaultdict(list))
+    extras = defaultdict(lambda: defaultdict(list))
     cost = tokens = elapsed = done = bad = total = 0
     unknown = False
     for path, out in trials(folder):
@@ -64,6 +66,8 @@ def summary(folder):
             continue
         case = read(path / "input.json")
         grouped[case["rows"], case["cols"]][path].append(result["points"])
+        if "hallucinated" in result:
+            extras[case["rows"], case["cols"]][path].append(len(result["hallucinated"]))
     score, ci = None, "–"
     if sum(len(v) for g in grouped.values() for v in g.values()) == total:
         # Average repetitions per puzzle before sampling independent trials.
@@ -74,7 +78,12 @@ def summary(folder):
             draws = [rng.choice(p, (10000, len(p))).mean(axis=1) for p in panels]
             lo, hi = np.percentile(np.mean(draws, axis=0), [2.5, 97.5])
             ci = f"{lo:.1%}–{hi:.1%}"
-    return Summary(score, ci, done, total, bad, cost, unknown, tokens, elapsed)
+    hall = (
+        mean(mean(map(mean, g.values())) for g in extras.values())
+        if score is not None and extras.keys() == grouped.keys()
+        else None
+    )
+    return Summary(score, ci, done, total, bad, cost, unknown, tokens, elapsed, hall)
 
 
 def board(console, root):
@@ -93,7 +102,9 @@ def board(console, root):
                 if v is not None and k not in ("trials", "repetitions")
             }
             if settings["type"] == "letter_frequency":
-                settings["protocol"] = manifest.get("frequency_protocol", 1)
+                settings["protocol"] = settings.pop(
+                    "frequency_protocol", None
+                ) or manifest.get("frequency_protocol", 1)
             result = summary(folder)
             groups[json.dumps(settings, sort_keys=True)].append((folder, meta, result))
             completed += result.done
@@ -115,7 +126,7 @@ def board(console, root):
         grids = " ".join(f"{r}×{c}" for r, c in settings.pop("grids"))
         language = settings.pop("language")
         label = ", ".join(f"{k}={v}" for k, v in settings.items())
-        metric = "F1" if kind == "word_search" else "exact"
+        metric = "Found" if kind == "word_search" else "exact"
         table = Table(
             "#",
             "Model",
@@ -123,6 +134,7 @@ def board(console, root):
             "Done",
             metric,
             "95% CI",
+            *(["Hall./reply"] if kind == "word_search" else []),
             "Bad",
             "USD",
             "Tokens",
@@ -142,6 +154,15 @@ def board(console, root):
                 f"{result.done}/{result.total}",
                 "–" if result.score is None else f"{result.score:.1%}",
                 result.ci,
+                *(
+                    [
+                        f"{result.hallucinations:.2f}"
+                        if result.hallucinations is not None
+                        else "–"
+                    ]
+                    if kind == "word_search"
+                    else []
+                ),
                 str(result.bad),
                 f"{result.cost:.5f}" + (" + ?" if result.unknown else ""),
                 str(result.tokens),

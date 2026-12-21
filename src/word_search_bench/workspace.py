@@ -100,9 +100,6 @@ def points(case, result):
         return None
     if result["status"] != "ok":
         return 0
-    if case["task"] == "words":
-        hits = len(result["found"])
-        return 2 * hits / (len(case["truth"]) + hits + len(result["extra"]))
     return result["score"]
 
 
@@ -338,6 +335,14 @@ def import_study(source, stage, root):
 
 
 def commands(subs):
+    p = subs.add_parser(
+        "publish",
+        help="Export finished runs to results/v1 for Git, without raw API data",
+    )
+    p.add_argument("runs", nargs="+")
+    p = subs.add_parser("leaderboard", help="Aggregate published runs, no API calls")
+    p.add_argument("runs", nargs="*")
+    p.add_argument("--effort", choices=["none", "low", "medium", "high"])
     for cmd, description in [
         ("plan", "expand a job or ensemble offline"),
         ("prepare", "generate all trial inputs offline"),
@@ -397,6 +402,22 @@ def commands(subs):
 
 def dispatch(parser, args):
     try:
+        if args.cmd == "publish":
+            from .corpus import publish
+
+            for name in args.runs:
+                print(publish(directory(name)))
+            return
+        if args.cmd == "leaderboard":
+            from rich.console import Console
+
+            from .corpus import CORPUS, leaderboard
+
+            roots = [CORPUS / directory(name).name for name in args.runs] or sorted(
+                p.parent for p in CORPUS.glob("*/manifest.json")
+            )
+            Console().print(leaderboard(roots, args.effort))
+            return
         if args.cmd == "watch":
             from .progress import watch
 

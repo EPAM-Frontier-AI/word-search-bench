@@ -1,0 +1,887 @@
+{
+  "schema": 1,
+  "run": "large-01",
+  "created": "2026-12-21T14:25:14.879221+00:00",
+  "jobs": {
+    "flash1214.medium.frequency-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "flash1214.high.frequency-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "flash.medium.frequency-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.13,
+        "output_usd_per_million": 0.59
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "flash.high.frequency-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.13,
+        "output_usd_per_million": 0.59
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "luna.medium.frequency-large": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "luna.high.frequency-large": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "terra.medium.frequency-large": {
+      "model": {
+        "id": "openai/gpt-6.1-terra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 1.0,
+        "output_usd_per_million": 5.0
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "terra.high.frequency-large": {
+      "model": {
+        "id": "openai/gpt-6.1-terra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 1.0,
+        "output_usd_per_million": 5.0
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "haiku.medium.frequency-large": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "haiku.high.frequency-large": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "glm.medium.frequency-large": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "glm.high.frequency-large": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "inkling.medium.frequency-large": {
+      "model": {
+        "id": "thinkingmachines/inkling-2-mini",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02475,
+        "output_usd_per_million": 0.099
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "inkling.high.frequency-large": {
+      "model": {
+        "id": "thinkingmachines/inkling-2-mini",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02475,
+        "output_usd_per_million": 0.099
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "qwen.medium.frequency-large": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "qwen.high.frequency-large": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    }
+  }
+}

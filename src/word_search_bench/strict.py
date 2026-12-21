@@ -133,6 +133,7 @@ def generate(
     cells_per_word=24,
     count=None,
     lengths=range(4, 8),
+    forward_only=False,
 ):
     rng = random.Random(f"{seed}:{rows}x{cols}" if words is None else seed)
     alphabet = ALPHABETS[language]
@@ -160,7 +161,7 @@ def generate(
         return next(unexpected(grid, answers, lexicon, longest), None) is None
 
     for _ in range(30):
-        placement = place(rows, cols, words, rng, valid)
+        placement = place(rows, cols, words, rng, valid, forward_only=forward_only)
         if placement is None:
             continue
         fixed, answers = placement

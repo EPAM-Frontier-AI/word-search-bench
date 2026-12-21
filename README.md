@@ -3,7 +3,16 @@
 How large can a letter grid get before a vision model loses track? Word Search Bench tests models on photographed grids of increasing size, with two tasks:
 
 - **Letter frequency:** Count each letter. The score is the percentage of letters counted exactly right.
-- **Word search:** Find hidden words in eight directions without seeing a word list. The F1 score rewards correct finds and penalizes misses and false positives.
+- **Word search:** Find words left to right or top to bottom, without hints about their number or lengths. We report the percentage found and hallucinated words per usable reply.
+
+## Published results
+
+```sh
+uv run word-eval leaderboard
+uv run word-eval watch ensemble large-01 --results --once
+```
+
+Both commands work from the [Git results corpus](results/README.md) without an API key.
 
 ## Run an evaluation
 
