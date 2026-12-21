@@ -18,7 +18,7 @@ def now():
     return datetime.now(UTC).isoformat()
 
 
-def request(client, job, case, path):
+def request(client, job, case, path, *, prices=None):
     encoded = base64.b64encode(path.read_bytes()).decode()
     content = [
         {"type": "text", "text": case["prompt"]},
@@ -34,12 +34,25 @@ def request(client, job, case, path):
         "temperature": 0,
         "reasoning": {"effort": job.reasoning},
     }
+    if prices:
+        payload.pop("temperature")
+        payload["provider"] = {
+            "require_parameters": True,
+            "max_price": {"prompt": prices[0], "completion": prices[1]},
+        }
+        if job.model.startswith("openai/"):
+            content[1]["image_url"]["detail"] = "original"
     start = time.monotonic()
     result = {"cost": None}
     try:
         response = client.post(
             "https://openrouter.ai/api/v1/chat/completions", json=payload
         )
+        if response.is_error:
+            result["http_status"] = response.status_code
+            result["message"] = str(
+                response.json().get("error", {}).get("message", "")
+            )[:240]
         response.raise_for_status()
         data = response.json()
         usage = data.get("usage") or {}

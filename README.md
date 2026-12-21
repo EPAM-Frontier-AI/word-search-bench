@@ -19,6 +19,10 @@ uv run word-search-bench render russian.jpg --language ru --seed 17
 - `--size ROWS COLS` defaults to 18 × 20 for fill and puzzle modes. Cells are square before perspective projection; unmatched proportions leave margins. `--width` preserves the 4:3 photo, defaults to 4096 and supports 64–8192 pixels subject to a 10-pixel cell minimum. Higher resolutions redraw the ink but upscale the original paper.
 - `--language en|fr|ru` places supplied words or samples eight from the local list. Words may cross and run in any of eight directions. If placement fails, change the seed or increase the grid. A sibling JSON file records the grid, targets and intended start/end coordinates (one-based row, column). Automatic target selection favours frequent words (4–12 letters) from the 100,000-word target list.
 
+## Multi-model research
+
+See [STUDY.md](STUDY.md) for the eight-model experiment, budget ledger, image profiles, task definitions, confidence intervals, and stage selection. Use `uv run report.py --watch` for the live ensemble heatmaps and leaderboard.
+
 ## OpenRouter evaluation
 
 Run `uv sync` and `uv run word-search-bench dictionaries` first. Validation builds all grids locally and makes **no API calls**. `run` sends the prompt and JPEG only to OpenRouter and incurs charges. Supply `OR_KEY` in the environment or use `--env PATH` to read it from a dotenv file.
