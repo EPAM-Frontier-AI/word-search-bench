@@ -36,7 +36,7 @@ uv run word-eval view runs/demo
 uv run word-eval view runs/demo --case 5
 ```
 
-Copy `jobs/smoke.json` (8 requests) or `jobs/sweep.json` (135 requests). Each job crosses tasks × grids `[rows, columns]` × widths in pixels × seeds, using one model and language. Each seed reuses the same grid across widths. The model sees neither the seed, dimensions, answer key nor the target list. Set `reasoning` (`none`, `low`, `medium`, `high`) and `max_tokens` to control the completion budget. Temperature is zero; seeds govern generation, not provider determinism.
+Copy `jobs/smoke.json` (8 requests) or `jobs/sweep.json` (135 requests). Each job crosses tasks × grids `[rows, columns]` × widths in pixels × seeds, using one model and language. Each seed reuses the same grid across widths. The model sees neither the seed, dimensions, answer key nor the target list. Set `reasoning` (`none`, `low`, `medium`, `high`) to request an effort level. No token limits are sent. OpenRouter and provider defaults still apply. Temperature is zero; seeds govern generation, not provider determinism.
 
 - `count`: exact total number of letters, with absolute error saved. This can be solved by counting rows and columns.
 - `frequency`: fraction of letters with correct counts over the union of nonzero predicted and true letters. Uses the same random alphabet grid as `count`.

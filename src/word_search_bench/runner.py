@@ -30,7 +30,6 @@ def request(client, job, case, path, *, prices=None):
     payload = {
         "model": job.model,
         "messages": [{"role": "user", "content": content}],
-        "max_tokens": job.max_tokens,
         "temperature": 0,
         "reasoning": {"effort": job.reasoning},
     }
@@ -111,7 +110,8 @@ def run(job, plans, key, output):
         )
         with (
             httpx.Client(
-                headers={"Authorization": f"Bearer {key}"}, timeout=120
+                headers={"Authorization": f"Bearer {key}"},
+                timeout=httpx.Timeout(120, read=None),
             ) as client,
             (output / "results.jsonl").open("w", encoding="utf8") as log,
         ):

@@ -27,7 +27,7 @@ uv run finish_stage.py words --env .env
 
 Each stage snapshots its config and caches JPEGs in `runs/ensemble/`. All models see the same puzzle for a given grid and seed. Pilot: one 11×12 frequency case per model/effort, seed 100, excluded from all scores. B: 560 cases. C: 240 cases. `finish_stage.py` saves a text report after the stage is fully scored. C is deliberately gated on review of B.
 
-The local scheduler serializes writers with `flock`. It reserves 64k prompt tokens and 16,384 output tokens with 25% headroom at the configured prices before each call, including in-flight work. Across all 816 planned calls this amounts to $27.7623 even before releasing unused reservations. This is an estimate based on one image and a short prompt, not a provider-enforced account limit. OpenRouter `provider.max_price` caps the token rates. Unknown costs retain their reservation except for rejected HTTP 429 calls. The runner stops submitting if its projected total exceeds $30, the configured lower limit, a response exceeds its reservation, or too many provider failures accumulate. No tools or search are enabled.
+The local scheduler serializes writers with `flock`. Neither runner sends token limits. The `reasoning` object contains effort only. Provider defaults and capacity limits can still apply. For dollar accounting only, the scheduler looks up the model's published output capacity in the OpenRouter catalog, adds cost headroom for one image and the prompt, and reserves 125% of that estimated cost. It waits for outstanding reservations to settle if necessary. No local read deadline cuts off generation. The `prior_spend` amount carries forward the deleted experiment's charges against the same $30 budget. This is an estimate, not a provider-enforced account limit. OpenRouter `provider.max_price` caps the token rates. Unknown costs retain their reservation except for rejected HTTP 429 calls. The runner stops submitting if its projected total exceeds $30, the configured lower limit, a response exceeds its reservation, or too many provider failures accumulate. No tools or search are enabled.
 
 ## Image profiles
 
@@ -35,7 +35,7 @@ Native source is 4096×3072. Resolution is fixed per model, not swept. These are
 
 | Models | Input | Rationale |
 |---|---:|---|
-| DeepSeek Flash, Flash 1214 | 1536×1152 | Near the documented ~1300² pixel / 1,024-token cap. Native pilot and smaller B submissions reported 1,059 prompt tokens. |
+| DeepSeek Flash, Flash 1214 | 1536×1152 | Near the documented ~1300² pixel / 1,024-token cap. Both stages use this profile. |
 | Haiku 5.5 | 2176×1632 | Fits high-resolution limits (2,576 long edge, 4,784 visual tokens). |
 | Luna, Terra | 4096×3072 | Native with `detail: original`; 12,288 32px patches before provider processing. |
 | GLM, Inkling, Qwen | 4096×3072 | Native fallback; exact effective limit for these routes unverified. |

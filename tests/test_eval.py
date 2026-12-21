@@ -82,6 +82,9 @@ class EvalTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             output = Path(tmp) / "out"
             self.assertEqual(run(job, cases(job), "dummy", output), 1)
+            payload = post.call_args.kwargs["json"]
+            self.assertFalse(any("token" in k for k in payload))
+            self.assertEqual(payload["reasoning"], {"effort": job.reasoning})
             state, rows = snapshot(output)
             self.assertEqual(state["completed"], 2)
             self.assertEqual(state["cost"], 0.004)

@@ -1,13 +1,16 @@
 import json
 import unittest
 from io import StringIO
+from pathlib import Path
+from unittest.mock import Mock
 
 import numpy as np
 from rich.console import Console
 
 from report import bootstrap, metric, view
 from select_grids import select
-from study import CONFIG, balances, bounds, plans
+from study import CONFIG, balances, plans
+from word_search_bench.runner import request
 
 
 class StudyTests(unittest.TestCase):
@@ -18,14 +21,22 @@ class StudyTests(unittest.TestCase):
         panel = list(plans(self.cfg, "frequency"))
         self.assertEqual(len({k for k, *_ in panel}), 560)
         self.assertEqual(len({tuple(case["grid"]) for _, _, case, _ in panel}), 35)
-        worst = (
-            sum(
-                bounds(p[1:], self.cfg["max_tokens"])
-                for p in self.cfg["models"].values()
+        self.assertLess(self.cfg["prior_spend"], self.cfg["budget"])
+
+    def test_no_token_caps(self):
+        for _, job, case, prices in plans(self.cfg, "pilot"):
+            client = Mock()
+            client.post.return_value.is_error = False
+            client.post.return_value.json.return_value = {"choices": []}
+            request(client, job, case, Path("README.md"), prices=prices)
+            payload = client.post.call_args.kwargs["json"]
+            self.assertEqual(payload["reasoning"], {"effort": job.reasoning})
+            self.assertEqual(
+                set(payload), {"model", "messages", "provider", "reasoning"}
             )
-            * 102
-        )
-        self.assertLess(worst, 30)
+            self.assertEqual(
+                set(payload["provider"]), {"require_parameters", "max_price"}
+            )
 
     def test_ledger(self):
         start = {"kind": "start", "key": "x", "reserve": 0.2}

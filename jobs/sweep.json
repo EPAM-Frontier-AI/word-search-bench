@@ -7,6 +7,5 @@
   "language": "en",
   "words": ["TREE", "LEAF", "BEAR", "FISH", "BIRD", "LAKE", "ROCK", "WIND"],
   "reasoning": "none",
-  "max_tokens": 4096,
   "threshold": 0.5
 }

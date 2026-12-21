@@ -1,6 +1,6 @@
 {
   "budget": 30,
-  "max_tokens": 16384,
+  "prior_spend": 3.42532908325,
   "workers": 32,
   "efforts": ["medium", "high"],
   "seeds": [101, 102, 103, 104, 105],

@@ -23,7 +23,6 @@ class Job(BaseModel):
     language: Literal["en", "fr", "ru"] = "en"
     words: list[str] | None = None
     reasoning: Literal["none", "low", "medium", "high"] = "low"
-    max_tokens: int = Field(default=2048, ge=64, le=32768)
     threshold: float = Field(default=0.5, ge=0, le=1)
 
     @model_validator(mode="after")

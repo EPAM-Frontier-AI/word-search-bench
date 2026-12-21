@@ -73,9 +73,10 @@ def view(config, events, efforts, detail):
     records = combine(events)
     billed = sum(e.get("cost") or 0 for e in events)
     held = sum(balances(events).values()) - billed
+    prior = config["prior_spend"]
     blocks = [
         Text(
-            f"OpenRouter  ${billed:.4f} reported + ${held:.4f} reserved/unknown / ${config['budget']} cap"
+            f"OpenRouter  ${prior:.4f} prior + ${billed:.4f} reported + ${held:.4f} reserved/unknown / ${config['budget']} cap"
         )
     ]
     by_model = defaultdict(list)

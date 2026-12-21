@@ -5,6 +5,7 @@ import fcntl
 import json
 import os
 import time
+from collections import deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
@@ -32,7 +33,6 @@ def plans(config, stage):
         grids=list(map(tuple, grids)),
         seeds=seeds,
         widths=[4096],
-        max_tokens=config["max_tokens"],
     )
     if task == "words":
         jobs = [
@@ -51,9 +51,20 @@ def plans(config, stage):
                 yield key, job, case | {"width": width}, prices
 
 
-def bounds(prices, tokens):
-    # Single native photo, no tools: reserve 64k input tokens and full output.
-    return (64000 * prices[0] + tokens * prices[1]) * 1.25 / 1e6
+def reservations(config):
+    # Accounting only: reserve the cost of the provider's entire advertised
+    # output allowance plus room for one photo. Never sent to the API.
+    response = httpx.get("https://openrouter.ai/api/v1/models", timeout=30)
+    response.raise_for_status()
+    catalog = {entry["id"]: entry for entry in response.json()["data"]}
+    amounts = {}
+    for model, (_, prompt, completion) in config["models"].items():
+        spec = catalog[model]
+        capacity = (
+            spec["top_provider"].get("max_completion_tokens") or spec["context_length"]
+        )
+        amounts[model] = (64000 * prompt + capacity * completion) * 1.25 / 1e6
+    return amounts
 
 
 def read_log():
@@ -89,6 +100,8 @@ def send(client, job, case, path, prices):
 
 def run(config, stage, token):
     tasks = list(plans(config, stage))
+    reserves = reservations(config)
+    budget = min(30, config["budget"]) - config["prior_spend"]
     ROOT.mkdir(exist_ok=True, parents=True)
     with (ROOT / "ledger.jsonl").open("a", encoding="utf8") as log:
         fcntl.flock(log, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -104,7 +117,7 @@ def run(config, stage, token):
             saved = json.loads(snapshot.read_text())
             if stage != "pilot" and any(
                 saved[k] != config[k]
-                for k in ["seeds", "models", "efforts", "max_tokens", stage]
+                for k in ["seeds", "models", "efforts", "prior_spend", stage]
                 + (["targets"] if stage == "words" else [])
             ):
                 raise ValueError("Configuration changed since launch")
@@ -123,7 +136,7 @@ def run(config, stage, token):
             if e.get("status") == "error"
             and e.get("http_status") in (429, 500, 502, 503, 504)
         }
-        queue = iter(t for t in tasks if t[0] not in spent or t[0] in limited)
+        queue = deque(t for t in tasks if t[0] not in spent or t[0] in limited)
         pending = {}
         page = Image.open("baseline.jpg").convert("RGB")
         workers = config["workers"]
@@ -131,23 +144,22 @@ def run(config, stage, token):
         failures = 0
         with (
             httpx.Client(
-                headers={"Authorization": "Bearer " + token}, timeout=420
+                headers={"Authorization": "Bearer " + token},
+                timeout=httpx.Timeout(120, read=None),
             ) as client,
             ThreadPoolExecutor(workers) as pool,
         ):
             while True:
-                while not stop and len(pending) < workers:
-                    item = next(queue, None)
-                    if item is None:
+                while queue and not stop and len(pending) < workers:
+                    key, job, case, prices = queue[0]
+                    reserve = reserves[job.model]
+                    if sum(spent.values()) + reserve > budget:
+                        if not pending:
+                            raise SystemExit(
+                                "Insufficient remaining dollars to reserve another full response"
+                            )
                         break
-                    key, job, case, prices = item
-                    reserve = bounds(prices, job.max_tokens)
-                    if sum(spent.values()) + reserve > min(30, config["budget"]):
-                        print(
-                            "Budget guard; resume when reservations settle", flush=True
-                        )
-                        stop = True
-                        break
+                    queue.popleft()
                     image = f"{stage}-{case['rows']}x{case['cols']}-{case['seed']}-{case['width']}.jpg"
                     path = ROOT / image
                     if not path.exists():
