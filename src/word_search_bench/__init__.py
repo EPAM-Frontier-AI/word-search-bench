@@ -12,34 +12,79 @@ from .strict import audit, generate, load_words
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Render word searches on the photographed page"
+        description="Render word searches on the photographed page",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Examples (from the repository root):
+  uv run word-search-bench erase
+  uv run word-search-bench render trial.jpg --source assets/baseline.jpg --size 12 18 --fill c
+  uv run word-search-bench render custom.jpg --grid grid.txt --width 5120
+  uv run word-search-bench dictionaries
+  uv run word-search-bench render french.jpg --language fr --words FORÊT OCÉAN NUAGE
+  uv run word-search-bench verify french.json
+
+Run `uv run -m scripts.examples` to regenerate the examples in evidence/.""",
     )
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("dictionaries")
-    check = commands.add_parser("verify")
+    commands.add_parser("dictionaries", help="Build local target and exclusion lists")
+    check = commands.add_parser(
+        "verify", help="Check the JSON grid and answer coordinates, not the JPEG"
+    )
     check.add_argument("puzzle", type=Path)
     check.add_argument(
         "--language", choices=ALPHABETS, help="For older JSON without a language"
     )
-    blank = commands.add_parser("erase")
+    blank = commands.add_parser(
+        "erase", help="Rebuild assets/baseline.jpg from assets/img.jpg"
+    )
     blank.add_argument("--source", type=Path, default=ORIGINAL)
     blank.add_argument("--output", type=Path, default=BASELINE)
-    draw = commands.add_parser("render")
+    draw = commands.add_parser(
+        "render",
+        help="Write a puzzle JPEG",
+        description="Use --language for a validated puzzle and JSON answer key. Raw --grid and --fill inputs bypass word validation.",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
     draw.add_argument("output", type=Path)
     draw.add_argument(
         "--source", type=Path, help="Pre-erased page; otherwise erase img.jpg on demand"
     )
-    draw.add_argument("--width", type=int, default=4096)
-    draw.add_argument("--font", default="LiberationSans-Bold.ttf")
-    modes = draw.add_mutually_exclusive_group(required=True)
-    modes.add_argument("--grid", type=Path, help="UTF-8 text, one row per line")
-    modes.add_argument("--fill")
-    modes.add_argument("--language", choices=ALPHABETS)
     draw.add_argument(
-        "--size", nargs=2, type=int, metavar=("ROWS", "COLS"), default=(18, 20)
+        "--width",
+        type=int,
+        default=4096,
+        help="4:3 image width in pixels (64–8192, minimum 10 pixels per cell)",
     )
-    draw.add_argument("--words", nargs="+")
-    draw.add_argument("--seed", type=int, default=42)
+    draw.add_argument(
+        "--font",
+        default="LiberationSans-Bold.ttf",
+        help="Font name or path with matching script coverage",
+    )
+    modes = draw.add_mutually_exclusive_group(required=True)
+    modes.add_argument(
+        "--grid",
+        type=Path,
+        help="Rectangular UTF-8 text, one row per line; whitespace ignored",
+    )
+    modes.add_argument("--fill", help="Repeat one character in every cell")
+    modes.add_argument(
+        "--language",
+        choices=ALPHABETS,
+        help="Generate using local dictionaries; run dictionaries first",
+    )
+    draw.add_argument(
+        "--size",
+        nargs=2,
+        type=int,
+        metavar=("ROWS", "COLS"),
+        default=(18, 20),
+        help="Dimensions for --fill or --language",
+    )
+    draw.add_argument(
+        "--words",
+        nargs="+",
+        help="Explicit targets; otherwise sample roughly one word per 24 cells",
+    )
+    draw.add_argument("--seed", type=int, default=42, help="Random seed for generation")
     args = parser.parse_args()
     try:
         if args.command == "dictionaries":

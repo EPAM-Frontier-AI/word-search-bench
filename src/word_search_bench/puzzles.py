@@ -14,6 +14,13 @@ TARGET_COUNT = 100_000
 
 
 def dictionaries():
+    """Export uppercase, accent-preserving wordfreq lists for English, French and Russian.
+
+    dictionaries/full keeps frequency order for exclusion checks. The target
+    lists contain the 100,000 most frequent eligible words, shuffled reproducibly.
+    These are corpus entries, not curated vocabulary. Derived data: CC BY-SA 4.0.
+    See https://github.com/rspeer/wordfreq#license for source credits and terms.
+    """
     from wordfreq import iter_wordlist
 
     directory = Path("dictionaries")

@@ -10,6 +10,11 @@ CORNERS = [(382, 183), (3621, 164), (3871, 3055), (121, 3065)]
 
 
 def erase(source: Path) -> Image.Image:
+    """Replace the grid with locally sampled paper colour and simulated grain.
+
+    The mask and projection are calibrated for assets/img.jpg, not arbitrary
+    photos. Save the returned RGB image as assets/baseline.jpg for reuse.
+    """
     photo = Image.open(source).convert("RGB")
     if photo.size != SIZE:
         raise ValueError("Expected the original 4096×3072 img.jpg")
@@ -57,6 +62,12 @@ def perspective(scale, width, height):
 
 
 def render(page, grid, width, font_path):
+    """Project a rectangular sequence of letter rows onto a blank page.
+
+    Square cells are centred before projection; unused space becomes margins.
+    The 4:3 output redraws the ink at the requested width but resamples the
+    original paper. The font must cover every character in the grid.
+    """
     rows, cols = len(grid), len(grid[0])
     if not all(len(row) == cols for row in grid):
         raise ValueError("Grid rows must have the same length")
