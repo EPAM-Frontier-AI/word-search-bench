@@ -17,6 +17,14 @@ from PIL import Image
 from .catalog import KINDS, Catalog, Definition
 from .evaluation import cases
 from .photo import BASELINE, render
+from .retries import (
+    MAX_RETRIES,
+    apply_policy,
+    attempt_number,
+    attempts,
+    charge,
+    transient,
+)
 from .runner import make_payload, now, request
 
 ROOT = Path("runs/library")
@@ -119,25 +127,24 @@ def execute(root, token, budget, workers):
         for key in jobs:
             for path, out in trials(root / key):
                 if not out.exists():
-                    todo.append((key, path, out))
+                    todo.append((0, key, path, out))
                     continue
                 row = read(out)
-                if (
-                    row["status"] == "error"
-                    and row.get("http_status") == 429
-                    and not row.get("cost")
-                ):
-                    todo.append((key, path, out))
-                    continue
                 if row["status"] == "pending":
                     raise ValueError(
                         f"Unresolved request: {out}; reconcile before resuming"
                     )
-                spent += row["cost"] if row.get("cost") is not None else row["reserved"]
+                spent += sum(charge(r) for r in attempts(row))
+                if transient(row):
+                    if attempt_number(row) > MAX_RETRIES:
+                        apply_policy(row)
+                        save(out, row)
+                    else:
+                        todo.append((row.get("retry_at", 0), key, path, out))
         if not todo:
             return
         # Interleave jobs instead of sending every worker to one provider.
-        todo.sort(key=lambda t: (t[1].name, t[2].name))
+        todo.sort(key=lambda t: (t[2].name, t[3].name))
         response = httpx.get("https://openrouter.ai/api/v1/models", timeout=30)
         response.raise_for_status()
         specs = {m["id"]: m for m in response.json()["data"]}
@@ -163,35 +170,26 @@ def execute(root, token, budget, workers):
                 detail=jobs[key].model.detail,
             ):
                 raise ValueError(f"Modified request: {path}")
-            start = {"started": now(), "reserved": amounts[key]}
-            rejections = []
+            start = {
+                "started": now(),
+                "reserved": amounts[key],
+                "attempt": 1,
+                "rejections": [],
+            }
             if out.exists():
                 prior = read(out)
-                rejections = prior.pop("rejections", []) + [prior]
-            save(out, start | {"status": "pending", "rejections": rejections})
-            for attempt in range(5):
-                result = request(client, case, path / "input.jpg", payload)
-                if (
-                    result.get("http_status") != 429
-                    or result.get("cost")
-                    or attempt == 4
-                ):
-                    break
-                rejections.append(result)
-                save(out, start | {"status": "pending", "rejections": rejections})
-                time.sleep(
-                    max(10 * 2**attempt, result.get("retry_after", 0))
-                    + secrets.randbelow(6)
-                )
-            result["rejections"] = rejections
-            save(
-                out,
-                start | result | {"finished": now(), "points": points(case, result)},
-            )
+                start["attempt"] = attempt_number(prior) + 1
+                start["rejections"] = prior.pop("rejections", []) + [prior]
+            save(out, start | {"status": "pending"})
+            result = start | request(client, case, path / "input.jpg", payload)
+            result.update(finished=now(), points=points(case, result))
+            apply_policy(result)
+            save(out, result)
             return result
 
         pending = {}
-        sent = 0
+        total = len(todo)
+        finished = 0
         stop = False
         with (
             httpx.Client(
@@ -200,37 +198,62 @@ def execute(root, token, budget, workers):
             ) as client,
             ThreadPoolExecutor(workers) as pool,
         ):
-            while pending or (sent < len(todo) and not stop):
-                while sent < len(todo) and len(pending) < workers and not stop:
-                    key, path, out = todo[sent]
-                    amount = amounts[key]
-                    if spent + sum(pending.values()) + amount > budget:
+            while pending or (todo and not stop):
+                # Retries wait in the queue, never in a worker. Skip expensive
+                # reservations that don't currently fit instead of blocking peers.
+                wake = None
+                while todo and len(pending) < workers and not stop:
+                    available = (
+                        budget - spent - sum(amounts[k] for k, _, _ in pending.values())
+                    )
+                    feasible = [
+                        (ready, i)
+                        for i, (ready, k, _, _) in enumerate(todo)
+                        if amounts[k] <= available
+                    ]
+                    if not feasible:
                         if not pending:
                             raise ValueError(
-                                f"Budget guard: need ${amount:.4f} available for {key}"
+                                "Budget guard: cannot reserve another request"
                             )
                         break
-                    pending[pool.submit(submit, key, path, out)] = amount
-                    sent += 1
+                    now_s = time.time()
+                    index = next((i for ready, i in feasible if ready <= now_s), None)
+                    if index is None:
+                        ready, index = min(feasible)
+                        wake = ready - now_s
+                        if pending:
+                            break
+                        time.sleep(wake)
+                    _, key, path, out = todo.pop(index)
+                    pending[pool.submit(submit, key, path, out)] = (key, path, out)
+                    wake = None
                 if not pending:
                     break
-                for future in wait(pending, return_when=FIRST_COMPLETED)[0]:
-                    reserved = pending.pop(future)
+                for future in wait(pending, timeout=wake, return_when=FIRST_COMPLETED)[
+                    0
+                ]:
+                    key, path, out = pending.pop(future)
                     result = future.result()
-                    cost = result.get("cost")
-                    rejected = result.get("http_status") == 429 and not cost
-                    if not rejected:
-                        spent += cost if cost is not None else reserved
-                        stop |= (
-                            (
-                                result["status"] == "error"
-                                and result.get("outcome") != "provider_error"
-                            )
-                            or cost is None
-                            or cost > reserved
+                    spent += charge(result)
+                    if result["status"] == "retrying":
+                        todo.insert(0, (result["retry_at"], key, path, out))
+                    else:
+                        finished += 1
+                    permanent = (
+                        result["status"] == "error"
+                        and result.get("outcome") != "retry_exhausted"
+                    )
+                    stop |= (
+                        permanent
+                        or charge(result) > amounts[key]
+                        or (
+                            result["status"] in ("ok", "invalid")
+                            and result.get("cost") is None
                         )
+                    )
                     print(
-                        f"{sent - len(pending)}/{len(todo)} {result['status']} ${spent:.5f}",
+                        f"{finished}/{total} {key} {result['status']} attempt={result['attempt']} ${spent:.5f}",
                         flush=True,
                     )
         if stop:

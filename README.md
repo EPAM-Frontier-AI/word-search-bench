@@ -33,4 +33,4 @@ uv run word-eval browse demo     # Inspect a running or completed evaluation
 
 Select a job to see scores by grid size, then a trial to compare the model’s answer with the ground truth. Press **Enter** to refresh, **b** to go back, or **q** to quit.
 
-Pass multiple run names to compare models on matching tasks. The viewer shows scores, 95% confidence intervals, cost, tokens, and latency. A dash means the job is incomplete or has unresolved provider errors. Images, prompts, and responses are saved under `runs/library/<run>/<job>/`.
+Pass multiple run names to compare models on matching tasks. The viewer shows scores, 95% confidence intervals, cost, tokens, and latency. Transient failures get three retries before scoring zero. A dash means the job is incomplete or has unresolved errors. Images, prompts, and responses are saved under `runs/library/<run>/<job>/`.

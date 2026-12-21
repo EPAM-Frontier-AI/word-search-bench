@@ -31,12 +31,12 @@ def audit(run):
         if truth != r["truth"]:
             raise ValueError(f"Ground truth mismatch: {key}")
         old = r.get("status", "pending")
-        if old in ("pending", "error"):
-            new = {
-                "outcome": "pending"
-                if old == "pending"
-                else r.get("outcome", "transport_error")
-            }
+        if old in ("pending", "retrying"):
+            new = {"outcome": "pending"}
+        elif r.get("outcome") == "retry_exhausted":
+            new = {"outcome": "retry_exhausted", "parsed": False, "score": 0}
+        elif old == "error":
+            new = {"outcome": r.get("outcome", "transport_error")}
         else:
             new = grade(truth, r.get("response"), r.get("finish_reason"))
         if new.get("parsed"):

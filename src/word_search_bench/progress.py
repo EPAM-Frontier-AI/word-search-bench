@@ -13,6 +13,7 @@ from rich.table import Table
 from rich.text import Text
 
 from .browser import load_result
+from .retries import accounting
 from .workspace import read, trials
 
 
@@ -32,7 +33,7 @@ class Progress:
 
     def add(self, row, *, count_cost=True):
         status = row.get("status", "pending")
-        if status == "pending":
+        if status in ("pending", "retrying"):
             self.pending += 1
         elif status == "ok":
             self.ok += 1
@@ -40,6 +41,8 @@ class Progress:
             self.invalid += 1
         else:
             self.errors += 1
+        if row.get("unknown_cost"):
+            self.unknown += 1
         if row.get("cost") is not None:
             if count_cost:
                 self.cost += row["cost"]
@@ -67,7 +70,7 @@ def library(root):
         p = Progress(len(task["grids"]) * task["trials"] * task["repetitions"])
         for _, out in trials(folder):
             if out.is_file():
-                p.add(read(out))
+                p.add(accounting(read(out)))
         jobs[name] = p
     return jobs, locked(root / "lock")
 
@@ -211,7 +214,7 @@ def results_frame(root, effort=None):
                 continue
             result = load_result(out)
             overall.add(result)
-            if result["status"] == "pending":
+            if result["status"] in ("pending", "retrying"):
                 continue
             case = read(path / "input.json")
             grid = case["rows"], case["cols"]
@@ -263,7 +266,7 @@ def results_frame(root, effort=None):
         blocks.append(table)
     blocks.append(
         Text(
-            "* partial mean   · no score   invalid = 0   provider errors excluded",
+            "* partial mean   · no score   invalid or retries exhausted = 0",
             style="dim",
         )
     )

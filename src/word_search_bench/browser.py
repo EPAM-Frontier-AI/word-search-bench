@@ -10,12 +10,13 @@ from rich.console import Console
 from rich.table import Table
 
 from .frequency import grade
+from .retries import accounting
 from .workspace import read, trials
 
 
 def load_result(out):
     """Apply the same parser to pre-update and resumed trials without rewriting them."""
-    row = read(out)
+    row = accounting(read(out))
     if row["status"] not in ("ok", "invalid") or "parsed" in row:
         return row
     case = read(out.parent / "input.json")
@@ -50,15 +51,16 @@ def summary(folder):
         if not out.exists():
             continue
         result = load_result(out)
-        if result["status"] == "pending":
-            continue
-        done += 1
-        bad += result["status"] != "ok"
-        unknown |= result.get("cost") is None
+        waiting = result["status"] in ("pending", "retrying")
+        done += not waiting
+        bad += not waiting and result["status"] != "ok"
+        unknown |= result.get("unknown_cost", False) or (
+            result.get("cost") is None and not waiting
+        )
         cost += result.get("cost") or 0
         tokens += result.get("usage", {}).get("total_tokens", 0)
         elapsed += result.get("seconds", 0)
-        if result.get("points") is None:
+        if waiting or result.get("points") is None:
             continue
         case = read(path / "input.json")
         grouped[case["rows"], case["cols"]][path].append(result["points"])
@@ -170,7 +172,9 @@ def detail(console, folder):
             f"{case['rows']}×{case['cols']}" if case else "–",
             str(case["seed"]) if case else "–",
             out.stem.split("-")[-1],
-            result.get("outcome", result.get("status", "–")),
+            "retrying"
+            if result.get("status") == "retrying"
+            else result.get("outcome", result.get("status", "–")),
             f"{result['points']:.1%}" if result.get("points") is not None else "–",
             str(result.get("cost", "–")),
             f"{result['seconds']:.1f}" if "seconds" in result else "–",

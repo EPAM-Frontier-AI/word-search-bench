@@ -48,7 +48,7 @@ def request(client, case, path, payload):
         result.update(raw_response=response.text, http_status=response.status_code)
         if response.is_error:
             delay = response.headers.get("retry-after", "")
-            if response.status_code == 429 and delay.isdecimal():
+            if delay.isdecimal():
                 result["retry_after"] = int(delay)
             response.raise_for_status()
         data = response.json()
@@ -61,6 +61,16 @@ def request(client, case, path, payload):
             cost=usage.get("cost"),
         )
         choice = data["choices"][0]
+        if choice.get("finish_reason") == "error" or choice.get("error"):
+            result.update(
+                status="error",
+                outcome="provider_error",
+                parsed=False,
+                error="Provider generation error",
+                finish_reason="error",
+                seconds=time.monotonic() - start,
+            )
+            return result
         text = choice["message"]["content"]
         result.update(response=text, finish_reason=choice.get("finish_reason"))
         try:
