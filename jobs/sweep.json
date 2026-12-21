@@ -1,0 +1,12 @@
+{
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "tasks": ["count", "frequency", "words"],
+  "grids": [[10, 12], [14, 16], [18, 20], [24, 28], [32, 36]],
+  "widths": [512, 1024, 1600],
+  "seeds": [42, 43, 44],
+  "language": "en",
+  "words": ["TREE", "LEAF", "BEAR", "FISH", "BIRD", "LAKE", "ROCK", "WIND"],
+  "reasoning": "none",
+  "max_tokens": 4096,
+  "threshold": 0.5
+}
