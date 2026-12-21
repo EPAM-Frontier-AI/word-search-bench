@@ -276,6 +276,8 @@ def view(config, events, efforts, detail):
             "Variance",
             "95% CI",
             "Soft/Recall",
+            "Valid mean",
+            "Limit",
             "Mean s",
             padding=0,
         )
@@ -283,11 +285,13 @@ def view(config, events, efforts, detail):
             if not g or e not in efforts:
                 continue
             scores, aux = zip(*g.values())
-            seconds = [
-                x["seconds"]
+            subset = [
+                x
                 for x in by_model[model, e]
                 if (x["task"], x["rows"], x["cols"]) == (task, r, c)
             ]
+            seconds = [x["seconds"] for x in subset]
+            valid_scores = [metric(x)[0] for x in subset if x["status"] == "ok"]
             stats.add_row(
                 model.split("/")[1],
                 e,
@@ -299,6 +303,8 @@ def view(config, events, efforts, detail):
                 f"{np.var(scores, ddof=1):.4f}" if len(g) > 1 else "–",
                 interval(bootstrap([scores], task)) if len(g) == n else "–",
                 f"{mean(aux):.1%}",
+                f"{mean(valid_scores):.1%}" if valid_scores else "–",
+                str(sum(x.get("finish_reason") == "length" for x in subset)),
                 f"{mean(seconds):.1f}",
             )
         blocks.append(stats)
