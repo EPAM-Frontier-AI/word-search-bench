@@ -10,11 +10,13 @@
     "qwen": {"id":"qwen/qwen4-35b-a3b", "width":4096, "input_usd_per_million":0.02, "output_usd_per_million":0.15}
   },
   "tasks": {
-    "frequency": {"type":"letter_frequency", "language":"en", "grids":[[5,6],[8,9],[11,12],[14,16],[18,20],[24,27],[32,36]], "trials":5, "repetitions":1},
+    "frequency": {"type":"letter_frequency", "language":"en", "grids":[[5,6],[8,9],[11,12],[14,16],[18,20],[24,27],[32,36],[36,40],[40,45],[48,54],[56,63],[64,72],[80,90],[96,108],[112,126]], "trials":5, "repetitions":1},
+    "frequency-large": {"type":"letter_frequency", "language":"en", "grids":[[36,40],[40,45],[48,54],[56,63],[64,72],[80,90],[96,108],[112,126]], "trials":5, "repetitions":1},
     "search": {"type":"word_search", "language":"en", "grids":[[11,12],[14,16],[18,20],[24,27]], "trials":5, "repetitions":1, "word_lengths":[4,5,6,7], "cells_per_word":24}
   },
   "ensembles": {
     "counting": [{"models":["flash1214","flash","luna","terra","haiku","glm","inkling","qwen"],"efforts":["medium","high"],"tasks":["frequency"]}],
+    "counting-large": [{"models":["flash1214","flash","luna","terra","haiku","glm","inkling","qwen"],"efforts":["medium","high"],"tasks":["frequency-large"]}],
     "search-pilot": [{"models":["flash1214","qwen"],"efforts":["medium"],"tasks":["search"]}],
     "combined": ["counting", "search-pilot"]
   }
