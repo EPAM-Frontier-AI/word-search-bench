@@ -22,6 +22,7 @@ class Job(BaseModel):
     seeds: list[int] = [42]
     language: Literal["en", "fr", "ru"] = "en"
     words: list[str] | None = None
+    cells_per_word: int = Field(default=24, ge=12)
     reasoning: Literal["none", "low", "medium", "high"] = "low"
     threshold: float = Field(default=0.5, ge=0, le=1)
 
@@ -52,11 +53,19 @@ def normalize(word):
     return unicodedata.normalize("NFC", word.strip().upper())
 
 
-def cases(job):
+def cases(job, *, word_salt=""):
     alphabet = ALPHABETS[job.language]
     for task, (r, c), seed in product(job.tasks, job.grids, job.seeds):
         if task == "words":
-            grid, answers, truth = generate(r, c, job.language, job.words, seed)
+            puzzle_seed = f"{word_salt}:{seed}" if word_salt else seed
+            grid, answers, truth = generate(
+                r,
+                c,
+                job.language,
+                job.words,
+                puzzle_seed,
+                cells_per_word=job.cells_per_word,
+            )
             lang = {"en": "English", "fr": "French", "ru": "Russian"}[job.language]
             prompt = f'Find all {len(truth)} hidden {lang} words of at least four letters in this grid. Search straight lines in all eight directions, including backwards and diagonals. Preserve accents. Return only JSON: {{"words":["..."]}}.'
         else:

@@ -6,13 +6,7 @@
   "seeds": [101, 102, 103, 104, 105],
   "frequency": [[5,6],[8,9],[11,12],[14,16],[18,20],[24,27],[32,36]],
   "words": [],
-  "targets": {
-    "101": ["WOOD", "BOAT", "DAWN", "HAND", "PLUM", "GOLD", "BIRD", "ROAD"],
-    "102": ["SEAL", "LEAF", "FIRE", "WARM", "COLD", "LAKE", "FARM", "WAVE"],
-    "103": ["RAIN", "HILL", "MAZE", "DUCK", "BLUE", "JUMP", "BELL", "SHOE"],
-    "104": ["MINT", "FROG", "FISH", "BEAR", "HOME", "TREE", "SOUP", "CAKE"],
-    "105": ["DUSK", "PEAR", "HAWK", "ROCK", "WIRE", "PINK", "FALL", "WIND"]
-  },
+  "cells_per_word": 24,
   "models": {
     "deepseek/deepseek-v4.1-flash-1214": [1536,0.034,0.6],
     "deepseek/deepseek-v4.1-flash": [1536,0.13,0.59],

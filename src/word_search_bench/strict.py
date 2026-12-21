@@ -1,6 +1,7 @@
 """Exact word matching in the eight straight-line directions."""
 
 import random
+from functools import lru_cache
 from pathlib import Path
 
 from .puzzles import ALPHABETS, TARGET_COUNT, place
@@ -78,30 +79,59 @@ def audit(grid, words, answers, lexicon):
         raise ValueError(f"{len(extras)} unexpected matches; first: {extras[:5]}")
 
 
-def generate(rows, cols, language, words, seed):
-    rng = random.Random(seed)
+@lru_cache(maxsize=1)
+def vocabulary(language):
     ranked = load_words(language)
-    lexicon = set(ranked)
+    lexicon = frozenset(ranked)
+    targets = set(load_words(language, targets=True))
+    # Exclude proper names and abbreviations when a local spelling list exists.
+    spelling = Path("/usr/share/dict/american-english")
+    if language == "en" and spelling.is_file():
+        targets.intersection_update(
+            w.upper()
+            for w in spelling.read_text(encoding="utf8").split()
+            if w.islower()
+        )
+    pools = {n: [] for n in range(4, 8)}
+    for word in ranked[:40000]:
+        if len(word) in pools and word in targets and not conflict(word, lexicon):
+            pools[len(word)].append(word)
+    return lexicon, pools
+
+
+def sample_words(rows, cols, pools, rng, cells_per_word):
+    count = max(1, round(rows * cols / cells_per_word))
+    bins = {
+        n: words.copy() for n, words in pools.items() if n <= max(rows, cols) and words
+    }
+    if sum(map(len, bins.values())) < count:
+        raise ValueError("Not enough distinct compatible words for this grid")
+    # Mix lengths instead of letting the much larger four-letter pool dominate.
+    lengths = [4, 5, 6, 4, 5, 6, 4, 5, 6, 7]
+    chosen = []
+    for i in range(count):
+        n = lengths[i % len(lengths)]
+        if n not in bins:
+            n = rng.choice(list(bins))
+        bucket = bins[n]
+        chosen.append(bucket.pop(int(len(bucket) * rng.random() ** 2)))
+        if not bucket:
+            del bins[n]
+    rng.shuffle(chosen)
+    return chosen
+
+
+def generate(rows, cols, language, words, seed, *, cells_per_word=24):
+    rng = random.Random(f"{seed}:{rows}x{cols}" if words is None else seed)
     alphabet = ALPHABETS[language]
     if words is None:
-        targets = set(load_words(language, targets=True))
-        entries = [word for word in ranked if word in targets]
-        words = []
-        for _ in range(5000):
-            candidate = entries[int(len(entries) * rng.random() ** 3)]
-            if (
-                len(candidate) <= min(12, max(rows, cols))
-                and candidate not in words
-                and not conflict(candidate, lexicon)
-            ):
-                words.append(candidate)
-                if len(words) == 8:
-                    break
-        else:
-            raise ValueError("Not enough compatible targets; increase the grid size")
+        lexicon, pools = vocabulary(language)
+        words = sample_words(rows, cols, pools, rng, cells_per_word)
+    else:
+        lexicon = set(load_words(language))
+        lexicon.update(words)
     if len(set(words)) != len(words):
         raise ValueError("Duplicate targets")
-    lexicon.update(words)
     for word in words:
         if not 4 <= len(word) <= max(rows, cols) or not set(word) <= set(alphabet):
             raise ValueError(
@@ -113,13 +143,15 @@ def generate(rows, cols, language, words, seed):
             )
     longest = max(map(len, lexicon))
     filler = "ABCDEFGHIJKLMNOPQRSTUVWXYZÉÈÀÇ" if language == "fr" else alphabet
+
+    def valid(grid, answers):
+        return next(unexpected(grid, answers, lexicon, longest), None) is None
+
     for _ in range(30):
-        placement = place(rows, cols, words, rng)
+        placement = place(rows, cols, words, rng, valid)
         if placement is None:
             continue
         fixed, answers = placement
-        if next(unexpected(fixed, answers, lexicon, longest), None):
-            continue
         grid = [[ch or rng.choice(filler) for ch in row] for row in fixed]
         for _ in range(60):
             extras = list(unexpected(grid, answers, lexicon, longest))

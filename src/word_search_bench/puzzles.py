@@ -34,7 +34,7 @@ def dictionaries():
         print(f"{lang}: {len(targets):,} targets, {len(words):,} full")
 
 
-def place(rows, cols, words, rng):
+def place(rows, cols, words, rng, valid):
     grid = [[""] * cols for _ in range(rows)]
     answers = {}
     for word in sorted(words, key=len, reverse=True):
@@ -51,13 +51,21 @@ def place(rows, cols, words, rng):
                             for i, ch in enumerate(word)
                         ):
                             candidates.append((r, c, dr, dc))
-        if not candidates:
+        for r, c, dr, dc in rng.sample(candidates, min(40, len(candidates))):
+            added = []
+            for i, ch in enumerate(word):
+                y, x = r + i * dr, c + i * dc
+                if not grid[y][x]:
+                    grid[y][x] = ch
+                    added.append((y, x))
+            answers[word] = [
+                [r + 1, c + 1],
+                [r + 1 + dr * (len(word) - 1), c + 1 + dc * (len(word) - 1)],
+            ]
+            if valid(grid, answers):
+                break
+            for y, x in added:
+                grid[y][x] = ""
+        else:
             return None
-        r, c, dr, dc = rng.choice(candidates)
-        for i, ch in enumerate(word):
-            grid[r + i * dr][c + i * dc] = ch
-        answers[word] = [
-            [r + 1, c + 1],
-            [r + 1 + dr * (len(word) - 1), c + 1 + dc * (len(word) - 1)],
-        ]
     return grid, answers

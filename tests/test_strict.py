@@ -5,6 +5,17 @@ from word_search_bench.strict import audit, generate, matches
 
 
 class StrictTests(unittest.TestCase):
+    def test_density_and_length_mix(self):
+        from random import Random
+
+        from word_search_bench.strict import sample_words
+
+        pools = {n: [chr(65 + i) * n for i in range(26)] for n in range(4, 8)}
+        for rows, cols, count in [(11, 12, 6), (18, 20, 15), (24, 27, 27)]:
+            words = sample_words(rows, cols, pools, Random(42), 24)
+            self.assertEqual(len(set(words)), count)
+            self.assertTrue({4, 5, 6} <= set(map(len, words)))
+
     def test_all_directions(self):
         for dr in (-1, 0, 1):
             for dc in (-1, 0, 1):

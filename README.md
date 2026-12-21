@@ -17,7 +17,7 @@ uv run word-search-bench render russian.jpg --language ru --seed 17
 
 - `--grid` reads a rectangular UTF-8 text file, one row per line, ignoring whitespace. Case and accents are preserved. For example, `printf 'CAT\nAPE\nTEN\n' > grid.txt`.
 - `--size ROWS COLS` defaults to 18 × 20 for fill and puzzle modes. Cells are square before perspective projection; unmatched proportions leave margins. `--width` preserves the 4:3 photo, defaults to 4096 and supports 64–8192 pixels subject to a 10-pixel cell minimum. Higher resolutions redraw the ink but upscale the original paper.
-- `--language en|fr|ru` places supplied words or samples eight from the local list. Words may cross and run in any of eight directions. If placement fails, change the seed or increase the grid. A sibling JSON file records the grid, targets and intended start/end coordinates (one-based row, column). Automatic target selection favours frequent words (4–12 letters) from the 100,000-word target list.
+- `--language en|fr|ru` places supplied words or samples one target per 24 grid cells (rounded, minimum one). Words may cross and run in any of eight directions. If placement fails, change the seed or increase the grid. A sibling JSON file records the grid, targets and intended start/end coordinates (one-based row, column). Automatic selection mixes 4–7 letter words from the 100,000-word target list that rank in the top 40,000 and pass strict exclusion. When installed, `/usr/share/dict/american-english` filters out names and abbreviations by requiring a lowercase spelling.
 
 ## Multi-model research
 
@@ -40,7 +40,7 @@ Copy `jobs/smoke.json` (8 requests) or `jobs/sweep.json` (135 requests). Each jo
 
 - `count`: exact total number of letters, with absolute error saved. This can be solved by counting rows and columns.
 - `frequency`: fraction of letters with correct counts over the union of nonzero predicted and true letters. Uses the same random alphabet grid as `count`.
-- `words`: fraction of unique targets recovered (recall), alongside precision. The prompt states the number of targets. Supply fixed `words` or omit for eight sampled targets. Predictions are case-insensitive, accent-sensitive, deduplicated and scored by spelling, not coordinates.
+- `words`: fraction of unique targets recovered (recall), alongside precision. The prompt states the number of targets. Supply fixed `words` or omit for dictionary sampling; `cells_per_word` controls density. Predictions are case-insensitive, accent-sensitive, deduplicated and scored by spelling, not coordinates.
 
 The viewer averages scores over seeds, sorted by cell count per task and width. `LOW` marks a complete valid group below `threshold` (default 0.5); the first such grid is a descriptive warning, not a statistically established breakpoint. Use multiple seeds. Malformed or missing answers score zero and flag the group `INVALID` or `LIMIT` instead. Provider errors stop the job without a score for that request. Runs with errors return nonzero.
 

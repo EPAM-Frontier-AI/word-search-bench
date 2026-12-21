@@ -4,6 +4,7 @@ import argparse
 import fcntl
 import json
 import os
+import secrets
 import time
 from collections import deque
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -33,15 +34,9 @@ def plans(config, stage):
         grids=list(map(tuple, grids)),
         seeds=seeds,
         widths=[4096],
+        cells_per_word=config.get("cells_per_word", 24),
     )
-    if task == "words":
-        jobs = [
-            base.model_copy(update={"seeds": [s], "words": config["targets"][str(s)]})
-            for s in seeds
-        ]
-    else:
-        jobs = [base]
-    for case in (case for template in jobs for case in cases(template)):
+    for case in cases(base, word_salt=config.get("word_salt", "")):
         for effort in config["efforts"]:
             for model, (width, *prices) in models.items():
                 job = base.model_copy(
@@ -99,7 +94,6 @@ def send(client, job, case, path, prices):
 
 
 def run(config, stage, token):
-    tasks = list(plans(config, stage))
     reserves = reservations(config)
     budget = min(30, config["budget"]) - config["prior_spend"]
     ROOT.mkdir(exist_ok=True, parents=True)
@@ -118,10 +112,15 @@ def run(config, stage, token):
             if stage != "pilot" and any(
                 saved[k] != config[k]
                 for k in ["seeds", "models", "efforts", "prior_spend", stage]
-                + (["targets"] if stage == "words" else [])
+                + (["cells_per_word"] if stage == "words" else [])
             ):
                 raise ValueError("Configuration changed since launch")
-        else:
+            if stage == "words":
+                config = config | {"word_salt": saved["word_salt"]}
+        elif stage == "words":
+            config = config | {"word_salt": secrets.token_hex(12)}
+        tasks = list(plans(config, stage))
+        if not snapshot.exists():
             snapshot.write_text(json.dumps(config, indent=2))
 
         def record(**data):
