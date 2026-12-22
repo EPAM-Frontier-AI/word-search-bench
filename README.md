@@ -15,15 +15,15 @@ Highlights show sample answers. Models see [unmarked grids](assets/samples/READM
 
 ## English results
 
-**2,445 baseline trials** across two tasks, plus ten 48×54 extension trials. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
+**2,565 baseline trials** across two tasks, plus ten 48×54 extension trials. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
 
 Read each pair of graphs left to right as grids get denser. The left graph averages complete effort settings within each model, then gives each model equal weight. The right follows the single model and effort with the best overall score, not a different winner at each size.
 
 ### Word search
 
-**GPT-6.2 Sol at high effort found 86.2% of targets** (95% CI 84.6–87.7%), compared with 83.7% for GPT-6.1 Terra at high effort. On 40×45 grids they found 75% and 72%, respectively. Both averaged at most 0.10 hallucinations per reply.
+**GPT-6.3 Astra at high effort found 95.9% of targets** (95% CI 95.2–96.6%). On 40×45 grids it still found 91.7%, compared with 74.7% for GPT-6.2 Sol high. Astra high averaged 0.33 hallucinations per reply versus Sol high’s 0.10.
 
-Nine models, 17 model/effort combinations, six sizes and ten puzzles per size: 1,020 trials ($20.33). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. Three unusable replies scored zero for words found and were excluded from the hallucination average.
+Ten models, 19 model/effort combinations, six sizes and ten puzzles per size: 1,140 trials ($49.98). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. Three unusable replies scored zero for words found and were excluded from the hallucination average.
 
 ![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
 
@@ -43,7 +43,7 @@ We sent GPT-4.1 the same tasks without a reasoning setting (`None` in the leader
 
 ### Both tasks at a glance
 
-Sol high led both tasks, but the rankings diverge below it. Claude Haiku 5.5 at high effort counted 57.3% of letter categories correctly but found only 15.0% of the hidden words. GPT-6.1 Terra at high effort found 83.7% but counted fewer than half the letter categories exactly right. The two tasks reward different skills.
+Sol high led the combined view among profiles with both tasks complete. Astra’s search results are shown above; its counting run is still in progress. Claude Haiku 5.5 at high effort counted 57.3% of letter categories correctly but found only 15.0% of the hidden words. GPT-6.1 Terra at high effort found 83.7% but counted fewer than half the letter categories exactly right. The two tasks reward different skills.
 
 ![Counting and search scores side by side, sorted by their equal-weight mean](results/charts/overview-en-v1.png)
 
