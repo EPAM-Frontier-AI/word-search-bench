@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "run": "astra-count-en",
+  "created": "2026-12-22T07:14:45.822050+00:00",
+  "jobs": {
+    "astra.medium.frequency-v1": {
+      "model": {
+        "id": "openai/gpt-6.3-astra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 8.0,
+        "output_usd_per_million": 40.0
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "astra.high.frequency-v1": {
+      "model": {
+        "id": "openai/gpt-6.3-astra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 8.0,
+        "output_usd_per_million": 40.0
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    }
+  }
+}
