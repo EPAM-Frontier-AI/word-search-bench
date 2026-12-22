@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from statistics import mean, median
 
-from scripts.charts import NAMES
+from scripts.charts import NAMES, PALETTE
 from word_search_bench.corpus import CORPUS, estimate, merge, samples
 
 
@@ -48,7 +48,11 @@ def board(models, grids, search):
         if search:
             item["hall"], item["hallCI"] = estimate(panels, grids, "hallucinated")
         items.append(item)
-    return {"grids": [f"{h}×{w}" for h, w in grids], "rows": items}
+    return {
+        "grids": [f"{h}×{w}" for h, w in grids],
+        "rows": items,
+        "palette": PALETTE["search" if search else "count"],
+    }
 
 
 def build(roots):

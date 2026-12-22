@@ -105,7 +105,11 @@ function render() {
   }[task];
   $("#legend").textContent = both
     ? "Counting / search · Higher is better"
-    : "Darker = higher accuracy · Rows × columns · Cells in %";
+    : "Accuracy (%) · Rows × columns";
+  if (!both) {
+    const ramp = el($("#legend"), "span", null, "ramp");
+    ramp.style.background = `linear-gradient(to right,${board.palette.join(",")})`;
+  }
   const cols = [
     ["name", "Model"],
     ["effort", "Effort"],
@@ -114,7 +118,7 @@ function render() {
   if (!both) cols.push(["ci", "95% CI"]);
   if (task === "search") cols.push(["hall", "Hall./reply"]);
   board.grids.forEach((g, i) => cols.push([i, g]));
-  cols.push(["bad", "Bad"], ["cost", "Cost"]);
+  cols.push(["bad", "Invalid"], ["cost", "Cost"]);
   const val = (r, k) => (typeof k === "number" ? r.cells[k] : r[k]);
   rows.sort((a, b) => {
     const x = val(a, sort),
@@ -160,8 +164,12 @@ function render() {
         td.className = "heat";
         td.textContent = both ? pct(x) : Math.round(x * 100);
         td.title = `${r.name} · ${board.grids[k]} · ${pct(x)}`;
-        td.style.background = `color-mix(in srgb, ${both && k === 0 ? "#913c2c" : "var(--accent)"} ${100 * x}%, #fcf8ed)`;
-        if (x >= 0.59) td.style.color = "white";
+        const palette = both
+          ? (k === 0 ? data.count : search).palette
+          : board.palette;
+        const level = Math.round(10 * x);
+        td.style.background = palette[level];
+        if (level >= 6) td.style.color = "white";
       } else
         td.textContent =
           k === "score"

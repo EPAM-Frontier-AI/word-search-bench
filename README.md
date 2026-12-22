@@ -17,17 +17,23 @@ Highlights show sample answers. Models see [unmarked grids](assets/samples/READM
 
 **2,310 trials** across two tasks. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
 
+Read each pair of graphs left to right as grids get denser. The left graph averages complete effort settings within each model, then gives each model equal weight. The right follows the single model and effort with the best overall score, not a different winner at each size.
+
 ### Word search
 
 **GPT-6.2 Sol at high effort found 86.2% of targets** (95% CI 84.6–87.7%), compared with 83.7% for GPT-6.1 Terra at high effort. On 40×45 grids they found 75% and 72%, respectively. Both averaged at most 0.10 hallucinations per reply.
 
 Eight models × two reasoning efforts × six sizes × ten puzzles = 960 trials ($20.22). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. Three unusable replies scored zero for words found and were excluded from the hallucination average.
 
+![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
+
 ![Word-search recall by grid size, hallucinations per reply and cost](results/charts/word_search-en-v1.png)
 
 ### Letter frequency
 
 Nine models, two reasoning efforts, five puzzles per size. **GPT-6.2 Sol at high effort averaged 80.9%** (95% CI 78.8–83.3%), including 13 unusable answers scored as zero. No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 exhausted retries and one unresolved provider error.
+
+![Letter counting by grid size: model average and the overall leader](results/charts/trends-letter_frequency-en-v1.png)
 
 ![Exact letter-count accuracy across 15 grid sizes](results/charts/letter_frequency-en-v1.png)
 

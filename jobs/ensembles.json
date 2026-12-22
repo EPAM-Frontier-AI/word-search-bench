@@ -1,4 +1,5 @@
 {
+  "glimmer-en": [{"models": ["glimmer"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search", "search-large"]}],
   "sol-astra": [{"models": ["sol", "astra"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search"]}],
   "multilingual-core": [{"models": ["qwen", "glm", "haiku", "luna", "flash1214"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search", "search-large", "frequency-ru-v1", "search-ru", "search-large-ru"]}],
   "multilingual-next": [{"models": ["flash", "terra"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search", "search-large", "frequency-ru-v1", "search-ru", "search-large-ru"]}],

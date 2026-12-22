@@ -52,7 +52,7 @@ def example(run, job, name):
     ).resize(photo.size, Image.Resampling.LANCZOS)
     highlighted = ImageChops.multiply(
         photo,
-        Image.new("RGB", photo.size, "#ffc677" if name == "frequency" else "#92ebcb"),
+        Image.new("RGB", photo.size, "#ff9f6c" if name == "frequency" else "#9eb2ff"),
     )
     photo.paste(highlighted, mask=mask)
     return photo, caption
@@ -68,26 +68,26 @@ def main():
         ),
         ("Word search", "search-01", "flash1214.high.search", "search"),
     ]
-    canvas = Image.new("RGB", (2472, 1160), "#fcf7ed")
+    canvas = Image.new("RGB", (2472, 1160), "#f5f7fc")
     pen = ImageDraw.Draw(canvas)
     for index, (title, run, job, name) in enumerate(panels):
         photo, caption = example(run, job, name)
         x = 24 + index * 1224
-        accent = ["#923d2c", "#155449"][index]
+        accent = ["#b23c22", "#394ac3"][index]
         canvas.paste(photo.resize((1200, 900), Image.Resampling.LANCZOS), (x, 132))
         pen.text(
             (x + 600, 66),
             title,
             anchor="mm",
             fill=accent,
-            font=ImageFont.truetype("LiberationSerif-Bold.ttf", 75),
+            font=ImageFont.truetype("docs/fonts/IBMPlexSans-SemiBold.woff2", 70),
         )
         pen.text(
             (x + 600, 1094),
             caption,
             anchor="mm",
             fill=accent,
-            font=ImageFont.truetype("LiberationSans-Bold.ttf", 48),
+            font=ImageFont.truetype("docs/fonts/IBMPlexMono-Regular.woff2", 46),
         )
     canvas.save(SAMPLES / "tasks.jpg", quality=93, subsampling=0, optimize=True)
 

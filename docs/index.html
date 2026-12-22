@@ -5,28 +5,50 @@
   <title>Word Search Bench · Vision leaderboard</title>
   <link rel="stylesheet" href="style.css" />
   <header>
-    <a class="brand" href="./"
-      ><span class="mark" aria-hidden="true">W</span> Word Search Bench</a
-    ><a href="#method">Method ↓</a>
+    <h1>Word Search <span>Bench</span></h1>
+    <a href="#method">Method</a>
+    <a href="https://github.com/maxim-saplin/word-search-bench">GitHub ↗</a>
   </header>
   <main>
-    <div class="intro">
-      <div>
-        <h1>How sharp is model vision?</h1>
-        <p>
-          Same café photo, denser grids. See which models can still find words
-          and count letters.
-        </p>
-      </div>
-      <div id="stats"></div>
-    </div>
     <nav aria-label="Task">
-      <button data-task="search">Word search</button
-      ><button data-task="count">Letter counts</button
-      ><button data-task="both">Both tasks</button>
+      <button data-task="search">
+        <svg viewBox="0 0 64 48" aria-hidden="true">
+          <rect x="0" y="16" width="63" height="16" rx="8" />
+          <rect x="33" width="15" height="48" rx="7.5" />
+          <text x="4" y="12">WNAP</text>
+          <text x="4" y="28">FIND</text>
+          <text x="4" y="44">RCYT</text></svg
+        ><span>Word search<small>Find words across and down</small></span>
+      </button>
+      <button data-task="count">
+        <svg viewBox="0 0 64 48" aria-hidden="true">
+          <circle cx="8" cy="8" r="8" />
+          <circle cx="56" cy="24" r="8" />
+          <circle cx="24" cy="40" r="8" />
+          <text x="4" y="12">FZRA</text>
+          <text x="4" y="28">CUJF</text>
+          <text x="4" y="44">VFLH</text></svg
+        ><span>Letter counts<small>Count each distinct letter</small></span>
+      </button>
+      <button data-task="both">
+        <svg viewBox="0 0 64 48" aria-hidden="true">
+          <path
+            d="M3 10H55M3 24H39M3 38H47"
+            fill="none"
+            stroke="#4354cd"
+            stroke-width="7"
+          />
+          <path
+            d="M3 10H29M3 24H21M3 38H25"
+            fill="none"
+            stroke="#bc462c"
+            stroke-width="7"
+          /></svg
+        ><span>Both tasks<small>Equal weight per task</small></span>
+      </button>
     </nav>
     <div class="controls">
-      <p id="metric"></p>
+      <div id="stats"></div>
       <label id="language"
         >Language
         <select id="lang"></select
@@ -55,8 +77,8 @@
       </table>
     </div>
     <div class="foot">
-      <span id="legend"></span
-      ><span>Sort by any heading · Select a model for details</span>
+      <span id="legend"></span><span id="metric"></span
+      ><span>Select a model for details</span>
     </div>
     <details id="method">
       <summary>How to read these results</summary>
