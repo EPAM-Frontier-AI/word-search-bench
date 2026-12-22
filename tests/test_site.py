@@ -34,7 +34,16 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(full["bad"], 1)
         self.assertEqual(full["answeredScore"], 1)
         self.assertIsNone(full["cost"])
+        self.assertEqual(full["reportedCost"], 0.5)
+        self.assertEqual(full["unknownBills"], 1)
+        self.assertEqual(full["unresolved"], 0)
         partial = board(models, [(1, 1), (1, 2)], True)["rows"][0]
         self.assertEqual(partial["cells"], [0.5, None])
         self.assertIsNone(partial["score"])
         self.assertIsNone(partial["answeredScore"])
+        rows[1].update(points=None, status="error", usd=0.1, unknown_cost=True)
+        failed = board(models, [(1, 1)], True)["rows"][0]
+        self.assertIsNone(failed["score"])
+        self.assertEqual(failed["unresolved"], 1)
+        self.assertEqual(failed["unknownBills"], 1)
+        self.assertAlmostEqual(failed["reportedCost"], 0.6)

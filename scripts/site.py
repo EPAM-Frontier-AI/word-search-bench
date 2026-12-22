@@ -41,6 +41,11 @@ def board(models, grids, search):
             "cells": cells,
             "n": len(rows),
             "bad": sum(r["status"] != "ok" for r in rows),
+            "unresolved": sum(r["points"] is None for r in rows),
+            "reportedCost": sum(r["usd"] or 0 for r in rows),
+            "unknownBills": sum(
+                r["usd"] is None or bool(r.get("unknown_cost")) for r in rows
+            ),
             "filtered": sum(r.get("finish_reason") == "content_filter" for r in rows),
             "truncated": sum(
                 r["status"] != "ok" and r.get("finish_reason") == "length" for r in rows

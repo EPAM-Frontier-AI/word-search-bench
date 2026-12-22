@@ -3,6 +3,7 @@ const $ = (s) => document.querySelector(s);
 const pct = (x) => (x == null ? "–" : (100 * x).toFixed(1) + "%");
 const usd = (x) => (x == null ? "–" : "$" + x.toFixed(2));
 const fmt = (x) => (x == null ? "–" : x.toLocaleString("en-US"));
+const costLabel = (r) => r.unknownBills ? `${usd(r.reportedCost)} + ?` : usd(r.cost);
 const key = (r) => JSON.stringify(r.key);
 const add = (a, b) => (a == null || b == null ? null : a + b);
 let task = "search",
@@ -37,6 +38,8 @@ function combine(count, search) {
       n: c.n + s.n,
       bad: c.bad + s.bad,
       cost: add(c.cost, s.cost),
+      reportedCost: c.reportedCost + s.reportedCost,
+      unknownBills: c.unknownBills + s.unknownBills,
       tokens: add(c.tokens, s.tokens),
       seconds: null,
     });
@@ -71,7 +74,9 @@ function details(r, grids) {
       "Usable-only scores weight grid sizes equally and require at least one usable reply at every size. Skipping difficult puzzles can inflate this score.",
     );
   }
-  line("Total cost", usd(r.cost));
+  line("Total cost", costLabel(r));
+  if (r.unknownBills) line("Trials with incomplete billing", r.unknownBills);
+  if (r.score == null) el(box, "p", rankingNote(r, grids));
   line("Total tokens", fmt(r.tokens));
   if (task !== "both")
     line(
@@ -80,6 +85,11 @@ function details(r, grids) {
     );
   grids.forEach((g, i) => line(g, pct(r.cells[i])));
   $("dialog").showModal();
+}
+function rankingNote(r, grids) {
+  const missing = grids.filter((_, i) => r.cells[i] == null).join(", ");
+  const reason = r.unresolved ? "unresolved trial" : "missing coverage";
+  return `${r.name} (${r.effort}) is unranked: ${reason} at ${missing}. The mean requires all grid sizes.`;
 }
 function render() {
   const data = boards[$("#lang").value];
@@ -98,6 +108,10 @@ function render() {
     (r) => !$("#effort").value || r.effort === $("#effort").value,
   );
   document.body.dataset.task = task;
+  $("#billing-note").hidden = !rows.some((r) => r.unknownBills);
+  const unranked = rows.filter((r) => r.score == null);
+  $("#ranking-note").hidden = !unranked.length;
+  $("#ranking-note").textContent = unranked.map((r) => rankingNote(r, board.grids)).join(" ");
   $("#refusal-note").hidden = !rows.some(
     (r) => r.key[0] === "anthropic/claude-sonnet-5.6",
   );
@@ -199,7 +213,7 @@ function render() {
           k === "score"
             ? pct(x)
             : k === "cost"
-              ? usd(x)
+              ? costLabel(r)
               : k === "hall"
                 ? (x?.toFixed(2) ?? "–")
                 : (x ?? "–");
