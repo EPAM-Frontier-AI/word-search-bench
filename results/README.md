@@ -31,6 +31,8 @@ All 290 requests returned HTTP 200 from Claude Platform on AWS. All 60 `content_
 
 Both columns weight the six sizes equally. Filtering disproportionately affected larger grids. The usable-only comparison describes the surviving replies, not how the model would have scored on blocked puzzles. For counting, neither effort returned usable answers at every size, so no full-range conditional average is shown. Even on grids where all five medium replies were usable, counting dropped from 100% at 24×27 to 80% at 32×36 and 26.9% at 36×40.
 
+The separate `sonnet56-ru-fr` panel recorded 39 filtered Russian responses and 54 filtered French responses (290 trials per language). All 93 filter messages mentioned cryptanalysis. A further 71 Russian and 76 French responses stopped normally but were unusable; these are not counted as classifier refusals.
+
 ### Matched Sonnet 5.5 check
 
 `sonnet55-en` used the same 145 JPEGs, prompts, price ceilings, and low effort as Sonnet 5.6 low. Only the model ID changed. Sonnet 5.5 cost $1.83. No Sonnet 5.5 response had a native refusal or `content_filter`; 5.6 low had 30 (two counting, 20 original search, eight extension). On the 40 original search images where both returned usable answers, recall averaged 8.0% for 5.5 and 40.1% for 5.6, weighting the six sizes equally.
