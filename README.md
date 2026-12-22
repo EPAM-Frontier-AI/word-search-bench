@@ -53,6 +53,18 @@ Astra high narrowly leads the combined view (83.0%) over Sol high (82.4%). On th
 
 The **50/50 column is a secondary summary**: the mean of the two unrounded task scores for the same model, effort and image settings. Only complete results on both tasks qualify. It gives no extra weight to counting for having more grid sizes and does not include hallucinations or cost.
 
+## English, Russian and French
+
+On the same five models at medium and high effort, English had the highest average on both tasks. Each language has 1,450 trials: 750 counting puzzles and 700 word searches. Select a score to see the grid-by-grid results.
+
+| Language | Letter counting | Word search |
+|---|---:|---:|
+| English | [47.0%](results/charts/letter_frequency-en-v1.png) | [26.3%](results/charts/word_search-en-v1.png) |
+| Russian | [36.2%](results/charts/letter_frequency-ru-v1.png) | [14.0%](results/charts/word_search-ru-v1.png) |
+| French | [32.0%](results/charts/letter_frequency-fr-v1.png) | [12.4%](results/charts/word_search-fr-v1.png) |
+
+These averages weight the ten profiles equally: Qwen, GLM, Haiku, Luna and DeepSeek Flash 1214 at two efforts each. The English figures use only those profiles from the existing results. The puzzles are independent, and the alphabets, dictionaries and tokenization differ. These results do not isolate script recognition. [Comparison protocol](docs/STUDY.md#planned-language-comparison)
+
 ## Explore the data
 
 Explore the [published trials and scoring details](results/README.md) without an API key:

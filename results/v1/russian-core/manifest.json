@@ -1,0 +1,1737 @@
+{
+  "schema": 1,
+  "run": "russian-core",
+  "created": "2026-12-22T09:28:44.709298+00:00",
+  "jobs": {
+    "qwen.medium.frequency-ru-v1": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "qwen.medium.search-ru": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "qwen.medium.search-large-ru": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "qwen.high.frequency-ru-v1": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "qwen.high.search-ru": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "qwen.high.search-large-ru": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "glm.medium.frequency-ru-v1": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "glm.medium.search-ru": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "glm.medium.search-large-ru": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "glm.high.frequency-ru-v1": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "glm.high.search-ru": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "glm.high.search-large-ru": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "haiku.medium.frequency-ru-v1": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "haiku.medium.search-ru": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "haiku.medium.search-large-ru": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "haiku.high.frequency-ru-v1": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "haiku.high.search-ru": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "haiku.high.search-large-ru": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "luna.medium.frequency-ru-v1": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "luna.medium.search-ru": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "luna.medium.search-large-ru": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "luna.high.frequency-ru-v1": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "luna.high.search-ru": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "luna.high.search-large-ru": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "flash1214.medium.frequency-ru-v1": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "medium",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "flash1214.medium.search-ru": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "flash1214.medium.search-large-ru": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "flash1214.high.frequency-ru-v1": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "high",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "ru",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "flash1214.high.search-ru": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "flash1214.high.search-large-ru": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "ru",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden Russian words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    }
+  }
+}
