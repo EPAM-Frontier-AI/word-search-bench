@@ -13,25 +13,25 @@ Highlights show sample answers. Models see [unmarked grids](assets/samples/READM
 
 ## English results
 
-**2,040 trials** across two tasks. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
+**2,310 trials** across two tasks. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
 
 ### Word search
 
-**GPT-6.1 Terra at high effort found 83.7% of targets** (95% CI 81.8–85.4%), including 72% on the largest grids. DeepSeek V4.1 Flash 1214 at high effort found 68.0% at about a third of Terra’s cost.
+**GPT-6.2 Sol at high effort found 86.2% of targets** (95% CI 84.6–87.7%), compared with 83.7% for GPT-6.1 Terra at high effort. On 40×45 grids they found 75% and 72%, respectively. Both averaged at most 0.10 hallucinations per reply.
 
-Seven models × two reasoning efforts × six sizes × ten puzzles = 840 trials ($11.80). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. Three unusable replies scored zero for words found and were excluded from the hallucination average.
+Eight models × two reasoning efforts × six sizes × ten puzzles = 960 trials ($20.22). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. Three unusable replies scored zero for words found and were excluded from the hallucination average.
 
 ![Word-search recall by grid size, hallucinations per reply and cost](results/charts/word_search-en-v1.png)
 
 ### Letter frequency
 
-Eight models, two reasoning efforts, five puzzles per size. Claude Haiku 5.5 at high effort had the highest mean (57.3%). No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 exhausted retries and one unresolved provider error.
+Nine models, two reasoning efforts, five puzzles per size. **GPT-6.2 Sol at high effort averaged 80.9%** (95% CI 78.8–83.3%), including 13 unusable answers scored as zero. No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 exhausted retries and one unresolved provider error.
 
 ![Exact letter-count accuracy across 15 grid sizes](results/charts/letter_frequency-en-v1.png)
 
 ### Both tasks at a glance
 
-The counting leader, Claude Haiku 5.5 at high effort, found only 15.0% of the hidden words. GPT-6.1 Terra at high effort found 83.7% but counted fewer than half the letter categories exactly right. The two tasks reward different skills.
+Sol high led both tasks, but the rankings diverge below it. Claude Haiku 5.5 at high effort counted 57.3% of letter categories correctly but found only 15.0% of the hidden words. GPT-6.1 Terra at high effort found 83.7% but counted fewer than half the letter categories exactly right. The two tasks reward different skills.
 
 ![Counting and search scores side by side, sorted by their equal-weight mean](results/charts/overview-en-v1.png)
 
@@ -43,8 +43,7 @@ Explore the [published trials and scoring details](results/README.md) without an
 
 ```sh
 uv run word-eval leaderboard
-uv run word-eval watch search-01 --results --once
-uv run word-eval watch ensemble large-01 --results --once
+uv run word-eval watch ensemble large-01 search-01 sol-en --results --once
 ```
 
 ## Run an evaluation

@@ -14,6 +14,8 @@ All 840 requests finished ($11.7962; 24,741,353 tokens). Of 815 initially accept
 
 The offline word parser accepts one unambiguous JSON object, including a fenced object surrounded by commentary. A hyphenated guess is scored literally, not split or silently repaired. `original_status` and `original_points` preserve the initial grade when replayed. Two or more competing lists are rejected. An invalid answer earns zero recall and no hallucination measurement. A valid empty list earns zero on both. An incidental substring present in an allowed direction is neither a hit nor a hallucination.
 
+`sol-en` contains only the four completed GPT-6.2 Sol jobs from `sol-astra-en`: 150 counting trials and 120 search trials. The 37 invalid counting responses were 18 abstentions and 19 invalid maps. All 120 search replies were usable. The unfinished Astra jobs are excluded; publish only those jobs separately when complete to avoid double-counting Sol.
+
 ## Add another model
 
 1. Add its profile to [models.json](../jobs/models.json). Use `alias:high:frequency-v1` for the original counting protocol or `alias:high:search` for word discovery. The newer `frequency` prompt is a separate comparison.
