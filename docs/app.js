@@ -129,8 +129,16 @@ function render() {
   $("thead").replaceChildren();
   $("tbody").replaceChildren();
   const head = el($("thead"), "tr");
+  const sizes = both ? null : el($("thead"), "tr", null, "sizes");
   for (const [k, title] of cols) {
-    const th = el(head, "th");
+    const grid = !both && typeof k === "number";
+    if (grid && k === 0) {
+      const group = el(head, "th", "Grid size", "grid-group");
+      group.scope = "colgroup";
+      group.colSpan = board.grids.length;
+    }
+    const th = el(grid ? sizes : head, "th");
+    if (!both && !grid) th.rowSpan = 2;
     th.scope = "col";
     if (k === "ci") {
       th.textContent = title;

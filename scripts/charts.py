@@ -104,7 +104,7 @@ def chart(models, search, trend_path=None):
     cell = max(62, (1050 if search else 1130) // len(grids))
     end = left + cell * len(grids)
     width = end + 360 + (90 if search else 0)
-    bottom = 106 + len(ranked) * 44
+    bottom = 133 + len(ranked) * 44
     image = Image.new("RGB", (width * SCALE, (bottom + 50) * SCALE), "white")
     pen = ImageDraw.Draw(image)
 
@@ -123,27 +123,29 @@ def chart(models, search, trend_path=None):
         )
 
     rect(0, 0, width, 59, INDIGO if search else EMBER)
-    rect(0, 59, width, 47, PAPER)
+    rect(0, 59, width, 74, PAPER)
+    rect(left, 59, end - left, 36, PALETTE["search" if search else "count"][1])
+    label((left + end) / 2, 77, "Grid size", 19, True, INDIGO if search else EMBER)
     label(18, 29, title, 28, True, "white", "lm")
     label(
         width - 20, 29, metric + " (%)   /   rows × columns", 21, False, "white", "rm"
     )
-    label(18, 82, "Model", 19, True, MUTED, "lm")
-    label(304, 82, "Effort", 19, True, MUTED)
+    label(18, 96, "Model", 19, True, MUTED, "lm")
+    label(304, 96, "Effort", 19, True, MUTED)
     for i, (r, c) in enumerate(grids):
-        label(left + (i + 0.5) * cell, 82, f"{r}×{c}", 17, True, MUTED)
+        label(left + (i + 0.5) * cell, 114, f"{r}×{c}", 17, True, MUTED)
     for dx, heading in [
         (42, "Mean"),
         (145, "95% CI"),
         (width - end - 124, "Bad"),
         (width - end - 48, "Cost"),
     ]:
-        label(end + dx, 82, heading, 18, True, MUTED)
+        label(end + dx, 96, heading, 18, True, MUTED)
     if search:
-        label(end + 259, 82, "Hall./reply", 17, True, MUTED)
+        label(end + 259, 96, "Hall./reply", 17, True, MUTED)
     colors = PALETTE["search" if search else "count"]
     for idx, (score, model, effort, ci, extra, cells, usd, bad) in enumerate(ranked):
-        y = 128 + 44 * idx
+        y = 155 + 44 * idx
         if not idx % 2:
             rect(0, y - 22, width, 44, PAPER)
         label(18, y, NAMES.get(model, model), 18, True, INK, "lm")
@@ -198,7 +200,7 @@ def trends(grids, ranked, search):
     ]
     _, model, effort, _, _, best, *_ = ranked[0]
     accent = INDIGO if search else EMBER
-    canvas = Image.new("RGB", (2400, 760), "white")
+    canvas = Image.new("RGB", (2400, 815), "white")
     pen = ImageDraw.Draw(canvas)
     metric = "Targets found" if search else "Exact counts"
     for offset, title, values in [
@@ -207,6 +209,13 @@ def trends(grids, ranked, search):
     ]:
         left = offset + 116
         right = offset + 1100
+        pen.text(
+            ((left + right) / 2, 758),
+            "Grid size (rows × columns)",
+            font=font(16, True),
+            fill=INK,
+            anchor="mm",
+        )
         base = 642
         pen.text((offset + 24, 28), title, fill=INK, font=font(25, True))
         pen.text(
@@ -248,7 +257,7 @@ def trends(grids, ranked, search):
                     stroke_width=4,
                     stroke_fill="white",
                 )
-    pen.line((1190, 30, 1190, 720), fill="#dce1ed", width=2)
+    pen.line((1190, 30, 1190, 785), fill="#dce1ed", width=2)
     return canvas
 
 

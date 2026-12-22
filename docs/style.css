@@ -184,7 +184,16 @@ th {
 td {
   border-top: 1px solid #e7eaf1;
 }
-th:first-child,
+.grid-group {
+  background: color-mix(in srgb, var(--accent) 10%, white);
+  color: var(--accent);
+  padding-block: 4px;
+  border-bottom: 1px solid white;
+}
+.sizes th {
+  padding-block: 5px;
+}
+thead tr:first-child th:first-child,
 td:first-child {
   position: sticky;
   left: 0;
@@ -357,7 +366,7 @@ dd {
   td {
     padding: 8px 5px;
   }
-  th:first-child,
+  thead tr:first-child th:first-child,
   td:first-child {
     padding-left: 5px;
     min-width: 110px;
@@ -374,8 +383,8 @@ dd {
   table {
     font-size: 12px;
   }
-  body:not([data-task="both"]) tr > :nth-child(4),
-  body[data-task="search"] tr > :nth-child(5) {
+  body:not([data-task="both"]) tr:not(.sizes) > :nth-child(4),
+  body[data-task="search"] tr:not(.sizes) > :nth-child(5) {
     display: none;
   }
   .scroll {
