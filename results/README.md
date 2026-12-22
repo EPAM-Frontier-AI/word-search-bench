@@ -3,9 +3,16 @@
 ```sh
 uv run word-eval leaderboard
 uv run word-eval watch ensemble large-01 --results --once
+uv run word-eval watch search-01 --results --once
 ```
 
 These commands work on a fresh checkout, without an API key or local images. `ensemble` covers 7 sizes and `large-01` adds 8. Together they contain 1,200 letter-frequency trials (8 models × 2 reasoning efforts × 15 sizes × 5 puzzles). Pilot calls are excluded. The original study shared puzzles across models; later runs use independent samples. Do not treat comparisons across the combined corpus as paired.
+
+`search-01` adds 840 English word-search trials: seven models, two efforts, six grid sizes and ten puzzles per size. The 32,760 planted words were checked against the full English dictionary in all eight directions; 16,464 run right and 16,296 run down. The test prompt gives neither the word count nor a length hint. Counts grow from 9 to 75 targets per puzzle, so larger grids also require longer answers.
+
+All 840 requests finished ($11.7962; 24,741,353 tokens). Of 815 initially accepted answers, none changed score on replay. We recovered 21 answers with a single JSON object surrounded by commentary and one containing a hyphenated guess. Three remained invalid: two truncated responses and one list containing a multiword item. This increased the highest-scoring model’s recall from 82.24% to 83.67% without changing the winner.
+
+The offline word parser accepts one unambiguous JSON object, including a fenced object surrounded by commentary. A hyphenated guess is scored literally, not split or silently repaired. `original_status` and `original_points` preserve the initial grade when replayed. Two or more competing lists are rejected. An invalid answer earns zero recall and no hallucination measurement. A valid empty list earns zero on both. An incidental substring present in an allowed direction is neither a hit nor a hallucination.
 
 ## Add another model
 
@@ -16,7 +23,8 @@ These commands work on a fresh checkout, without an API key or local images. `en
 ```sh
 uv run word-eval publish my-run
 uv run word-eval leaderboard
-git add results/v1/my-run jobs/models.json
+uv run -m scripts.charts  # Refresh the README heatmaps
+git add results/v1/my-run results/charts jobs/models.json
 git diff --cached --stat
 git commit -m 'Add my-run benchmark results'
 ```

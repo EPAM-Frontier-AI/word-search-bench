@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from .frequency import PROMPT, grade
+from .frequency import PROMPT, grade, unique
 from .puzzles import ALPHABETS
 from .strict import generate
 
@@ -114,12 +114,25 @@ def score(task, truth, text, *, grid=None):
         return result
     if not isinstance(text, str):
         raise TypeError("No text answer")
-    from .frequency import unique
-
     cleaned = (
-        text.strip().removeprefix("```json").removeprefix("```").removesuffix("```")
+        text.strip()
+        .removeprefix("```json")
+        .removeprefix("```")
+        .removesuffix("```")
+        .strip()
     )
-    obj = json.loads(cleaned, object_pairs_hook=unique)
+    method = "json" if cleaned == text.strip() else "fenced"
+    if task == "words" and "{" in cleaned:
+        # Accept one unambiguous object, never pick between competing answers.
+        start = cleaned.index("{")
+        obj, end = json.JSONDecoder(object_pairs_hook=unique).raw_decode(cleaned, start)
+        outside = cleaned[:start] + cleaned[end:]
+        if any(c in outside for c in "{}[]"):
+            raise ValueError("Ambiguous word list")
+        if outside.strip():
+            method = "embedded"
+    else:
+        obj = json.loads(cleaned, object_pairs_hook=unique)
     if not isinstance(obj, dict) or task not in obj:
         raise ValueError(f"Expected JSON key {task}")
     answer = obj[task]
@@ -133,7 +146,11 @@ def score(task, truth, text, *, grid=None):
         task == "words"
         and isinstance(answer, list)
         and set(obj) == {"words"}
-        and all(isinstance(w, str) and normalize(w).isalpha() for w in answer)
+        and all(
+            isinstance(w, str)
+            and all(part.isalpha() for part in normalize(w).split("-"))
+            for w in answer
+        )
     ):
         found = {normalize(w) for w in answer}
         hits = found.intersection(truth)
@@ -143,6 +160,7 @@ def score(task, truth, text, *, grid=None):
         extra = found - set(truth)
         incidental = {w for w in extra if any(w in line for line in lines)}
         return {
+            "parse_method": method,
             "score": len(hits) / len(truth),
             "predicted": sorted(found),
             "incidental": sorted(incidental),

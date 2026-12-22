@@ -103,6 +103,28 @@ def points(case, result):
     return result["score"]
 
 
+def reservation(spec, prices, observed_input=0):
+    """Reserve dollars only; never change the model's generation settings.
+
+    A job uses one image size and prompt. Allow twice its peak measured input
+    plus the provider's full output capacity. With no history, price the
+    whole context, accounting for the maximum share that can be output.
+    """
+    context = spec["context_length"]
+    output = min(
+        context,
+        (spec.get("top_provider") or {}).get("max_completion_tokens") or context,
+    )
+    input_rate, output_rate = prices
+    prompt = min(context, 2 * observed_input) if observed_input else context
+    # Maximize spend under both the total-context and individual limits.
+    if output_rate >= input_rate:
+        prompt = min(prompt, context - output)
+    else:
+        output = min(output, context - prompt)
+    return (prompt * input_rate + output * output_rate) * 1.25 / 1e6
+
+
 def execute(root, token, budget, workers):
     if not math.isfinite(budget) or budget <= 0 or workers < 1:
         raise ValueError("Positive budget and worker count required")
@@ -121,6 +143,7 @@ def execute(root, token, budget, workers):
         }
         todo = []
         spent = 0.0
+        peak_input = dict.fromkeys(jobs, 0)
         for key in jobs:
             for path, out in trials(root / key):
                 if not out.exists():
@@ -131,7 +154,12 @@ def execute(root, token, budget, workers):
                     raise ValueError(
                         f"Unresolved request: {out}; reconcile before resuming"
                     )
-                spent += sum(charge(r) for r in attempts(row))
+                for attempt in attempts(row):
+                    spent += charge(attempt)
+                    peak_input[key] = max(
+                        peak_input[key],
+                        (attempt.get("usage") or {}).get("prompt_tokens") or 0,
+                    )
                 if transient(row):
                     if attempt_number(row) > MAX_RETRIES:
                         apply_policy(row)
@@ -146,17 +174,17 @@ def execute(root, token, budget, workers):
         response.raise_for_status()
         specs = {m["id"]: m for m in response.json()["data"]}
         amounts = {}
-        for key, definition in jobs.items():
-            m = definition.model
+        for key in {item[1] for item in todo}:
+            m = jobs[key].model
             if m.id not in specs:
                 raise ValueError(f"Unknown model: {m.id}")
             spec = specs[m.id]
             if "image" not in spec["architecture"]["input_modalities"]:
                 raise ValueError(f"No image input: {m.id}")
             # USD reservation only. No generation limits are sent to the provider.
-            amounts[key] = spec["context_length"] * max(m.prices) * 1.25 / 1e6
+            amounts[key] = reservation(spec, m.prices, peak_input[key])
 
-        def submit(key, path, out):
+        def submit(key, path, out, reserved):
             case = read(path / "input.json")
             payload = read(path / "request.json")
             if payload != make_payload(
@@ -169,7 +197,7 @@ def execute(root, token, budget, workers):
                 raise ValueError(f"Modified request: {path}")
             start = {
                 "started": now(),
-                "reserved": amounts[key],
+                "reserved": reserved,
                 "attempt": 1,
                 "rejections": [],
             }
@@ -201,7 +229,9 @@ def execute(root, token, budget, workers):
                 wake = None
                 while todo and len(pending) < workers and not stop:
                     available = (
-                        budget - spent - sum(amounts[k] for k, _, _ in pending.values())
+                        budget
+                        - spent
+                        - sum(reserve for _, _, _, reserve in pending.values())
                     )
                     feasible = [
                         (ready, i)
@@ -223,16 +253,30 @@ def execute(root, token, budget, workers):
                             break
                         time.sleep(wake)
                     _, key, path, out = todo.pop(index)
-                    pending[pool.submit(submit, key, path, out)] = (key, path, out)
+                    reserved = amounts[key]
+                    pending[pool.submit(submit, key, path, out, reserved)] = (
+                        key,
+                        path,
+                        out,
+                        reserved,
+                    )
                     wake = None
                 if not pending:
                     break
                 for future in wait(pending, timeout=wake, return_when=FIRST_COMPLETED)[
                     0
                 ]:
-                    key, path, out = pending.pop(future)
+                    key, path, out, reserved = pending.pop(future)
                     result = future.result()
                     spent += charge(result)
+                    # Only change estimates for future work, never outstanding calls.
+                    observed = (result.get("usage") or {}).get("prompt_tokens") or 0
+                    if observed > peak_input[key]:
+                        peak_input[key] = observed
+                        profile = jobs[key].model
+                        amounts[key] = reservation(
+                            specs[profile.id], profile.prices, observed
+                        )
                     if result["status"] == "retrying":
                         todo.insert(0, (result["retry_at"], key, path, out))
                     else:
@@ -243,7 +287,7 @@ def execute(root, token, budget, workers):
                     )
                     stop |= (
                         permanent
-                        or charge(result) > amounts[key]
+                        or charge(result) > reserved
                         or (
                             result["status"] in ("ok", "invalid")
                             and result.get("cost") is None

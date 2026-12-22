@@ -42,6 +42,21 @@ class CorpusTests(unittest.TestCase):
             for (r, c), (y, x) in answers.values():
                 self.assertTrue((r == y and x > c) or (c == x and y > r))
 
+    def test_single_json_answer_with_commentary(self):
+        response = (
+            'Some commentary.\n```json\n{"words":["TREE","hard-up"]}\n```\nNot certain.'
+        )
+        result = score("words", ["TREE"], response, grid=["TREE"])
+        self.assertEqual(result["parse_method"], "embedded")
+        self.assertEqual(result["score"], 1)
+        self.assertEqual(result["hallucinated"], ["HARD-UP"])
+        for suffix in (' {"words":[]}', ' ["ANOTHER"]'):
+            with self.assertRaises(ValueError):
+                score("words", ["TREE"], response + suffix)
+        for item in ("not a word", "-tree", "tree--fish", ""):
+            with self.assertRaises(ValueError):
+                score("words", ["TREE"], json.dumps({"words": [item]}))
+
     def test_word_matching(self):
         result = score(
             "words",
@@ -139,6 +154,43 @@ class CorpusTests(unittest.TestCase):
                             sum(pred.get(k) == truth.get(k) for k in letters)
                             / len(letters),
                         )
+
+    def test_published_search_corpus(self):
+        merged = merge([Path("results/v1/search-01")])
+        self.assertEqual(len(merged), 1)
+        models = next(iter(merged.values()))
+        self.assertEqual(len(models), 14)
+        for panels in models.values():
+            self.assertEqual(len(panels), 6)
+            for (height, width), rows in panels.items():
+                self.assertEqual(len(rows), 10)
+                for row in rows:
+                    grid = row["grid"]
+                    self.assertEqual(len(grid), height)
+                    self.assertTrue(all(len(line) == width for line in grid))
+                    truth = set(row["truth"])
+                    self.assertEqual(truth, set(row["answers"]))
+                    columns = ["".join(col) for col in zip(*grid)]
+                    for word, ((a, b), (y, x)) in row["answers"].items():
+                        if a == y:
+                            self.assertEqual(grid[a - 1][b - 1 : x], word)
+                        else:
+                            self.assertEqual(b, x)
+                            self.assertEqual(columns[b - 1][a - 1 : y], word)
+                    if row["status"] != "ok":
+                        self.assertEqual(row["points"], 0)
+                        self.assertNotIn("hallucinated", row)
+                        continue
+                    guesses = set(row["predicted"])
+                    self.assertEqual(guesses & truth, set(row["found"]))
+                    self.assertEqual(row["points"], len(guesses & truth) / len(truth))
+                    absent = {
+                        w
+                        for w in guesses
+                        if not any(w in line for line in grid + columns)
+                    }
+                    self.assertEqual(absent, set(row["hallucinated"]))
+                    self.assertEqual(guesses - truth - absent, set(row["incidental"]))
 
     def test_broken_never_earns_clean_hallucination_rate(self):
         rows = [

@@ -67,6 +67,8 @@ def local_jobs(root):
                 "provider",
                 "model",
                 "finish_reason",
+                "original_status",
+                "original_points",
                 "parse_method",
                 "outcome",
                 "predicted",

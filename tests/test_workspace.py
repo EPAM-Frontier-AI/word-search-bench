@@ -9,12 +9,22 @@ from PIL import Image
 
 from word_search_bench.browser import summary
 from word_search_bench.catalog import Catalog
-from word_search_bench.workspace import execute, prepare, read, trials
+from word_search_bench.workspace import execute, prepare, read, reservation, trials
 
 
 class LibraryTests(unittest.TestCase):
     def setUp(self):
         self.catalog = Catalog.load()
+
+    def test_dollar_reservation_respects_provider_output_capacity(self):
+        spec = {
+            "context_length": 1_050_000,
+            "top_provider": {"max_completion_tokens": 128_000},
+        }
+        self.assertAlmostEqual(reservation(spec, (1, 5), 14807), 0.8370175)
+        self.assertAlmostEqual(reservation(spec, (1, 5)), 1.9525)
+        self.assertEqual(reservation({"context_length": 1_000_000}, (1, 5)), 6.25)
+        self.assertAlmostEqual(reservation(spec, (5, 1), 14807), 0.3450875)
 
     def test_selectors(self):
         self.assertEqual(len(self.catalog.resolve("combined")), 18)

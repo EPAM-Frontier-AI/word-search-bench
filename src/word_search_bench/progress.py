@@ -11,6 +11,7 @@ from rich.live import Live
 from rich.table import Table
 from rich.text import Text
 
+from .browser import load_result
 from .corpus import CORPUS, merge, samples
 from .retries import accounting
 from .workspace import read, trials
@@ -67,9 +68,13 @@ def library(root):
         folder = root / name
         task = read(folder / "job.json")["task"]
         p = Progress(len(task["grids"]) * task["trials"] * task["repetitions"])
-        for _, out in trials(folder):
+        for path, out in trials(folder):
             if out.is_file():
-                p.add(accounting(read(out)))
+                p.add(
+                    load_result(out)
+                    if (path / "input.json").is_file()
+                    else accounting(read(out))
+                )
         jobs[name] = p
     return jobs, locked(root / "lock")
 

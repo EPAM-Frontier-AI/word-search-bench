@@ -15,7 +15,7 @@ uv run word-eval browse large-01
 
 `watch` reports finished trials, pending requests, invalid answers, errors and reported costs. It excludes imported copies to avoid double counting. It counts each logical trial once, even after retries. A pending record in an idle run needs investigation before resuming. Use `--once` for noninteractive output. Quitting the monitor does not stop the workers.
 
-Each new run saves the resolved job configuration and trial inputs under `runs/library/`. The USD budget applies to one run, not to the account or other runs. The scheduler reserves estimated dollars for outstanding calls, using advertised model capacity and configured price ceilings. The API request sets reasoning effort but no token limits or generation deadline. Provider defaults still apply. Temperature is omitted. The actual provider can vary; identical effort names do not imply identical reasoning budgets.
+Each new run saves the resolved job configuration and trial inputs under `runs/library/`. The USD budget applies to one run, not to the account or other runs. The scheduler reserves dollars for outstanding calls at the configured price ceilings, with 25% headroom. It prices input and output separately, respecting the provider's advertised context and output capacities. After observing a job's usage, it allows twice that job's peak prompt size for its fixed image and prompt. This is a spending estimate, not a provider-enforced cap. Existing reservations are not reduced in flight. The API request sets reasoning effort but no token limits or generation deadline. Provider defaults still apply. Temperature is omitted. The actual provider can vary; identical effort names do not imply identical reasoning budgets.
 
 ## Original study and reproducibility
 
