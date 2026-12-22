@@ -1,0 +1,54 @@
+.controls {
+  border-top: 2px solid var(--ink);
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+h2 {
+  margin-right: auto;
+  font-size: 25px;
+}
+#intro {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 15px;
+}
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 30px 22px;
+  padding-bottom: 48px;
+}
+.sample img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f4f3ee;
+}
+.sample:hover img,
+.sample:focus-visible img {
+  outline: 3px solid var(--accent);
+}
+.sample div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.sample strong {
+  color: var(--accent);
+  font:
+    18px Digits,
+    monospace;
+}
+.sample span {
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  h2 {
+    width: 100%;
+  }
+  .controls {
+    justify-content: flex-start;
+  }
+}

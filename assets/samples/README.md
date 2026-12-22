@@ -1,5 +1,9 @@
 # Sample inputs
 
+[Browse every size and language](https://maxim-saplin.github.io/word-search-bench/grids.html) · [Original JPEG files](../../docs/samples/)
+
+The full gallery contains 15 counting and seven search grids each in English, Russian and French. It uses the first prepared DeepSeek Flash 1214 high-effort puzzle at each size. Open `docs/grids.html` offline, or rebuild from the local run library with `uv run -m scripts.grid_samples`.
+
 These are the original 1536×1152 JPEGs sent to DeepSeek V4.1 Flash 1214 at high reasoning effort. Click an image to inspect it at full resolution. Sizes are rows × columns.
 
 ## Letter frequency

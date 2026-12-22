@@ -160,7 +160,14 @@ function render() {
   for (const [k, title] of cols) {
     const grid = !both && typeof k === "number";
     if (grid && k === 0) {
-      const group = el(head, "th", "Grid size", "grid-group");
+      const group = el(head, "th", null, "grid-group");
+      const gallery = el(group, "a", "Grid size");
+      const params = new URLSearchParams({ task, lang: $("#lang").value });
+      if (board === data.baseline) params.set("baseline", "1");
+      gallery.href = `grids.html?${params}`;
+      gallery.title = "View sample images for every grid size";
+      gallery.target = "_blank";
+      gallery.rel = "noopener";
       group.scope = "colgroup";
       group.colSpan = board.grids.length;
     }

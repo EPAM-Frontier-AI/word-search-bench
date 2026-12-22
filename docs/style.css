@@ -184,6 +184,14 @@ th {
 td {
   border-top: 1px solid #e7eaf1;
 }
+.grid-group a {
+  display: block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.grid-group a::after {
+  content: " ↗";
+}
 .grid-group {
   background: color-mix(in srgb, var(--accent) 10%, white);
   color: var(--accent);

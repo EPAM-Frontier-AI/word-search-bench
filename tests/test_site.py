@@ -2,6 +2,9 @@ import json
 import unittest
 from pathlib import Path
 
+from PIL import Image
+
+from scripts.grid_samples import DEST, RUNS
 from scripts.site import CORPUS, board, build
 
 
@@ -15,6 +18,27 @@ class SiteTests(unittest.TestCase):
         )
         self.assertNotIn("raw_response", stored)
         self.assertNotIn("predicted", stored)
+
+    def test_gallery_matches_boards(self):
+        sizes = json.loads(
+            (DEST / "sizes.js").read_text().split("=", 1)[1].strip().rstrip(";")
+        )
+        data = json.loads(
+            Path("docs/data.js")
+            .read_text()
+            .removeprefix("const boards = ")
+            .removesuffix(";\n")
+        )
+        for task, grids in sizes.items():
+            self.assertEqual(
+                [f"{h}×{w}" for h, w, _ in grids], data["en"][task]["grids"]
+            )
+            for lang in RUNS:
+                for h, w, targets in grids:
+                    self.assertEqual(bool(targets), task == "search")
+                    with Image.open(DEST / lang / f"{task}-{h}x{w}.jpg") as image:
+                        self.assertEqual(image.size, (1536, 1152))
+                        image.verify()
 
     def test_metrics_and_missing_grid(self):
         rows = [

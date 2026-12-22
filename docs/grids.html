@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grid samples · Word Search Bench</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="grids.css" />
+  <header>
+    <h1>
+      <a href="index.html">Word Search <span>Bench</span></a>
+    </h1>
+    <a href="index.html">← Leaderboard</a>
+  </header>
+  <main>
+    <div class="controls">
+      <h2>Grid samples</h2>
+      <label
+        >Task
+        <select id="task">
+          <option value="search">Word search</option>
+          <option value="count">Letter counts</option>
+        </select></label
+      >
+      <label
+        >Language
+        <select id="lang">
+          <option value="en">English</option>
+          <option value="ru">Russian</option>
+          <option value="fr">French</option>
+        </select></label
+      >
+      <label id="scope"
+        ><input type="checkbox" id="baseline" /> Original six grids</label
+      >
+    </div>
+    <p id="intro">
+      One unmarked puzzle per size, from the DeepSeek V4.1 Flash 1214
+      high-effort inputs. Sizes are rows × columns. Select a photograph to open
+      the original 1536 × 1152 JPEG.
+    </p>
+    <div id="gallery"></div>
+    <noscript>Enable JavaScript to browse the grid samples.</noscript>
+  </main>
+  <template id="sample">
+    <a class="sample">
+      <img width="1536" height="1152" loading="lazy" decoding="async" />
+      <div><strong></strong><span></span></div>
+    </a>
+  </template>
+  <script src="samples/sizes.js"></script>
+  <script src="grids.js"></script>
+</html>
