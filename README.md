@@ -1,8 +1,8 @@
 # Word Search Bench
 
-Around Christmas, a café gave me a word search to pass the time while I waited for my order. I tried it on ChatGPT and Claude. Then I wondered: **how small can the letters get before a model loses track?**
+Around Christmas, a café gave me a word search to pass the time while I waited for my order. I tried it on ChatGPT and Claude, they did suprisingly well finding 10-12 words out of 16. Then I had plenty of questions - whats the limmit, how many letters in teh grid weould make the model struggle, what's the perception limits (the smallest cell size), comprehension (keeping in the head individul represenattions of letters) and reasoinining (processing those letters and finding words).
 
-I had the eye chart at the doctor’s office in mind. But on an eye chart you only have to read a line. On a word search you have to scan the whole page, remember what you’ve seen and keep looking. That gave me two ways to test the same photograph:
+I have created this eval, it reminds me of eye chart at the doctor’s office. But on an eye chart you only have to read a line. On a word search you have to scan the whole page, remember what you’ve seen and keep looking. That gave me two ways to test the same photograph:
 
 - **Letter frequency:** Count each letter. The score is the percentage of letters counted exactly right.
 - **Word search:** Find words left to right or top to bottom, without hints about their number or lengths. We report the percentage found and hallucinated words per usable reply.
