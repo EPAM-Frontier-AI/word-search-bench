@@ -104,6 +104,47 @@ const boards = {
         {
           "key": [
             "anthropic/claude-sonnet-5.5",
+            "high",
+            2176,
+            "default"
+          ],
+          "name": "Claude Sonnet 5.5",
+          "effort": "high",
+          "width": 2176,
+          "score": 0.5071794871794871,
+          "ci": "46.9%–54.8%",
+          "cells": [
+            0.2,
+            0.2,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.9692307692307692,
+            1.0,
+            0.19230769230769232,
+            0.023076923076923078,
+            0.023076923076923078,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "n": 75,
+          "bad": 9,
+          "unresolved": 0,
+          "reportedCost": 6.92228,
+          "unknownBills": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": 0.6138461538461538,
+          "cost": 6.92228,
+          "seconds": 10.219826754997484,
+          "tokens": 972008
+        },
+        {
+          "key": [
+            "anthropic/claude-sonnet-5.5",
             "low",
             2176,
             "default"
@@ -141,6 +182,47 @@ const boards = {
           "cost": 0.9734700000000001,
           "seconds": 3.9003456389764324,
           "tokens": 377127
+        },
+        {
+          "key": [
+            "anthropic/claude-sonnet-5.5",
+            "medium",
+            2176,
+            "default"
+          ],
+          "name": "Claude Sonnet 5.5",
+          "effort": "medium",
+          "width": 2176,
+          "score": 0.13487179487179488,
+          "ci": "8.1%–19.0%",
+          "cells": [
+            0.4,
+            0,
+            0.5615384615384615,
+            0.16923076923076924,
+            0.18461538461538463,
+            0.49230769230769234,
+            0.2,
+            0.015384615384615385,
+            0.0,
+            0.0,
+            0.0,
+            0,
+            0,
+            0,
+            0.0
+          ],
+          "n": 75,
+          "bad": 45,
+          "unresolved": 0,
+          "reportedCost": 1.4605299999999999,
+          "unknownBills": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": null,
+          "cost": 1.4605299999999999,
+          "seconds": 4.452514517004602,
+          "tokens": 425833
         },
         {
           "key": [
@@ -1013,13 +1095,13 @@ const boards = {
           "name": "Inkling 2 Mini",
           "effort": "high",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.4082051282051282,
+          "ci": "35.4%–46.3%",
           "cells": [
             1.0,
             1.0,
             1.0,
-            null,
+            0.6,
             0.9846153846153847,
             0.7538461538461538,
             0.2,
@@ -1034,7 +1116,7 @@ const boards = {
           ],
           "n": 75,
           "bad": 43,
-          "unresolved": 1,
+          "unresolved": 0,
           "reportedCost": 0.1289127015,
           "unknownBills": 7,
           "filtered": 0,
@@ -1203,8 +1285,8 @@ const boards = {
           "name": "Claude Haiku 5.5",
           "effort": "high",
           "width": 2176,
-          "score": null,
-          "ci": "–",
+          "score": 0.14312962962962963,
+          "ci": "12.3%–16.5%",
           "cells": [
             0.17777777777777776,
             0.2,
@@ -1212,21 +1294,21 @@ const boards = {
             0.14583333333333334,
             0.11166666666666666,
             0.112,
-            null
+            0.09907407407407406
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.405869,
+          "reportedCost": 0.450538,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.405869,
-          "seconds": 49.61912768444745,
-          "tokens": 1037050,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.14312962962962963,
+          "cost": 0.450538,
+          "seconds": 45.309638264006935,
+          "tokens": 1163940,
+          "hall": 0.028571428571428574,
+          "hallCI": "0.00–0.07"
         },
         {
           "key": [
@@ -1238,8 +1320,8 @@ const boards = {
           "name": "Claude Haiku 5.5",
           "effort": "medium",
           "width": 2176,
-          "score": null,
-          "ci": "–",
+          "score": 0.10838888888888888,
+          "ci": "9.1%–12.7%",
           "cells": [
             0.19999999999999998,
             0.2,
@@ -1247,21 +1329,56 @@ const boards = {
             0.07916666666666666,
             0.08333333333333333,
             0.05733333333333333,
-            null
+            0.0537037037037037
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.142277,
+          "reportedCost": 0.1614305,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.142277,
-          "seconds": 16.858662033977453,
-          "tokens": 509866,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.10838888888888888,
+          "cost": 0.1614305,
+          "seconds": 16.67335200496018,
+          "tokens": 585725,
+          "hall": 0.014285714285714287,
+          "hallCI": "0.00–0.04"
+        },
+        {
+          "key": [
+            "anthropic/claude-sonnet-5.5",
+            "high",
+            2176,
+            "default"
+          ],
+          "name": "Claude Sonnet 5.5",
+          "effort": "high",
+          "width": 2176,
+          "score": 0.14647222222222223,
+          "ci": "13.0%–16.3%",
+          "cells": [
+            0.18888888888888888,
+            0.19333333333333333,
+            0.15925925925925924,
+            0.18541666666666667,
+            0.13,
+            0.10266666666666667,
+            0.06574074074074074
+          ],
+          "n": 70,
+          "bad": 0,
+          "unresolved": 0,
+          "reportedCost": 1.71426,
+          "unknownBills": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": 0.14647222222222223,
+          "cost": 1.71426,
+          "seconds": 12.054466409492306,
+          "tokens": 434290,
+          "hall": 0.028571428571428574,
+          "hallCI": "0.00–0.07"
         },
         {
           "key": [
@@ -1295,6 +1412,41 @@ const boards = {
           "cost": 0.85672,
           "seconds": 4.426637667929754,
           "tokens": 348536,
+          "hall": 0.014285714285714287,
+          "hallCI": "0.00–0.04"
+        },
+        {
+          "key": [
+            "anthropic/claude-sonnet-5.5",
+            "medium",
+            2176,
+            "default"
+          ],
+          "name": "Claude Sonnet 5.5",
+          "effort": "medium",
+          "width": 2176,
+          "score": 0.06495502645502646,
+          "ci": "4.9%–8.2%",
+          "cells": [
+            0.13333333333333333,
+            0.14,
+            0.09259259259259259,
+            0.0375,
+            0.025,
+            0.025333333333333333,
+            0.0009259259259259259
+          ],
+          "n": 70,
+          "bad": 0,
+          "unresolved": 0,
+          "reportedCost": 0.85389,
+          "unknownBills": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": 0.06495502645502646,
+          "cost": 0.85389,
+          "seconds": 4.498936654010322,
+          "tokens": 348253,
           "hall": 0.014285714285714287,
           "hallCI": "0.00–0.04"
         },
@@ -1378,8 +1530,8 @@ const boards = {
           "name": "DeepSeek V4.1 Flash 0910",
           "effort": "high",
           "width": 1536,
-          "score": null,
-          "ci": "–",
+          "score": 0.548781746031746,
+          "ci": "51.5%–58.1%",
           "cells": [
             0.8888888888888888,
             0.78,
@@ -1387,21 +1539,21 @@ const boards = {
             0.4479166666666667,
             0.36333333333333334,
             0.36133333333333334,
-            null
+            0.2777777777777778
           ],
-          "n": 60,
-          "bad": 1,
+          "n": 70,
+          "bad": 2,
           "unresolved": 0,
-          "reportedCost": 1.5729359312,
+          "reportedCost": 1.9175786612,
           "unknownBills": 0,
           "filtered": 0,
-          "truncated": 1,
-          "answeredScore": null,
-          "cost": 1.5729359312,
-          "seconds": 199.91160120652057,
-          "tokens": 3649871,
-          "hall": null,
-          "hallCI": "–"
+          "truncated": 2,
+          "answeredScore": 0.5589581128747796,
+          "cost": 1.9175786612,
+          "seconds": 204.83260743599385,
+          "tokens": 4390952,
+          "hall": 2.8015873015873014,
+          "hallCI": "1.85–3.89"
         },
         {
           "key": [
@@ -1413,8 +1565,8 @@ const boards = {
           "name": "DeepSeek V4.1 Flash 0910",
           "effort": "medium",
           "width": 1536,
-          "score": null,
-          "ci": "–",
+          "score": 0.5525436507936508,
+          "ci": "51.8%–58.6%",
           "cells": [
             0.8222222222222222,
             0.7266666666666667,
@@ -1422,21 +1574,21 @@ const boards = {
             0.5395833333333333,
             0.44666666666666666,
             0.38266666666666665,
-            null
+            0.2796296296296296
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 1.18363974,
-          "unknownBills": 0,
+          "reportedCost": 1.38639187,
+          "unknownBills": 1,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 1.18363974,
-          "seconds": 160.42791537905578,
-          "tokens": 2682660,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.5525436507936508,
+          "cost": null,
+          "seconds": 160.21572574053425,
+          "tokens": 3180174,
+          "hall": 2.0,
+          "hallCI": "1.21–2.94"
         },
         {
           "key": [
@@ -1448,8 +1600,8 @@ const boards = {
           "name": "DeepSeek V4.1 Flash 1214",
           "effort": "high",
           "width": 1536,
-          "score": null,
-          "ci": "–",
+          "score": 0.6211891534391535,
+          "ci": "59.2%–65.0%",
           "cells": [
             0.9777777777777777,
             0.86,
@@ -1457,21 +1609,21 @@ const boards = {
             0.5895833333333333,
             0.4716666666666667,
             0.428,
-            null
+            0.26944444444444443
           ],
-          "n": 60,
-          "bad": 0,
+          "n": 70,
+          "bad": 1,
           "unresolved": 0,
-          "reportedCost": 1.123553624,
-          "unknownBills": 0,
+          "reportedCost": 1.213813824,
+          "unknownBills": 2,
           "filtered": 0,
-          "truncated": 0,
-          "answeredScore": null,
-          "cost": 1.123553624,
-          "seconds": 185.07596619200194,
-          "tokens": 3090415,
-          "hall": null,
-          "hallCI": "–"
+          "truncated": 1,
+          "answeredScore": 0.625466049382716,
+          "cost": null,
+          "seconds": 215.81942521344172,
+          "tokens": 4001721,
+          "hall": 0.2650793650793651,
+          "hallCI": "0.13–0.42"
         },
         {
           "key": [
@@ -1483,8 +1635,8 @@ const boards = {
           "name": "DeepSeek V4.1 Flash 1214",
           "effort": "medium",
           "width": 1536,
-          "score": null,
-          "ci": "–",
+          "score": 0.5957380952380953,
+          "ci": "56.9%–62.2%",
           "cells": [
             0.8888888888888888,
             0.8,
@@ -1492,21 +1644,21 @@ const boards = {
             0.6125,
             0.45666666666666667,
             0.4093333333333333,
-            null
+            0.25833333333333336
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.934898428,
-          "unknownBills": 0,
+          "reportedCost": 1.0376931,
+          "unknownBills": 2,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.934898428,
-          "seconds": 147.81155008648057,
-          "tokens": 2671476,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.5957380952380953,
+          "cost": null,
+          "seconds": 170.77862093650037,
+          "tokens": 3450092,
+          "hall": 0.11428571428571428,
+          "hallCI": "0.03–0.21"
         },
         {
           "key": [
@@ -1693,8 +1845,8 @@ const boards = {
           "name": "GPT-6 Luna",
           "effort": "high",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.29265608465608467,
+          "ci": "27.5%–31.0%",
           "cells": [
             0.4666666666666667,
             0.3466666666666667,
@@ -1702,21 +1854,21 @@ const boards = {
             0.24166666666666667,
             0.23666666666666666,
             0.256,
-            null
+            0.20462962962962963
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.5954605000000001,
-          "unknownBills": 0,
+          "reportedCost": 0.68673354,
+          "unknownBills": 1,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.5954605000000001,
-          "seconds": 125.57488676899811,
-          "tokens": 1857245,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.29265608465608467,
+          "cost": null,
+          "seconds": 124.04502953856718,
+          "tokens": 2154250,
+          "hall": 1.0714285714285714,
+          "hallCI": "0.84–1.31"
         },
         {
           "key": [
@@ -1728,8 +1880,8 @@ const boards = {
           "name": "GPT-6 Luna",
           "effort": "medium",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.21383597883597882,
+          "ci": "19.3%–23.6%",
           "cells": [
             0.2777777777777778,
             0.32666666666666666,
@@ -1737,21 +1889,21 @@ const boards = {
             0.19166666666666665,
             0.13999999999999999,
             0.15333333333333335,
-            null
+            0.17407407407407408
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.2984835,
+          "reportedCost": 0.3483615,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.2984835,
-          "seconds": 54.315349274431355,
-          "tokens": 1263291,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.21383597883597882,
+          "cost": 0.3483615,
+          "seconds": 55.28957683197223,
+          "tokens": 1474101,
+          "hall": 0.8857142857142857,
+          "hallCI": "0.64–1.16"
         },
         {
           "key": [
@@ -1763,8 +1915,8 @@ const boards = {
           "name": "GPT-6.1 Terra",
           "effort": "high",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.808675925925926,
+          "ci": "79.1%–82.5%",
           "cells": [
             0.9555555555555555,
             0.9066666666666667,
@@ -1772,21 +1924,21 @@ const boards = {
             0.80625,
             0.745,
             0.7213333333333334,
-            null
+            0.6407407407407407
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 3.072295,
-          "unknownBills": 0,
+          "reportedCost": 3.8588052,
+          "unknownBills": 1,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 3.072295,
-          "seconds": 118.88150695699733,
-          "tokens": 1280783,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.808675925925926,
+          "cost": null,
+          "seconds": 151.841363568441,
+          "tokens": 1552692,
+          "hall": 0.17142857142857143,
+          "hallCI": "0.09–0.27"
         },
         {
           "key": [
@@ -1798,8 +1950,8 @@ const boards = {
           "name": "GPT-6.1 Terra",
           "effort": "medium",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.7089074074074074,
+          "ci": "68.3%–73.1%",
           "cells": [
             0.8888888888888888,
             0.88,
@@ -1807,21 +1959,21 @@ const boards = {
             0.7041666666666667,
             0.6316666666666667,
             0.5613333333333334,
-            null
+            0.4444444444444444
           ],
-          "n": 60,
+          "n": 70,
           "bad": 1,
           "unresolved": 0,
-          "reportedCost": 1.82678,
+          "reportedCost": 2.12297,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 1.82678,
-          "seconds": 63.154735518968664,
-          "tokens": 1031680,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.7178174603174603,
+          "cost": 2.12297,
+          "seconds": 63.585706174431834,
+          "tokens": 1201972,
+          "hall": 0.04285714285714286,
+          "hallCI": "0.00–0.09"
         },
         {
           "key": [
@@ -1833,8 +1985,8 @@ const boards = {
           "name": "GPT-6.2 Sol",
           "effort": "high",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.8380555555555556,
+          "ci": "82.3%–85.3%",
           "cells": [
             0.9888888888888889,
             0.96,
@@ -1842,21 +1994,21 @@ const boards = {
             0.8125,
             0.8,
             0.7466666666666667,
-            null
+            0.6953703703703704
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 4.84482,
-          "unknownBills": 0,
+          "reportedCost": 6.1823204,
+          "unknownBills": 1,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 4.84482,
-          "seconds": 89.6428447139333,
-          "tokens": 1150806,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.8380555555555556,
+          "cost": null,
+          "seconds": 102.50064571655821,
+          "tokens": 1399163,
+          "hall": 0.08571428571428572,
+          "hallCI": "0.01–0.17"
         },
         {
           "key": [
@@ -1868,8 +2020,8 @@ const boards = {
           "name": "GPT-6.2 Sol",
           "effort": "medium",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.792047619047619,
+          "ci": "77.6%–80.8%",
           "cells": [
             0.9666666666666667,
             0.8866666666666667,
@@ -1877,21 +2029,21 @@ const boards = {
             0.775,
             0.7433333333333333,
             0.6893333333333334,
-            null
+            0.6611111111111111
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 3.5757499999999998,
+          "reportedCost": 4.47333,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 3.5757499999999998,
-          "seconds": 51.8068434355082,
-          "tokens": 1023899,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.792047619047619,
+          "cost": 4.47333,
+          "seconds": 76.10973955801455,
+          "tokens": 1224711,
+          "hall": 0.08571428571428572,
+          "hallCI": "0.01–0.17"
         },
         {
           "key": [
@@ -1903,8 +2055,8 @@ const boards = {
           "name": "GPT-6.3 Astra",
           "effort": "high",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.9533359788359789,
+          "ci": "94.7%–95.9%",
           "cells": [
             0.9888888888888889,
             1.0,
@@ -1912,21 +2064,21 @@ const boards = {
             0.9375,
             0.9333333333333333,
             0.9173333333333333,
-            null
+            0.9185185185185185
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 17.87348,
-          "unknownBills": 0,
+          "reportedCost": 23.6418016,
+          "unknownBills": 1,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 17.87348,
-          "seconds": 93.95600119547453,
-          "tokens": 1113161,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.9533359788359789,
+          "cost": null,
+          "seconds": 119.6792756220093,
+          "tokens": 1371976,
+          "hall": 0.45714285714285713,
+          "hallCI": "0.31–0.61"
         },
         {
           "key": [
@@ -1938,8 +2090,8 @@ const boards = {
           "name": "GPT-6.3 Astra",
           "effort": "medium",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.9082962962962963,
+          "ci": "89.7%–91.9%",
           "cells": [
             0.9777777777777777,
             0.9666666666666667,
@@ -1947,21 +2099,21 @@ const boards = {
             0.925,
             0.895,
             0.8306666666666667,
-            null
+            0.8
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 11.7724,
-          "unknownBills": 0,
+          "reportedCost": 14.4875616,
+          "unknownBills": 1,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 11.7724,
-          "seconds": 39.72154205199331,
-          "tokens": 960634,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.9082962962962963,
+          "cost": null,
+          "seconds": 60.53249538253294,
+          "tokens": 1143120,
+          "hall": 0.6571428571428571,
+          "hallCI": "0.49–0.84"
         },
         {
           "key": [
@@ -1973,8 +2125,8 @@ const boards = {
           "name": "Qwen4 35B A3B",
           "effort": "high",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.12608597883597883,
+          "ci": "10.7%–14.7%",
           "cells": [
             0.25555555555555554,
             0.10666666666666667,
@@ -1982,21 +2134,21 @@ const boards = {
             0.11041666666666668,
             0.08666666666666667,
             0.08533333333333333,
-            null
+            0.07870370370370369
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.05868945,
+          "reportedCost": 0.0709684,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.05868945,
-          "seconds": 34.4945900249877,
-          "tokens": 1034399,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.12608597883597883,
+          "cost": 0.0709684,
+          "seconds": 37.57313595194137,
+          "tokens": 1223448,
+          "hall": 0.07142857142857144,
+          "hallCI": "0.01–0.13"
         },
         {
           "key": [
@@ -2008,8 +2160,8 @@ const boards = {
           "name": "Qwen4 35B A3B",
           "effort": "medium",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.1026494708994709,
+          "ci": "8.3%–12.5%",
           "cells": [
             0.07777777777777778,
             0.12,
@@ -2017,21 +2169,21 @@ const boards = {
             0.13958333333333334,
             0.10166666666666667,
             0.10266666666666667,
-            null
+            0.06574074074074074
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.058588350000000004,
+          "reportedCost": 0.0715201,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.058588350000000004,
-          "seconds": 34.73235943855252,
-          "tokens": 1033725,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.1026494708994709,
+          "cost": 0.0715201,
+          "seconds": 37.8469386609504,
+          "tokens": 1227126,
+          "hall": 0.07142857142857144,
+          "hallCI": "0.01–0.13"
         },
         {
           "key": [
@@ -2043,8 +2195,8 @@ const boards = {
           "name": "GLM 5.3 Flash",
           "effort": "high",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.22204232804232804,
+          "ci": "19.2%–25.3%",
           "cells": [
             0.34444444444444444,
             0.26666666666666666,
@@ -2052,21 +2204,21 @@ const boards = {
             0.175,
             0.155,
             0.228,
-            null
+            0.14444444444444443
           ],
-          "n": 60,
+          "n": 70,
           "bad": 1,
           "unresolved": 0,
-          "reportedCost": 0.312252208,
+          "reportedCost": 0.377873684,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 1,
-          "answeredScore": null,
-          "cost": 0.312252208,
-          "seconds": 88.3387096785591,
-          "tokens": 2067505,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.2245026455026455,
+          "cost": 0.377873684,
+          "seconds": 89.99055543000577,
+          "tokens": 2485891,
+          "hall": 0.49682539682539684,
+          "hallCI": "0.13–0.95"
         },
         {
           "key": [
@@ -2078,8 +2230,8 @@ const boards = {
           "name": "GLM 5.3 Flash",
           "effort": "medium",
           "width": 4096,
-          "score": null,
-          "ci": "–",
+          "score": 0.20566666666666666,
+          "ci": "18.1%–23.2%",
           "cells": [
             0.2777777777777778,
             0.19333333333333333,
@@ -2087,21 +2239,21 @@ const boards = {
             0.225,
             0.18666666666666668,
             0.23466666666666666,
-            null
+            0.14814814814814814
           ],
-          "n": 60,
+          "n": 70,
           "bad": 0,
           "unresolved": 0,
-          "reportedCost": 0.210468072,
+          "reportedCost": 0.24336018,
           "unknownBills": 0,
           "filtered": 0,
           "truncated": 0,
-          "answeredScore": null,
-          "cost": 0.210468072,
-          "seconds": 97.41501026600599,
-          "tokens": 1531387,
-          "hall": null,
-          "hallCI": "–"
+          "answeredScore": 0.20566666666666666,
+          "cost": 0.24336018,
+          "seconds": 105.31614617002197,
+          "tokens": 1771896,
+          "hall": 2.5,
+          "hallCI": "0.11–7.13"
         }
       ],
       "palette": [
@@ -2199,6 +2351,40 @@ const boards = {
         {
           "key": [
             "anthropic/claude-sonnet-5.5",
+            "high",
+            2176,
+            "default"
+          ],
+          "name": "Claude Sonnet 5.5",
+          "effort": "high",
+          "width": 2176,
+          "score": 0.15992746913580247,
+          "ci": "14.1%–17.9%",
+          "cells": [
+            0.18888888888888888,
+            0.19333333333333333,
+            0.15925925925925924,
+            0.18541666666666667,
+            0.13,
+            0.10266666666666667
+          ],
+          "n": 60,
+          "bad": 0,
+          "unresolved": 0,
+          "reportedCost": 1.43103,
+          "unknownBills": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": 0.15992746913580247,
+          "cost": 1.43103,
+          "seconds": 11.995538062998094,
+          "tokens": 368415,
+          "hall": 0.016666666666666666,
+          "hallCI": "0.00–0.05"
+        },
+        {
+          "key": [
+            "anthropic/claude-sonnet-5.5",
             "low",
             2176,
             "default"
@@ -2227,6 +2413,40 @@ const boards = {
           "cost": 0.75054,
           "seconds": 4.609420765482355,
           "tokens": 300366,
+          "hall": 0.016666666666666666,
+          "hallCI": "0.00–0.05"
+        },
+        {
+          "key": [
+            "anthropic/claude-sonnet-5.5",
+            "medium",
+            2176,
+            "default"
+          ],
+          "name": "Claude Sonnet 5.5",
+          "effort": "medium",
+          "width": 2176,
+          "score": 0.07562654320987655,
+          "ci": "5.7%–9.5%",
+          "cells": [
+            0.13333333333333333,
+            0.14,
+            0.09259259259259259,
+            0.0375,
+            0.025,
+            0.025333333333333333
+          ],
+          "n": 60,
+          "bad": 0,
+          "unresolved": 0,
+          "reportedCost": 0.75153,
+          "unknownBills": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": 0.07562654320987655,
+          "cost": 0.75153,
+          "seconds": 4.675879927002825,
+          "tokens": 300465,
           "hall": 0.016666666666666666,
           "hallCI": "0.00–0.05"
         },

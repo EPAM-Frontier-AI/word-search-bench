@@ -15,9 +15,20 @@ from .retries import accounting
 from .workspace import read, trials
 
 
+def score_terminal_failure(row):
+    """Count pre-retry provider failures without changing the billing record."""
+    if (
+        row.get("status") == "error"
+        and row.get("outcome") == "provider_error"
+        and row.get("points") is None
+    ):
+        return row | {"points": 0}
+    return row
+
+
 def load_result(out):
     """Apply the same parser to pre-update and resumed trials without rewriting them."""
-    row = accounting(read(out))
+    row = score_terminal_failure(accounting(read(out)))
     if row["status"] == "invalid" and row.get("finish_reason") == "content_filter":
         return row | {"outcome": "content_filter"}
     if row["status"] not in ("ok", "invalid") or "parse_method" in row:
@@ -40,7 +51,7 @@ def load_result(out):
     row["original_points"] = row.get("points")
     row.pop("error", None)
     row.pop("score", None)
-    return row | parsed | {"points": parsed.get("score")}
+    return score_terminal_failure(row | parsed | {"points": parsed.get("score")})
 
 
 class Summary(NamedTuple):

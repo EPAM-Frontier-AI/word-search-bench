@@ -13,6 +13,23 @@ from word_search_bench.workspace import save
 
 
 class CorpusTests(unittest.TestCase):
+    def test_legacy_provider_failure_keeps_usage_and_scores_zero(self):
+        from word_search_bench.browser import score_terminal_failure
+
+        row = {
+            "status": "error",
+            "outcome": "provider_error",
+            "points": None,
+            "usd": 0.12,
+            "tokens": 9098,
+        }
+        self.assertEqual(score_terminal_failure(row), row | {"points": 0})
+        self.assertIsNone(row["points"])
+        for status in ("pending", "retrying", "queued"):
+            self.assertIsNone(
+                score_terminal_failure(row | {"status": status})["points"]
+            )
+
     def test_filtered_response_is_not_a_json_error(self):
         from word_search_bench.browser import load_result
 

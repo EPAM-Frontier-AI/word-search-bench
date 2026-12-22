@@ -15,25 +15,25 @@ Highlights show sample answers. Models see [unmarked grids](assets/samples/READM
 
 ## English results
 
-**3,660 baseline trials** across two tasks, plus 80 trials at 48×54. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
+**4,210 English trials** across two tasks, including 280 word searches at 48×54. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
 
 Read each pair of graphs left to right as grids get denser. The left graph averages complete effort settings within each model, then gives each model equal weight. The right follows the single model and effort with the best overall score, not a different winner at each size.
 
 ### Word search
 
-**GPT-6.3 Astra at high effort found 95.9% of targets** (95% CI 95.2–96.6%). On 40×45 grids it still found 91.7%, compared with 74.7% for GPT-6.2 Sol high. Astra high averaged 0.33 hallucinations per reply versus Sol high’s 0.10.
+**GPT-6.3 Astra at high effort found 95.3% of targets** across seven sizes (95% CI 94.7–95.9%). On the largest grids it found 91.9%, compared with 69.5% for GPT-6.2 Sol high. Astra high averaged 0.46 hallucinations per reply versus Sol high’s 0.09.
 
-Fourteen models, 26 model/effort combinations, six sizes and ten puzzles per size: 1,560 trials ($71.68). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 72 unusable replies scored zero for words found and were excluded from the hallucination average. These include [43 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 22 truncated Muse Glimmer high replies.
+Fourteen models, 28 model/effort combinations, seven sizes and ten puzzles per size: 1,960 trials ($92.65 in reported charges, plus unknown charges). Grids contain 9 to 108 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 95 unusable replies scored zero for words found and were excluded from the hallucination average. These include [57 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 29 truncated Muse Glimmer high replies.
 
 ![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
 
 ![Word-search recall by grid size, hallucinations per reply and cost](results/charts/word_search-en-v1.png)
 
-**48×54 extension:** Gemini Helium high found 51.5% of the 108 targets per puzzle, compared with 41.3% at medium effort. The original six sizes remain the default until the larger grid has full coverage.
+**48×54 extension:** Gemini Helium high found 51.5% of the 108 targets per puzzle, compared with 41.3% at medium effort. All profiles now cover seven grids. Select **Original six grids** to recover the baseline, where Astra high scored 95.9%.
 
 ### Letter frequency
 
-Fifteen models, 28 model/effort combinations, five puzzles per size. **GPT-6.2 Sol at high effort averaged 80.9%** (95% CI 78.8–83.3%), including 13 unusable answers scored as zero. No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 exhausted retries and one unresolved provider error.
+Fifteen models, 30 model/effort combinations, five puzzles per size. **GPT-6.2 Sol at high effort averaged 80.9%** (95% CI 78.8–83.3%), including 13 unusable answers scored as zero. No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 trials that exhausted retries and one earlier provider failure at 14×16. All 50 count as zero, with reported charges included.
 
 ![Letter counting by grid size: model average and the overall leader](results/charts/trends-letter_frequency-en-v1.png)
 
@@ -43,11 +43,11 @@ Fifteen models, 28 model/effort combinations, five puzzles per size. **GPT-6.2 S
 
 ### Non-reasoning baseline
 
-We sent GPT-4.1 the same tasks without a reasoning setting (`None` in the leaderboard). It counted **7.5%** of letter categories exactly and found **9.7%** of targets on the original six sizes, with 4.50 hallucinations per reply. On 48×54, it found just 2 of 1,080 planted words and returned eight empty lists in ten trials. Uncheck **Original six grids** on the leaderboard to include the extension. The comparison spans model generations and image processing, so it does not isolate the effect of reasoning.
+We sent GPT-4.1 the same tasks without a reasoning setting (`None` in the leaderboard). It counted **7.5%** of letter categories exactly and found **9.7%** of targets on the original six sizes, with 4.50 hallucinations per reply. On 48×54, it found just 2 of 1,080 planted words and returned eight empty lists in ten trials. The comparison spans model generations and image processing, so it does not isolate the effect of reasoning.
 
 ### Both tasks at a glance
 
-Sol high narrowly led the combined view (83.6%) over Astra high (83.3%). Astra high found more words but scored 70.6% on counting (95% CI 69.2–71.9%), about 10 percentage points behind Sol. Claude Haiku 5.5 at high effort counted 57.3% of letter categories correctly but found only 15.0% of the hidden words. GPT-6.1 Terra at high effort found 83.7% but counted fewer than half the letter categories exactly right. The two tasks reward different skills.
+Astra high narrowly leads the combined view (83.0%) over Sol high (82.4%). On the original six search sizes their order reverses: Sol high scored 83.6% versus Astra high’s 83.3%. Astra high found more words but scored 70.6% on counting (95% CI 69.2–71.9%), about 10 percentage points behind Sol. Claude Haiku 5.5 at high effort counted 57.3% of letter categories correctly but found only 14.3% of the hidden words. GPT-6.1 Terra at high effort found 80.9% but counted fewer than half the letter categories exactly right. The two tasks reward different skills.
 
 ![Counting and search scores side by side, sorted by their equal-weight mean](results/charts/overview-en-v1.png)
 

@@ -11,7 +11,7 @@ from rich.console import Group
 from rich.table import Table
 from rich.text import Text
 
-from .browser import load_result
+from .browser import load_result, score_terminal_failure
 from .retries import attempts
 from .workspace import read, save, trials
 
@@ -133,7 +133,7 @@ def published_jobs(root):
         raise ValueError("Unsupported corpus schema")
     for name, job in manifest["jobs"].items():
         with (root / f"{name}.jsonl").open(encoding="utf8") as f:
-            rows = [json.loads(line) for line in f]
+            rows = [score_terminal_failure(json.loads(line)) for line in f]
         t = job["task"]
         if len(rows) != len(t["grids"]) * t["trials"] * t["repetitions"]:
             raise ValueError(f"Incomplete published job: {name}")

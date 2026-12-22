@@ -1,0 +1,619 @@
+{
+  "schema": 1,
+  "run": "search-48",
+  "created": "2026-12-22T07:47:05.767764+00:00",
+  "jobs": {
+    "flash1214.medium.search-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "flash1214.high.search-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.034,
+        "output_usd_per_million": 0.6
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "flash.medium.search-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.13,
+        "output_usd_per_million": 0.59
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "flash.high.search-large": {
+      "model": {
+        "id": "deepseek/deepseek-v4.1-flash",
+        "width": 1536,
+        "detail": "default",
+        "input_usd_per_million": 0.13,
+        "output_usd_per_million": 0.59
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "luna.medium.search-large": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "luna.high.search-large": {
+      "model": {
+        "id": "openai/gpt-6-luna",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "terra.medium.search-large": {
+      "model": {
+        "id": "openai/gpt-6.1-terra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 1.0,
+        "output_usd_per_million": 5.0
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "terra.high.search-large": {
+      "model": {
+        "id": "openai/gpt-6.1-terra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 1.0,
+        "output_usd_per_million": 5.0
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "haiku.medium.search-large": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "haiku.high.search-large": {
+      "model": {
+        "id": "anthropic/claude-haiku-5.5",
+        "width": 2176,
+        "detail": "default",
+        "input_usd_per_million": 0.1,
+        "output_usd_per_million": 0.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "glm.medium.search-large": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "glm.high.search-large": {
+      "model": {
+        "id": "z-ai/glm-5.3-flash",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.042,
+        "output_usd_per_million": 0.184
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "qwen.medium.search-large": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "qwen.high.search-large": {
+      "model": {
+        "id": "qwen/qwen4-35b-a3b",
+        "width": 4096,
+        "detail": "default",
+        "input_usd_per_million": 0.02,
+        "output_usd_per_million": 0.15
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "sol.medium.search-large": {
+      "model": {
+        "id": "openai/gpt-6.2-sol",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 2.0,
+        "output_usd_per_million": 10.0
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "sol.high.search-large": {
+      "model": {
+        "id": "openai/gpt-6.2-sol",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 2.0,
+        "output_usd_per_million": 10.0
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "astra.medium.search-large": {
+      "model": {
+        "id": "openai/gpt-6.3-astra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 8.0,
+        "output_usd_per_million": 40.0
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "astra.high.search-large": {
+      "model": {
+        "id": "openai/gpt-6.3-astra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 8.0,
+        "output_usd_per_million": 40.0
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    }
+  }
+}
