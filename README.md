@@ -11,6 +11,8 @@ I had the eye chart at the doctor’s office in mind. But on an eye chart you on
 
 Highlights show sample answers. Models see [unmarked grids](assets/samples/README.md). We redraw the letters on the café photo, keeping the paper, camera angle and lighting. As more letters fit on the page, each gets smaller and there’s more to process. The scores capture both effects.
 
+**[Interactive leaderboard](docs/index.html)** · Open `docs/index.html` locally in a browser. Sort by grid size, filter by reasoning effort or select a model for confidence intervals, cost, tokens and latency. No server or API key required.
+
 ## English results
 
 **2,310 trials** across two tasks. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Word Search Bench · Vision leaderboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <a class="brand" href="./"
+      ><span class="mark" aria-hidden="true">W</span> Word Search Bench</a
+    ><a href="#method">Method ↓</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>How sharp is model vision?</h1>
+        <p>
+          Same café photo, denser grids. See which models can still find words
+          and count letters.
+        </p>
+      </div>
+      <div id="stats"></div>
+    </div>
+    <nav aria-label="Task">
+      <button data-task="search">Word search</button
+      ><button data-task="count">Letter counts</button
+      ><button data-task="both">Both tasks</button>
+    </nav>
+    <div class="controls">
+      <p id="metric"></p>
+      <label id="language"
+        >Language
+        <select id="lang"></select
+      ></label>
+      <label id="scope" hidden
+        ><input type="checkbox" id="baseline" /> Original six grids</label
+      >
+      <label
+        >Effort
+        <select id="effort">
+          <option value="">All</option>
+          <option>medium</option>
+          <option>high</option>
+        </select></label
+      >
+    </div>
+    <div
+      class="scroll"
+      tabindex="0"
+      role="region"
+      aria-label="Scrollable leaderboard"
+    >
+      <table>
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="foot">
+      <span id="legend"></span
+      ><span>Sort by any heading · Select a model for details</span>
+    </div>
+    <details id="method">
+      <summary>How to read these results</summary>
+      <p>
+        Over Christmas I got a word search in a café while waiting for my order.
+        I tried it on ChatGPT and Claude, then wondered how small the letters
+        could get before a model lost track. Like a doctor’s eye chart, the
+        letters get smaller. Unlike an eye chart, there’s also more to remember.
+      </p>
+      <p>
+        <b>Word search.</b> Find hidden words left to right or top to bottom,
+        without a list or target count. The score is the fraction of planted
+        words found. Hall./reply counts distinct guesses absent in both
+        permitted directions per usable reply. Other real substrings are
+        neutral.
+      </p>
+      <p>
+        <b>Letter counts.</b> Count every distinct letter. The score is the
+        fraction of letter categories with exactly the right count, including
+        any extra categories predicted.
+      </p>
+      <p>
+        Average repetitions within each puzzle, puzzles within each grid size,
+        then weight grid sizes equally. The 95% intervals use 10,000 bootstrap
+        draws within sizes. Unusable replies and exhausted retries count as
+        zero. A dash means unavailable or incomplete, not zero. Cost is total
+        reported USD for the displayed trials. The secondary view averages the
+        two task scores for matching complete profiles, without adjusting for
+        cost or hallucinations.
+      </p>
+    </details>
+    <dialog>
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <h2></h2>
+      <div id="detail"></div>
+    </dialog>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</html>

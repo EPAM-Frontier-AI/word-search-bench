@@ -16,6 +16,10 @@ The offline word parser accepts one unambiguous JSON object, including a fenced 
 
 `sol-en` contains only the four completed GPT-6.2 Sol jobs from `sol-astra-en`: 150 counting trials and 120 search trials. The 37 invalid counting responses were 18 abstentions and 19 invalid maps. All 120 search replies were usable. The unfinished Astra jobs are excluded; publish only those jobs separately when complete to avoid double-counting Sol.
 
+## Static leaderboard
+
+Open `docs/index.html` directly or serve `docs/` with a static file server. Only `index.html`, `app.js`, `style.css` and `data.js` are needed. `uv run -m scripts.site` regenerates `data.js` using the same scoring code as the CLI, without trial payloads, images or credentials. Commit and push the refreshed data. On a supported plan, configure GitHub Pages to deploy from `main` → `/docs` once; each push then updates the site. The whole source folder will be served, including the study notes.
+
 ## Add another model
 
 1. Add its profile to [models.json](../jobs/models.json). Use `alias:high:frequency-v1` for the original counting protocol or `alias:high:search` for word discovery. The newer `frequency` prompt is a separate comparison.
@@ -26,6 +30,8 @@ The offline word parser accepts one unambiguous JSON object, including a fenced 
 uv run word-eval publish my-run
 uv run word-eval leaderboard
 uv run -m scripts.charts  # Refresh the README heatmaps
+uv run -m scripts.site    # Refresh the static leaderboard from published v1 results
+git add docs/data.js
 git add results/v1/my-run results/charts jobs/models.json
 git diff --cached --stat
 git commit -m 'Add my-run benchmark results'

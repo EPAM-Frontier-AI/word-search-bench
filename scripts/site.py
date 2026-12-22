@@ -1,0 +1,81 @@
+"""Refresh the dependency-free Pages leaderboard from published trials only."""
+
+import json
+from pathlib import Path
+from statistics import mean, median
+
+from scripts.charts import NAMES
+from word_search_bench.corpus import CORPUS, estimate, merge, samples
+
+
+def board(models, grids, search):
+    items = []
+    for key, panels in sorted(models.items()):
+        model, effort, width, _detail = key
+        rows = [r for g in grids for r in panels.get(g, [])]
+        if not rows:
+            continue
+        score, ci = estimate(panels, grids)
+        cells = []
+        for grid in grids:
+            group = panels.get(grid, [])
+            values = samples(group)
+            cells.append(
+                mean(map(mean, values.values()))
+                if values and all(r["points"] is not None for r in group)
+                else None
+            )
+        times = [r["seconds"] for r in rows if r.get("seconds") is not None]
+        name = model.split("/")[-1]
+        item = {
+            "key": key,
+            "name": NAMES.get(name, name),
+            "effort": effort,
+            "width": width,
+            "score": score,
+            "ci": ci,
+            "cells": cells,
+            "n": len(rows),
+            "bad": sum(r["status"] != "ok" for r in rows),
+            "cost": sum(r["usd"] for r in rows)
+            if all(r["usd"] is not None and not r.get("unknown_cost") for r in rows)
+            else None,
+            "seconds": median(times) if len(times) == len(rows) else None,
+            "tokens": sum(r["tokens"] for r in rows)
+            if all(r.get("tokens") is not None for r in rows)
+            else None,
+        }
+        if search:
+            item["hall"], item["hallCI"] = estimate(panels, grids, "hallucinated")
+        items.append(item)
+    return {"grids": [f"{h}×{w}" for h, w in grids], "rows": items}
+
+
+def build(roots):
+    languages = {}
+    for signature, models in merge(roots).items():
+        task = json.loads(signature)
+        if task["protocol"] != 1:
+            continue
+        search = task["type"] == "word_search"
+        kind = "search" if search else "count"
+        boards = languages.setdefault(task["language"], {})
+        if kind in boards:
+            raise ValueError(f"Incompatible {kind} protocols: {signature}")
+        grids = sorted(set().union(*models.values()), key=lambda g: g[0] * g[1])
+        boards[kind] = board(models, grids, search)
+        if search and (48, 54) in grids and len(grids) > 1:
+            boards["baseline"] = board(
+                models, [g for g in grids if g != (48, 54)], True
+            )
+    return languages
+
+
+if __name__ == "__main__":
+    data = build(sorted(p.parent for p in CORPUS.glob("*/manifest.json")))
+    Path("docs/data.js").write_text(
+        "const boards = "
+        + json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2)
+        + ";\n",
+        encoding="utf8",
+    )

@@ -46,7 +46,7 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 
 ## Planned language comparison
 
-`uv run word-eval plan sol-astra` describes the English extension (540 calls). `uv run word-eval plan sol-astra-repeat` describes a separate replication (1,080 calls), using fresh English and Russian puzzles. Both use Sol 6.2 and Astra 6.3 at medium and high effort. Plan commands do not submit requests.
+`uv run word-eval plan multilingual-core` describes the first cohort (Qwen, GLM, Haiku, Luna and Flash 1214; 2,900 calls). `multilingual-next` adds Flash and Terra (1,160 calls) if funds allow. Sol and Astra are deferred for cost. Each model uses fresh English and Russian puzzles, medium and high effort, 15 counting sizes and seven search sizes including 48×54. Plan commands do not submit requests.
 
 For language comparisons, restrict analysis to the replication run (`word-eval leaderboard RUN_NAME`), not the pooled English leaderboard. Compare English and Russian side by side for each task, grid size, model and effort, with equal trial counts. Report changes in percentage points, hallucinations separately and unusable reply counts. Use independent puzzles, not paired differences. Instructions stay in English; the search prompt names the target language. Russian uses 33 letters including Ё, English 26. Alphabet size, dictionary composition, tokenization and letter shapes all change together, so differences cannot isolate script recognition.
 
