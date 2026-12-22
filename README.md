@@ -9,9 +9,9 @@ I have created this eval, it reminds me of eye chart at the doctor’s office. B
 
 [![Two benchmark examples: all six occurrences of F highlighted on the left; WOBBLY, OPAQUE and FIND highlighted on the right.](assets/samples/tasks.jpg)](assets/samples/README.md)
 
-Highlights show sample answers. Models see [unmarked grids](https://maxim-saplin.github.io/word-search-bench/grids.html). We redraw the letters on the café photo, keeping the paper, camera angle and lighting. As more letters fit on the page, each gets smaller and there’s more to process. The scores capture both effects.
+Highlights show sample answers. Models see [unmarked grids](https://epam-frontier-ai.github.io/word-search-bench/grids.html). We redraw the letters on the café photo, keeping the paper, camera angle and lighting. As more letters fit on the page, each gets smaller and there’s more to process. The scores capture both effects.
 
-**[Interactive leaderboard →](https://maxim-saplin.github.io/word-search-bench/)** · Select **Grid size** for a gallery of the table’s input sizes, a dimension to sort, or a model for confidence intervals, cost, tokens and latency. Also works offline: open `docs/index.html` in a browser.
+**[Interactive leaderboard →](https://epam-frontier-ai.github.io/word-search-bench/)** · Select **Grid size** for a gallery of the table’s input sizes, a dimension to sort, or a model for confidence intervals, cost, tokens and latency. Also works offline: open `docs/index.html` in a browser.
 
 ## English results
 

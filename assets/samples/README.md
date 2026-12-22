@@ -1,6 +1,6 @@
 # Sample inputs
 
-[Browse every size and language](https://maxim-saplin.github.io/word-search-bench/grids.html) · [Original JPEG files](../../docs/samples/)
+[Browse every size and language](https://epam-frontier-ai.github.io/word-search-bench/grids.html) · [Original JPEG files](../../docs/samples/)
 
 The full gallery contains 15 counting and seven search grids each in English, Russian and French. It uses the first prepared DeepSeek Flash 1214 high-effort puzzle at each size. Open `docs/grids.html` offline, or rebuild from the local run library with `uv run -m scripts.grid_samples`.
 
