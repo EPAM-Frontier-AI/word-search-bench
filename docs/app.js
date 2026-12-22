@@ -98,6 +98,9 @@ function render() {
     (r) => !$("#effort").value || r.effort === $("#effort").value,
   );
   document.body.dataset.task = task;
+  $("#refusal-note").hidden = !rows.some(
+    (r) => r.key[0] === "anthropic/claude-sonnet-5.6",
+  );
   for (const b of document.querySelectorAll("nav button")) {
     b.setAttribute("aria-pressed", b.dataset.task === task);
     b.disabled =

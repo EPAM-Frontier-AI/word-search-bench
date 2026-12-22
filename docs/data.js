@@ -82,7 +82,7 @@ const boards = {
             2176,
             "default"
           ],
-          "name": "Claude Sonnet 5.6",
+          "name": "Claude Sonnet 5.6*",
           "effort": "low",
           "width": 2176,
           "score": 0.28228042328042324,
@@ -114,7 +114,7 @@ const boards = {
             2176,
             "default"
           ],
-          "name": "Claude Sonnet 5.6",
+          "name": "Claude Sonnet 5.6*",
           "effort": "medium",
           "width": 2176,
           "score": 0.29267063492063494,
@@ -266,6 +266,70 @@ const boards = {
           "tokens": 2671476,
           "hall": null,
           "hallCI": "–"
+        },
+        {
+          "key": [
+            "google/gemini-helium",
+            "high",
+            4096,
+            "high"
+          ],
+          "name": "Gemini Helium",
+          "effort": "high",
+          "width": 4096,
+          "score": 0.6222685185185185,
+          "ci": "57.4%–66.5%",
+          "cells": [
+            0.7222222222222222,
+            0.68,
+            0.6592592592592592,
+            0.6729166666666667,
+            0.6,
+            0.5066666666666667,
+            0.5148148148148148
+          ],
+          "n": 70,
+          "bad": 4,
+          "filtered": 0,
+          "truncated": 3,
+          "answeredScore": 0.6650609935332158,
+          "cost": 15.9221325,
+          "seconds": 175.95039306895342,
+          "tokens": 2187687,
+          "hall": 0.09047619047619047,
+          "hallCI": "0.01–0.20"
+        },
+        {
+          "key": [
+            "google/gemini-helium",
+            "medium",
+            4096,
+            "high"
+          ],
+          "name": "Gemini Helium",
+          "effort": "medium",
+          "width": 4096,
+          "score": 0.5336111111111111,
+          "ci": "50.4%–56.2%",
+          "cells": [
+            0.6888888888888889,
+            0.6333333333333333,
+            0.5259259259259259,
+            0.49583333333333335,
+            0.525,
+            0.4533333333333333,
+            0.412962962962963
+          ],
+          "n": 70,
+          "bad": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": 0.5336111111111111,
+          "cost": 3.809115,
+          "seconds": 44.164527803019155,
+          "tokens": 572618,
+          "hall": 0.05714285714285715,
+          "hallCI": "0.01–0.11"
         },
         {
           "key": [
@@ -841,7 +905,7 @@ const boards = {
             2176,
             "default"
           ],
-          "name": "Claude Sonnet 5.6",
+          "name": "Claude Sonnet 5.6*",
           "effort": "low",
           "width": 2176,
           "score": 0.3254691358024691,
@@ -872,7 +936,7 @@ const boards = {
             2176,
             "default"
           ],
-          "name": "Claude Sonnet 5.6",
+          "name": "Claude Sonnet 5.6*",
           "effort": "medium",
           "width": 2176,
           "score": 0.3314182098765432,
@@ -1019,6 +1083,68 @@ const boards = {
           "tokens": 2671476,
           "hall": 0.1,
           "hallCI": "0.03–0.18"
+        },
+        {
+          "key": [
+            "google/gemini-helium",
+            "high",
+            4096,
+            "high"
+          ],
+          "name": "Gemini Helium",
+          "effort": "high",
+          "width": 4096,
+          "score": 0.6401774691358024,
+          "ci": "58.6%–68.9%",
+          "cells": [
+            0.7222222222222222,
+            0.68,
+            0.6592592592592592,
+            0.6729166666666667,
+            0.6,
+            0.5066666666666667
+          ],
+          "n": 60,
+          "bad": 4,
+          "filtered": 0,
+          "truncated": 3,
+          "answeredScore": 0.6901020233196159,
+          "cost": 12.0338025,
+          "seconds": 160.18893429049058,
+          "tokens": 1659995,
+          "hall": 0.08888888888888889,
+          "hallCI": "0.00–0.22"
+        },
+        {
+          "key": [
+            "google/gemini-helium",
+            "medium",
+            4096,
+            "high"
+          ],
+          "name": "Gemini Helium",
+          "effort": "medium",
+          "width": 4096,
+          "score": 0.5537191358024691,
+          "ci": "52.0%–58.6%",
+          "cells": [
+            0.6888888888888889,
+            0.6333333333333333,
+            0.5259259259259259,
+            0.49583333333333335,
+            0.525,
+            0.4533333333333333
+          ],
+          "n": 60,
+          "bad": 0,
+          "filtered": 0,
+          "truncated": 0,
+          "answeredScore": 0.5537191358024691,
+          "cost": 3.273465,
+          "seconds": 44.359741541498806,
+          "tokens": 491950,
+          "hall": 0.05,
+          "hallCI": "0.00–0.12"
         },
         {
           "key": [
@@ -1602,7 +1728,7 @@ const boards = {
             2176,
             "default"
           ],
-          "name": "Claude Sonnet 5.6",
+          "name": "Claude Sonnet 5.6*",
           "effort": "low",
           "width": 2176,
           "score": 0.3923076923076923,
@@ -1640,7 +1766,7 @@ const boards = {
             2176,
             "default"
           ],
-          "name": "Claude Sonnet 5.6",
+          "name": "Claude Sonnet 5.6*",
           "effort": "medium",
           "width": 2176,
           "score": 0.47692307692307695,

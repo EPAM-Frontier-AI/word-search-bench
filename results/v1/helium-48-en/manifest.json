@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "run": "helium-48-en",
+  "created": "2026-12-22T09:34:13.474187+00:00",
+  "jobs": {
+    "helium.medium.search-large": {
+      "model": {
+        "id": "google/gemini-helium",
+        "width": 4096,
+        "detail": "high",
+        "input_usd_per_million": 1.5,
+        "output_usd_per_million": 7.5
+      },
+      "effort": "medium",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "helium.high.search-large": {
+      "model": {
+        "id": "google/gemini-helium",
+        "width": 4096,
+        "detail": "high",
+        "input_usd_per_million": 1.5,
+        "output_usd_per_million": 7.5
+      },
+      "effort": "high",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    }
+  }
+}

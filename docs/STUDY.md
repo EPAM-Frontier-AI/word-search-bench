@@ -39,7 +39,7 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 | GPT-4.1 | 4096×3072 | Native input, `detail: high` with provider resizing. Non-reasoning baseline: `none` in the tables, no reasoning parameter sent. |
 | Gemini Helium | 4096×3072 | Native with `detail: high`. |
 | Muse Glimmer 1.5 | 4096×3072 | Native fallback. |
-| Haiku 5.5, Sonnet 5.6 | 2176×1632 | Fits high-resolution limits (2,576 long edge, 4,784 visual tokens). |
+| Haiku 5.5, Sonnet 5.5 and 5.6 | 2176×1632 | Fits high-resolution limits (2,576 long edge, 4,784 visual tokens). |
 | Luna, Terra, Sol, Astra | 4096×3072 | Native with `detail: original`. |
 | GLM, Inkling, Qwen | 4096×3072 | Native fallback; exact effective limits unverified. |
 
@@ -47,9 +47,13 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 
 `word-search-large` adds 48×54 to the six English search sizes, following the counting grid sequence. The grid keeps the 8:9 aspect ratio of 40×45 and has 2,592 cells, a 44% increase. At one target per 24 cells that means 108 targets. This size was selected after seeing the first six, so report it separately as an extension. The plan covers all nine search models at both efforts with ten new puzzles per job (180 requests). Keep the six-grid baseline available and compare seven-grid means only for profiles with all seven sizes. No inference on the first six sizes needs repeating.
 
+## Matched Sonnet comparison
+
+`sonnet55-en` uses low effort. For the refusal audit, the study reused all 145 Sonnet 5.6 low JPEGs and prompts, changing only the model ID. A fresh `prepare` creates new puzzles instead. Report native refusals separately from abstentions and wrong answers. Never retry a refusal.
+
 ## Planned language comparison
 
-`uv run word-eval plan multilingual-core` describes the first cohort (Qwen, GLM, Haiku, Luna and Flash 1214; 2,900 calls). `multilingual-next` adds Flash and Terra (1,160 calls) if funds allow. Sol and Astra are deferred for cost. Each model uses fresh English and Russian puzzles, medium and high effort, 15 counting sizes and seven search sizes including 48×54. Plan commands do not submit requests.
+`uv run word-eval plan multilingual-core` describes the first cohort (Qwen, GLM, Haiku, Luna and Flash 1214; 2,900 calls). `multilingual-next` adds Flash and Terra (1,160 calls) if funds allow. Sol and Astra are deferred for cost. Each model uses fresh English and Russian puzzles, medium and high effort, 15 counting sizes and seven search sizes including 48×54. `french-core` adds 1,450 French trials for the same five core models. Plan commands do not submit requests.
 
 For language comparisons, restrict analysis to the replication run (`word-eval leaderboard RUN_NAME`), not the pooled English leaderboard. Compare English and Russian side by side for each task, grid size, model and effort, with equal trial counts. Report changes in percentage points, hallucinations separately and unusable reply counts. Use independent puzzles, not paired differences. Instructions stay in English; the search prompt names the target language. Russian uses 33 letters including Ё, English 26. Alphabet size, dictionary composition, tokenization and letter shapes all change together, so differences cannot isolate script recognition.
 

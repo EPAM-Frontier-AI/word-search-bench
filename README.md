@@ -15,7 +15,7 @@ Highlights show sample answers. Models see [unmarked grids](assets/samples/READM
 
 ## English results
 
-**3,105 baseline trials** across two tasks, plus 50 trials at 48×54. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
+**3,225 baseline trials** across two tasks, plus 70 trials at 48×54. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
 
 Read each pair of graphs left to right as grids get denser. The left graph averages complete effort settings within each model, then gives each model equal weight. The right follows the single model and effort with the best overall score, not a different winner at each size.
 
@@ -23,11 +23,13 @@ Read each pair of graphs left to right as grids get denser. The left graph avera
 
 **GPT-6.3 Astra at high effort found 95.9% of targets** (95% CI 95.2–96.6%). On 40×45 grids it still found 91.7%, compared with 74.7% for GPT-6.2 Sol high. Astra high averaged 0.33 hallucinations per reply versus Sol high’s 0.10.
 
-Twelve models, 23 model/effort combinations, six sizes and ten puzzles per size: 1,380 trials ($55.62). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 68 unusable replies scored zero for words found and were excluded from the hallucination average. These include [43 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 22 truncated Muse Glimmer high replies.
+Thirteen models, 25 model/effort combinations, six sizes and ten puzzles per size: 1,500 trials ($70.93). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 72 unusable replies scored zero for words found and were excluded from the hallucination average. These include [43 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 22 truncated Muse Glimmer high replies.
 
 ![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
 
 ![Word-search recall by grid size, hallucinations per reply and cost](results/charts/word_search-en-v1.png)
+
+**48×54 extension:** Gemini Helium high found 51.5% of the 108 targets per puzzle, compared with 41.3% at medium effort. The original six sizes remain the default until the larger grid has full coverage.
 
 ### Letter frequency
 

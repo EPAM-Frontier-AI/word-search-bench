@@ -11,7 +11,8 @@ from word_search_bench.corpus import CORPUS, estimate, merge, samples
 
 NAMES = {
     "gpt-4.1": "GPT-4.1",
-    "claude-sonnet-5.6": "Claude Sonnet 5.6",
+    "claude-sonnet-5.5": "Claude Sonnet 5.5",
+    "claude-sonnet-5.6": "Claude Sonnet 5.6*",
     "gemini-helium": "Gemini Helium",
     "muse-glimmer-1.5": "Muse Glimmer 1.5",
     "gpt-6.2-sol": "GPT-6.2 Sol",
@@ -179,7 +180,13 @@ def chart(models, search, trend_path=None):
     label(
         18,
         bottom + 24,
-        "Darker = higher accuracy.   Bad = invalid or failed trials.   " + note,
+        "Darker = higher accuracy.   Bad = invalid or failed trials.   "
+        + note
+        + (
+            "   * Sonnet 5.6: classifier refusals scored zero."
+            if any(r[1] == "claude-sonnet-5.6" for r in ranked)
+            else ""
+        ),
         18,
         False,
         MUTED,
@@ -277,7 +284,8 @@ def overview(counting, search):
         ),
         reverse=True,
     )
-    im = Image.new("RGB", (1800, 110 + 80 * len(rows)), PAPER)
+    marked = any(key[0].endswith("claude-sonnet-5.6") for _, key, _, _ in rows)
+    im = Image.new("RGB", (1800, 110 + 80 * len(rows) + 65 * marked), PAPER)
     draw = ImageDraw.Draw(im)
     for x, title, color in [
         (36, "Model", INK),
@@ -303,6 +311,14 @@ def overview(counting, search):
                 (x + 300, y), f"{v:.1%}", font=font(18, False), fill=color, anchor="rm"
             )
         draw.text((1660, y), f"{avg:.1%}", font=font(20, True), fill=INK, anchor="rm")
+    if marked:
+        draw.text(
+            (36, im.height - 45),
+            "* Sonnet 5.6: classifier refusals scored zero on both tasks.",
+            font=font(15, False),
+            fill=MUTED,
+            anchor="lm",
+        )
     return im
 
 
