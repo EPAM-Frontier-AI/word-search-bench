@@ -32,7 +32,9 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(full["score"], 0.5)
         self.assertEqual(full["hall"], 1)
         self.assertEqual(full["bad"], 1)
+        self.assertEqual(full["answeredScore"], 1)
         self.assertIsNone(full["cost"])
         partial = board(models, [(1, 1), (1, 2)], True)["rows"][0]
         self.assertEqual(partial["cells"], [0.5, None])
         self.assertIsNone(partial["score"])
+        self.assertIsNone(partial["answeredScore"])

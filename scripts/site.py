@@ -17,8 +17,12 @@ def board(models, grids, search):
             continue
         score, ci = estimate(panels, grids)
         cells = []
+        usable = []
         for grid in grids:
             group = panels.get(grid, [])
+            answered = samples([r for r in group if r["status"] == "ok"])
+            if answered:
+                usable.append(mean(map(mean, answered.values())))
             values = samples(group)
             cells.append(
                 mean(map(mean, values.values()))
@@ -37,6 +41,13 @@ def board(models, grids, search):
             "cells": cells,
             "n": len(rows),
             "bad": sum(r["status"] != "ok" for r in rows),
+            "filtered": sum(r.get("finish_reason") == "content_filter" for r in rows),
+            "truncated": sum(
+                r["status"] != "ok" and r.get("finish_reason") == "length" for r in rows
+            ),
+            "answeredScore": mean(usable)
+            if len(usable) == len(grids) and score is not None
+            else None,
             "cost": sum(r["usd"] for r in rows)
             if all(r["usd"] is not None and not r.get("unknown_cost") for r in rows)
             else None,

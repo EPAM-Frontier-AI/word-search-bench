@@ -20,6 +20,17 @@ The three `glimmer-*-en` panels contain all 290 Muse Glimmer 1.5 trials ($7.42).
 
 The three `sonnet-*-en` panels include all 290 Sonnet 5.6 trials at low and medium effort. The provider reported `content_filter` on 60: three counting, 43 original search and 14 extension trials. These are unusable responses scored as zero, not evidence that the model misread the grid. No blocked responses were retried. Only the Sonnet jobs from `sonnet-helium-en` are included in these files.
 
+### Sonnet 5.6 audit
+
+All 290 requests returned HTTP 200 from Claude Platform on AWS. All 60 `content_filter` cases had native finish reason `refusal`, no answer text, and a provider message identifying Claude’s cryptanalysis classifier. No refusal was interpreted as an empty word list. Re-rendering from the stored grids reproduced all 290 local input JPEGs byte for byte. Independent scoring of the 171 usable JSON answers matched every published score. The other 59 responses were counting non-answers; none contained a recoverable letter tally. These transport checks used local records, not publicly exported raw responses.
+
+| Original six search sizes | Usable | All trials | Usable only | 40×45 usable only |
+|---|---:|---:|---:|---:|
+| Low | 40/60 | 32.5% | 40.1% | 13.8% (3/10 usable) |
+| Medium | 37/60 | 33.1% | 45.2% | 18.7% (4/10 usable) |
+
+Both columns weight the six sizes equally. Filtering disproportionately affected larger grids. The usable-only comparison describes the surviving replies, not how the model would have scored on blocked puzzles. For counting, neither effort returned usable answers at every size, so no full-range conditional average is shown. Even on grids where all five medium replies were usable, counting dropped from 100% at 24×27 to 80% at 32×36 and 26.9% at 36×40.
+
 ## Static leaderboard
 
 Open `docs/index.html` directly or serve `docs/` with a static file server. Only `index.html`, `app.js`, `style.css` and `data.js` are needed. `uv run -m scripts.site` regenerates `data.js` using the same scoring code as the CLI, without trial payloads, images or credentials. Commit and push the refreshed data. On a supported plan, configure GitHub Pages to deploy from `main` → `/docs` once; each push then updates the site. The whole source folder will be served, including the study notes.

@@ -60,7 +60,17 @@ function details(r, grids) {
       "Hallucinations / reply",
       r.hall == null ? "–" : `${r.hall.toFixed(2)} (${r.hallCI})`,
     );
-  line("Unusable replies", r.bad);
+  line("Unusable replies", `${r.bad} / ${r.n}`);
+  if (task !== "both" && r.bad) {
+    if (r.filtered) line("Provider filtered", r.filtered);
+    if (r.truncated) line("Truncated", r.truncated);
+    line("Usable replies only", pct(r.answeredScore));
+    el(
+      box,
+      "p",
+      "Usable-only scores weight grid sizes equally and require at least one usable reply at every size. Skipping difficult puzzles can inflate this score.",
+    );
+  }
   line("Total cost", usd(r.cost));
   line("Total tokens", fmt(r.tokens));
   if (task !== "both")

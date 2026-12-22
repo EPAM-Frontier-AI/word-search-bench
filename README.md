@@ -23,7 +23,7 @@ Read each pair of graphs left to right as grids get denser. The left graph avera
 
 **GPT-6.3 Astra at high effort found 95.9% of targets** (95% CI 95.2–96.6%). On 40×45 grids it still found 91.7%, compared with 74.7% for GPT-6.2 Sol high. Astra high averaged 0.33 hallucinations per reply versus Sol high’s 0.10.
 
-Twelve models, 23 model/effort combinations, six sizes and ten puzzles per size: 1,380 trials ($55.62). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 68 unusable replies scored zero for words found and were excluded from the hallucination average. These include 43 Sonnet 5.6 responses blocked by the provider’s content filter and 22 truncated Muse Glimmer high replies.
+Twelve models, 23 model/effort combinations, six sizes and ten puzzles per size: 1,380 trials ($55.62). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 68 unusable replies scored zero for words found and were excluded from the hallucination average. These include [43 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 22 truncated Muse Glimmer high replies.
 
 ![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
 
