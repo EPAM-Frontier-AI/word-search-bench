@@ -42,7 +42,7 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 
 ## Larger search grids
 
-`word-search-large` adds 56×63 to the six English search sizes. The grid keeps the 8:9 aspect ratio of 40×45 and has 3,528 cells, almost twice as many. At one target per 24 cells that means 147 targets. This size was selected after seeing the first six, so report it separately as an extension. The plan covers all nine search models at both efforts with ten new puzzles per job (180 requests). Keep the six-grid baseline available and compare seven-grid means only for profiles with all seven sizes. No inference on the first six sizes needs repeating.
+`word-search-large` adds 48×54 to the six English search sizes, following the counting grid sequence. The grid keeps the 8:9 aspect ratio of 40×45 and has 2,592 cells, a 44% increase. At one target per 24 cells that means 108 targets. This size was selected after seeing the first six, so report it separately as an extension. The plan covers all nine search models at both efforts with ten new puzzles per job (180 requests). Keep the six-grid baseline available and compare seven-grid means only for profiles with all seven sizes. No inference on the first six sizes needs repeating.
 
 ## Planned language comparison
 

@@ -45,9 +45,9 @@ class LibraryTests(unittest.TestCase):
         for key, job in extension.items():
             original = base[key.removesuffix("-large")]
             self.assertEqual(job.model, original.model)
-            self.assertEqual(job.task.grids, [(56, 63)])
+            self.assertEqual(job.task.grids, [(48, 54)])
             self.assertEqual(
-                job.task, original.task.model_copy(update={"grids": [(56, 63)]})
+                job.task, original.task.model_copy(update={"grids": [(48, 54)]})
             )
 
     def test_replication_changes_only_language(self):
