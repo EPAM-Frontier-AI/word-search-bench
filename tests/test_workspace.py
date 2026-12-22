@@ -127,7 +127,27 @@ class LibraryTests(unittest.TestCase):
             self.assertEqual({job.model.id for job in jobs.values()}, {model})
             self.assertEqual({key.split(":")[1] for key in jobs}, {"medium", "high"})
             self.assertEqual({job.task.language for job in jobs.values()}, languages)
-            self.assertEqual(sum(job.adapter().total for job in jobs.values()), expected)
+            self.assertEqual(
+                sum(job.adapter().total for job in jobs.values()), expected
+            )
+
+    def test_multilingual_expansion(self):
+        jobs = self.catalog.resolve("multilingual-next")
+        self.assertEqual(sum(job.adapter().total for job in jobs.values()), 3780)
+        self.assertEqual(
+            {key.split(":")[0] for key in jobs},
+            {"terra", "sol", "gpt41", "glimmer", "sonnet55", "sonnet", "inkling"},
+        )
+        profiles = {}
+        for key, job in jobs.items():
+            model, effort, task = key.split(":")
+            language = job.task.language
+            profiles.setdefault(language, set()).add(
+                (model, effort, task.replace("-" + language, ""))
+            )
+            if model == "inkling":
+                self.assertEqual(job.task.type, "letter_frequency")
+        self.assertEqual(profiles["ru"], profiles["fr"])
 
     def test_language_plan_reuses_english_baseline(self):
         ru = self.catalog.resolve("russian-core")

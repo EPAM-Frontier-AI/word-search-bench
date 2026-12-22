@@ -55,7 +55,9 @@ The **50/50 column is a secondary summary**: the mean of the two unrounded task 
 
 ## English, Russian and French
 
-On the same five models at medium and high effort, English had the highest average on both tasks. Each language has 1,450 trials: 750 counting puzzles and 700 word searches. Select a score to see the grid-by-grid results.
+Open **Languages** on the [leaderboard](https://epam-frontier-ai.github.io/word-search-bench/) to compare English, Russian and French side by side. The multilingual mean gives each language equal weight and averages both tasks within that language. It is shown only for profiles with all six scores. Dashes indicate unavailable results, not zeros.
+
+In the initial five-model cohort at medium and high effort, English had the highest average on both tasks. Each language in that cohort has 1,450 trials: 750 counting puzzles and 700 word searches. Select a score to see the grid-by-grid results.
 
 | Language | Letter counting | Word search |
 |---|---:|---:|

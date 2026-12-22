@@ -3,20 +3,16 @@ const $ = (s) => document.querySelector(s);
 const pct = (x) => (x == null ? "–" : (100 * x).toFixed(1) + "%");
 const usd = (x) => (x == null ? "–" : "$" + x.toFixed(2));
 const fmt = (x) => (x == null ? "–" : x.toLocaleString("en-US"));
-const costLabel = (r) => r.unknownBills ? `${usd(r.reportedCost)} + ?` : usd(r.cost);
+const costLabel = (r) =>
+  r.unknownBills ? `${usd(r.reportedCost)} + ?` : usd(r.cost);
 const key = (r) => JSON.stringify(r.key);
 const add = (a, b) => (a == null || b == null ? null : a + b);
 let task = "search",
   sort = "score",
   dir = -1;
-const langs = Object.keys(boards);
-for (const code of langs)
-  $("#lang").add(
-    new Option(
-      { en: "English", ru: "Russian", fr: "French" }[code] || code,
-      code,
-    ),
-  );
+const langs = ["en", "ru", "fr"].filter((code) => boards[code]);
+const languageNames = { en: "English", ru: "Russian", fr: "French" };
+for (const code of langs) $("#lang").add(new Option(languageNames[code], code));
 $("#language").hidden = langs.length < 2;
 function el(parent, tag, text, cls) {
   const node = document.createElement(tag);
@@ -46,6 +42,64 @@ function combine(count, search) {
   }
   return { rows, grids: ["Counting", "Search"] };
 }
+function withEnglishRoster(board, english) {
+  const ids = new Set(board.rows.map(key));
+  const missing = english.rows
+    .filter((r) => !ids.has(key(r)))
+    .map(({ key, name, effort }) => ({
+      key,
+      name,
+      effort,
+      missing: true,
+      n: 0,
+      cells: board.grids.map(() => null),
+    }));
+  return { ...board, rows: [...board.rows, ...missing] };
+}
+const comparisonGroups = ["Word search", "Letter counts", "50/50"];
+function multilingual() {
+  const maps = langs.map((code) => {
+    const { count, search } = boards[code];
+    return [search, count].map(
+      (board) => new Map(board.rows.map((r) => [key(r), r])),
+    );
+  });
+  const grids = comparisonGroups.flatMap((group) =>
+    langs.map((lang) => `${group} · ${languageNames[lang]}`),
+  );
+  const profiles = new Map(
+    [...boards.en.search.rows, ...boards.en.count.rows].map((r) => [key(r), r]),
+  );
+  const rows = Array.from(profiles, ([id, { name, effort, key, width }]) => {
+    const entries = maps.map((pair) => pair.map((m) => m.get(id)));
+    const samples = entries.flat().filter(Boolean);
+    const means = entries.map(([s, c]) =>
+      s?.score == null || c?.score == null ? null : (s.score + c.score) / 2,
+    );
+    const sum = (field) => samples.reduce((a, r) => a + r[field], 0);
+    return {
+      name,
+      effort,
+      key,
+      width,
+      cells: [
+        ...entries.map(([s]) => s?.score ?? null),
+        ...entries.map(([, c]) => c?.score ?? null),
+        ...means,
+      ],
+      score: means.every((x) => x != null)
+        ? means.reduce((a, b) => a + b, 0) / langs.length
+        : null,
+      n: sum("n"),
+      bad: sum("bad"),
+      reportedCost: sum("reportedCost"),
+      unknownBills: sum("unknownBills"),
+      cost: samples.every((r) => r.cost != null) ? sum("cost") : null,
+      tokens: samples.every((r) => r.tokens != null) ? sum("tokens") : null,
+    };
+  });
+  return { grids, rows };
+}
 function details(r, grids) {
   $("dialog h2").textContent = `${r.name} · ${r.effort}`;
   const box = $("#detail");
@@ -56,15 +110,23 @@ function details(r, grids) {
     el(dl, "dt", k);
     el(dl, "dd", v);
   }
-  line(task === "both" ? "50/50 average" : "Mean score", pct(r.score));
-  if (task !== "both") line("95% interval", r.ci);
+  const single = task === "count" || task === "search";
+  line(
+    task === "multi"
+      ? "Three-language mean"
+      : task === "both"
+        ? "50/50 average"
+        : "Mean score",
+    pct(r.score),
+  );
+  if (single) line("95% interval", r.ci);
   if (task === "search")
     line(
       "Hallucinations / reply",
       r.hall == null ? "–" : `${r.hall.toFixed(2)} (${r.hallCI})`,
     );
   line("Unusable replies", `${r.bad} / ${r.n}`);
-  if (task !== "both" && r.bad) {
+  if (single && r.bad) {
     if (r.filtered) line("Provider filtered", r.filtered);
     if (r.truncated) line("Truncated", r.truncated);
     line("Usable replies only", pct(r.answeredScore));
@@ -76,9 +138,16 @@ function details(r, grids) {
   }
   line("Total cost", costLabel(r));
   if (r.unknownBills) line("Trials with incomplete billing", r.unknownBills);
-  if (r.score == null) el(box, "p", rankingNote(r, grids));
+  if (r.score == null)
+    el(
+      box,
+      "p",
+      task === "multi"
+        ? "The multilingual mean requires both tasks in all three languages."
+        : rankingNote(r, grids),
+    );
   line("Total tokens", fmt(r.tokens));
-  if (task !== "both")
+  if (single)
     line(
       "Median latency",
       r.seconds == null ? "–" : r.seconds.toFixed(1) + " s",
@@ -92,46 +161,57 @@ function rankingNote(r, grids) {
   return `${r.name} (${r.effort}) is unranked: ${reason} at ${missing}. The mean requires all grid sizes.`;
 }
 function render() {
-  const data = boards[$("#lang").value];
+  const multi = task === "multi";
+  const data = boards[multi ? "en" : $("#lang").value];
   const search = data.search;
-  if (!data[task] && task !== "both") task = data.search ? "search" : "count";
-  if (task === "both" && !(data.search && data.count))
-    task = data.search ? "search" : "count";
   const both = task === "both";
-  const board = both
-    ? combine(data.count, search)
-    : task === "search"
-      ? search
-      : data.count;
+  const single = !multi && !both;
+  const panel = (d) => (both ? combine(d.count, d.search) : d[task]);
+  const board = multi
+    ? multilingual()
+    : withEnglishRoster(panel(data), panel(boards.en));
+  $("#language").hidden = multi || langs.length < 2;
   const rows = board.rows.filter(
     (r) => !$("#effort").value || r.effort === $("#effort").value,
   );
   document.body.dataset.task = task;
   $("#billing-note").hidden = !rows.some((r) => r.unknownBills);
-  const unranked = rows.filter((r) => r.score == null);
+  const measured = rows.filter((r) => !r.missing);
+  $("#coverage-note").hidden = !multi && measured.length === rows.length;
+  $("#coverage-note").textContent = multi
+    ? "Mean weights English, Russian and French equally, with a 50/50 split between tasks. A dash means no complete result, not zero. Trial totals and costs cover available data."
+    : "Dashes mark profiles without published results in this language. They are excluded from the totals.";
+  const unranked = multi ? [] : measured.filter((r) => r.score == null);
   $("#ranking-note").hidden = !unranked.length;
-  $("#ranking-note").textContent = unranked.map((r) => rankingNote(r, board.grids)).join(" ");
-  $("#refusal-note").hidden = !rows.some(
+  $("#ranking-note").textContent = unranked
+    .map((r) => rankingNote(r, board.grids))
+    .join(" ");
+  $("#refusal-note").hidden = !measured.some(
     (r) => r.key[0] === "anthropic/claude-sonnet-5.6",
   );
   for (const b of document.querySelectorAll("nav button")) {
     b.setAttribute("aria-pressed", b.dataset.task === task);
     b.disabled =
-      b.dataset.task === "both"
-        ? !(data.search && data.count)
-        : !data[b.dataset.task];
+      b.dataset.task === "multi"
+        ? langs.length < 3
+        : b.dataset.task === "both"
+          ? !(data.search && data.count)
+          : !data[b.dataset.task];
   }
   $("#stats").textContent =
-    `${new Set(rows.map((r) => r.key[0])).size} models  ·  ${fmt(rows.reduce((n, r) => n + r.n, 0))} trials`;
+    `${new Set(measured.map((r) => r.key[0])).size} models  ·  ${fmt(rows.reduce((n, r) => n + r.n, 0))} trials`;
   $("#metric").textContent = {
     search: "Hidden words found · Hallucinations per usable reply ↓",
     count: "Letter categories counted exactly right",
     both: "Secondary view · Equal weight per task, complete profiles only",
+    multi: "Equal weight per language · Complete profiles only",
   }[task];
-  $("#legend").textContent = both
-    ? "Counting / search · Higher is better"
-    : "Accuracy (%) · Rows × columns";
-  if (!both) {
+  $("#legend").textContent = multi
+    ? "Accuracy by language · Higher is better"
+    : both
+      ? "Counting / search · Higher is better"
+      : "Accuracy (%) · Rows × columns";
+  if (single) {
     const ramp = el($("#legend"), "span", null, "ramp");
     ramp.style.background = `linear-gradient(to right,${board.palette.join(",")})`;
   }
@@ -140,9 +220,11 @@ function render() {
     ["effort", "Effort"],
     ["score", both ? "50/50" : "Mean"],
   ];
-  if (!both) cols.push(["ci", "95% CI"]);
+  if (single) cols.push(["ci", "95% CI"]);
   if (task === "search") cols.push(["hall", "Hall./reply"]);
-  board.grids.forEach((g, i) => cols.push([i, g]));
+  board.grids.forEach((g, i) =>
+    cols.push([i, multi ? langs[i % langs.length].toUpperCase() : g]),
+  );
   cols.push(["bad", "Invalid/Total"], ["cost", "Cost"]);
   const val = (r, k) => (typeof k === "number" ? r.cells[k] : r[k]);
   rows.sort((a, b) => {
@@ -157,7 +239,17 @@ function render() {
   const sizes = both ? null : el($("thead"), "tr", null, "sizes");
   for (const [k, title] of cols) {
     const grid = !both && typeof k === "number";
-    if (grid && k === 0) {
+    if (multi && grid && k % langs.length === 0) {
+      const group = el(
+        head,
+        "th",
+        comparisonGroups[k / langs.length],
+        "comparison-group",
+      );
+      group.scope = "colgroup";
+      group.colSpan = langs.length;
+    }
+    if (single && grid && k === 0) {
       const group = el(head, "th", null, "grid-group");
       const gallery = el(group, "a", "Grid size");
       const params = new URLSearchParams({ task, lang: $("#lang").value });
@@ -171,8 +263,10 @@ function render() {
     const th = el(grid ? sizes : head, "th");
     if (!both && !grid) th.rowSpan = 2;
     th.scope = "col";
+    if (multi && grid) th.title = board.grids[k];
     if (k === "bad")
-      th.title = "Unusable replies and failed trials / all trials · Sort by invalid count";
+      th.title =
+        "Unusable replies and failed trials / all trials · Sort by invalid count";
     if (k === "ci") {
       th.textContent = title;
       continue;
@@ -196,19 +290,29 @@ function render() {
   }
   for (const r of rows) {
     const tr = el($("tbody"), "tr");
+    if (r.missing) tr.className = "missing";
     for (const [k] of cols) {
       const td = el(tr, "td");
       const x = val(r, k);
-      if (k === "name")
+      if (r.missing)
+        td.textContent =
+          k === "name"
+            ? r.name.replace(/\*$/, "")
+            : k === "effort"
+              ? r.effort
+              : "–";
+      else if (k === "name")
         el(td, "button", r.name).onclick = () => details(r, board.grids);
       else if (k === "bad") td.textContent = `${x}/${r.n}`;
       else if (typeof k === "number" && x != null) {
         td.className = "heat";
-        td.textContent = both ? pct(x) : Math.round(x * 100);
+        td.textContent = single ? Math.round(x * 100) : pct(x);
         td.title = `${r.name} · ${board.grids[k]} · ${pct(x)}`;
-        const palette = both
-          ? (k === 0 ? data.count : search).palette
-          : board.palette;
+        const palette = multi
+          ? (Math.floor(k / langs.length) === 1 ? data.count : search).palette
+          : both
+            ? (k === 0 ? data.count : search).palette
+            : board.palette;
         const level = Math.round(10 * x);
         td.style.background = palette[level];
         if (level >= 6) td.style.color = "white";

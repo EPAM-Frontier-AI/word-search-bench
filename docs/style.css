@@ -184,6 +184,27 @@ th {
 td {
   border-top: 1px solid #e7eaf1;
 }
+.missing td,
+.missing td:nth-child(3) {
+  color: #72798e;
+}
+.comparison-group {
+  background: #ecedfb;
+  color: var(--accent);
+  border-inline: 2px solid white;
+}
+.comparison-group:nth-child(5) {
+  background: #fceee9;
+  color: #a53720;
+}
+body[data-task="multi"] td:nth-child(7),
+body[data-task="multi"] td:nth-child(10) {
+  border-left: 4px solid white;
+}
+#coverage-note {
+  font-size: 14px;
+  color: var(--muted);
+}
 .grid-group a {
   display: block;
   text-decoration: underline;
@@ -359,6 +380,10 @@ dd {
     text-align: center;
     padding: 12px 0;
   }
+  nav button {
+    min-width: 0;
+    font-size: 13px;
+  }
   nav small {
     display: none !important;
   }
@@ -391,7 +416,9 @@ dd {
   table {
     font-size: 12px;
   }
-  body:not([data-task="both"]) tr:not(.sizes) > :nth-child(4),
+  body:is([data-task="search"], [data-task="count"])
+    tr:not(.sizes)
+    > :nth-child(4),
   body[data-task="search"] tr:not(.sizes) > :nth-child(5) {
     display: none;
   }
