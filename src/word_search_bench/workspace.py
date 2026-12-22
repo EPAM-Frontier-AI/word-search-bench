@@ -125,7 +125,7 @@ def reservation(spec, prices, observed_input=0):
     return (prompt * input_rate + output * output_rate) * 1.25 / 1e6
 
 
-def execute(root, token, budget, workers):
+def execute(root, token, budget, workers, only_model=None):
     if not math.isfinite(budget) or budget <= 0 or workers < 1:
         raise ValueError("Positive budget and worker count required")
     manifest = read(root / "run.json")
@@ -166,6 +166,11 @@ def execute(root, token, budget, workers):
                         save(out, row)
                     else:
                         todo.append((row.get("retry_at", 0), key, path, out))
+        # Filter only after accounting for every job in the shared run budget.
+        if only_model is not None:
+            if only_model not in {job.model.id for job in jobs.values()}:
+                raise ValueError(f"No such model in this run: {only_model}")
+            todo = [item for item in todo if jobs[item[1]].model.id == only_model]
         if not todo:
             return
         # Interleave jobs instead of sending every worker to one provider.
@@ -428,6 +433,10 @@ def commands(subs):
         help="USD for this run, not a shared account cap",
     )
     p.add_argument("--workers", type=int, default=1)
+    p.add_argument(
+        "--only-model",
+        help="Dispatch only this model ID; count all jobs against the run budget",
+    )
     p.add_argument("--env", type=Path)
     p = subs.add_parser(
         "browse", help="navigate runs, compare leaderboards and inspect trials"
@@ -487,7 +496,9 @@ def dispatch(parser, args):
             )
             if not token:
                 parser.error("Set OR_KEY or --env")
-            return execute(directory(args.run), token, args.budget, args.workers)
+            return execute(
+                directory(args.run), token, args.budget, args.workers, args.only_model
+            )
         if args.cmd == "import-study":
             return import_study(args.source, args.stage, directory(args.run))
         jobs = Catalog.load(args.catalog).resolve(args.selector)

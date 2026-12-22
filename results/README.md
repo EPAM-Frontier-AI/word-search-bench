@@ -16,6 +16,8 @@ The offline word parser accepts one unambiguous JSON object, including a fenced 
 
 `sol-en` contains only the four completed GPT-6.2 Sol jobs from `sol-astra-en`: 150 counting trials and 120 search trials. The 37 invalid counting responses were 18 abstentions and 19 invalid maps. All 120 search replies were usable. `astra-search-en` contains the two complete 60-trial Astra search jobs from that same run. Publish Astra counting separately when both efforts are complete, never the whole mixed run: that would double-count Sol and Astra search.
 
+The three `glimmer-*-en` panels contain all 290 Muse Glimmer 1.5 trials ($7.42). High effort improved counting from 46.7% to 70.5% and six-size word search from 35.6% to 41.5%. At 48×54, seven of ten high-effort answers ended with `finish_reason=length`; recall averaged 5.6% versus 16.3% at medium effort. No application token cap was used.
+
 ## Static leaderboard
 
 Open `docs/index.html` directly or serve `docs/` with a static file server. Only `index.html`, `app.js`, `style.css` and `data.js` are needed. `uv run -m scripts.site` regenerates `data.js` using the same scoring code as the CLI, without trial payloads, images or credentials. Commit and push the refreshed data. On a supported plan, configure GitHub Pages to deploy from `main` → `/docs` once; each push then updates the site. The whole source folder will be served, including the study notes.

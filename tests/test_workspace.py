@@ -36,6 +36,45 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.catalog.resolve("missing:high:search")
 
+    @patch(
+        "word_search_bench.workspace.render", return_value=Image.new("RGB", (512, 384))
+    )
+    @patch("word_search_bench.workspace.httpx.get")
+    @patch("word_search_bench.runner.httpx.Client.post")
+    def test_filter_preserves_shared_spend(self, post, get, render):
+        task = self.catalog.tasks["frequency"]
+        task.grids = [(5, 6)]
+        task.trials = 1
+        jobs = self.catalog.resolve("flash:high:frequency") | self.catalog.resolve(
+            "luna:medium:frequency"
+        )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "trial"
+            prepare(jobs, root, "mixed")
+            _, out = next(trials(root / "luna.medium.frequency"))
+            out.write_text(json.dumps({"status": "ok", "cost": 1.99}))
+            flash = jobs["flash:high:frequency"].model.id
+            get.return_value.json.return_value = {
+                "data": [
+                    {
+                        "id": flash,
+                        "architecture": {"input_modalities": ["image"]},
+                        "context_length": 1000000,
+                    }
+                ]
+            }
+            execute(
+                root,
+                "dummy-key",
+                2,
+                1,
+                only_model=jobs["luna:medium:frequency"].model.id,
+            )
+            get.assert_not_called()
+            with self.assertRaisesRegex(ValueError, "Budget guard"):
+                execute(root, "dummy-key", 2, 1, only_model=flash)
+            post.assert_not_called()
+
     def test_non_reasoning_baseline(self):
         from word_search_bench.runner import make_payload
 

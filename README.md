@@ -15,7 +15,7 @@ Highlights show sample answers. Models see [unmarked grids](assets/samples/READM
 
 ## English results
 
-**2,565 baseline trials** across two tasks, plus ten 48×54 extension trials. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
+**2,835 baseline trials** across two tasks, plus 30 trials at 48×54. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
 
 Read each pair of graphs left to right as grids get denser. The left graph averages complete effort settings within each model, then gives each model equal weight. The right follows the single model and effort with the best overall score, not a different winner at each size.
 
@@ -23,7 +23,7 @@ Read each pair of graphs left to right as grids get denser. The left graph avera
 
 **GPT-6.3 Astra at high effort found 95.9% of targets** (95% CI 95.2–96.6%). On 40×45 grids it still found 91.7%, compared with 74.7% for GPT-6.2 Sol high. Astra high averaged 0.33 hallucinations per reply versus Sol high’s 0.10.
 
-Ten models, 19 model/effort combinations, six sizes and ten puzzles per size: 1,140 trials ($49.98). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. Three unusable replies scored zero for words found and were excluded from the hallucination average.
+Eleven models, 21 model/effort combinations, six sizes and ten puzzles per size: 1,260 trials ($54.04). Grids contain 9 to 75 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 25 unusable replies scored zero for words found and were excluded from the hallucination average. Of these, 22 were provider-truncated Muse Glimmer high replies.
 
 ![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
 
@@ -31,7 +31,7 @@ Ten models, 19 model/effort combinations, six sizes and ten puzzles per size: 1,
 
 ### Letter frequency
 
-Ten models, 19 model/effort combinations, five puzzles per size. **GPT-6.2 Sol at high effort averaged 80.9%** (95% CI 78.8–83.3%), including 13 unusable answers scored as zero. No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 exhausted retries and one unresolved provider error.
+Eleven models, 21 model/effort combinations, five puzzles per size. **GPT-6.2 Sol at high effort averaged 80.9%** (95% CI 78.8–83.3%), including 13 unusable answers scored as zero. No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 exhausted retries and one unresolved provider error.
 
 ![Letter counting by grid size: model average and the overall leader](results/charts/trends-letter_frequency-en-v1.png)
 
@@ -70,7 +70,7 @@ uv run word-eval prepare search-pilot demo
 uv run word-eval execute demo --env .env --budget 5 --workers 2
 ```
 
-`plan` shows the request count. `prepare` generates the puzzles locally. **Only `execute` spends money**; `--budget` is the USD budget for this run. Repeat the same command to resume unsent requests.
+`plan` shows the request count. `prepare` generates the puzzles locally. **Only `execute` spends money**; `--budget` is the USD budget for this run. Repeat the same command to resume unsent requests. To resume just one model, add `--only-model anthropic/claude-sonnet-5.6` with the relevant OpenRouter ID. The budget still includes all jobs in the run.
 
 Use an ensemble like `search-pilot` or a single job like `flash1214:medium:search` (`model:effort:task`). Configure [models](jobs/models.json), [tasks](jobs/tasks.json) and [ensembles](jobs/ensembles.json) separately. `trials` generates different puzzles per grid size; `repetitions` repeats each puzzle.
 
