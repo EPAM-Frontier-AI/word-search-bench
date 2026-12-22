@@ -1,4 +1,6 @@
 {
+  "sol-astra": [{"models": ["sol", "astra"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search"]}],
+  "sol-astra-repeat": ["sol-astra", {"models": ["sol", "astra"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru"]}],
   "counting": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "inkling", "qwen"], "efforts": ["medium", "high"], "tasks": ["frequency"]}],
   "counting-large": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "inkling", "qwen"], "efforts": ["medium", "high"], "tasks": ["frequency-large"]}],
   "word-search": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "qwen"], "efforts": ["medium", "high"], "tasks": ["search"]}],

@@ -36,6 +36,20 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.catalog.resolve("missing:high:search")
 
+    def test_replication_changes_only_language(self):
+        english = self.catalog.resolve("sol-astra")
+        repeat = self.catalog.resolve("sol-astra-repeat")
+        self.assertEqual(len(english), 8)
+        self.assertEqual(len(repeat), 16)
+        for key, job in english.items():
+            model, effort, task = key.split(":")
+            ru = "search-ru" if task == "search" else "frequency-ru-v1"
+            other = repeat[f"{model}:{effort}:{ru}"]
+            self.assertEqual(repeat[key], job)
+            self.assertEqual(other.model, job.model)
+            self.assertEqual(other.task.language, "ru")
+            self.assertEqual(other.task.model_copy(update={"language": "en"}), job.task)
+
     def test_length_and_count(self):
         import random
 

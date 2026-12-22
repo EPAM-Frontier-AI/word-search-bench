@@ -10,6 +10,8 @@ from PIL import Image, ImageDraw, ImageFont
 from word_search_bench.corpus import CORPUS, estimate, merge, samples
 
 NAMES = {
+    "gpt-6.2-sol": "GPT-6.2 Sol",
+    "gpt-6.3-astra": "GPT-6.3 Astra",
     "gpt-6.1-terra": "GPT-6.1 Terra",
     "gpt-6-luna": "GPT-6 Luna",
     "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
@@ -20,8 +22,11 @@ NAMES = {
     "inkling-2-mini": "Inkling 2 Mini",
 }
 SCALE = 2
-INK = "#12263b"
-MUTED = "#485f70"
+INK = "#292828"
+MUTED = "#58534e"
+PAPER = "#fcf7ed"
+PINE = "#155449"
+CLAY = "#923d2c"
 
 
 @cache
@@ -61,7 +66,7 @@ def chart(models, search):
             )
         )
     ranked.sort(key=lambda r: -1 if r[0] is None else r[0], reverse=True)
-    left = 330
+    left = 362
     cell = max(62, (1050 if search else 1130) // len(grids))
     end = left + cell * len(grids)
     width = end + 360 + (90 if search else 0)
@@ -83,13 +88,14 @@ def chart(models, search):
             anchor=anchor,
         )
 
-    rect(0, 0, width, 59, INK)
+    rect(0, 0, width, 59, PINE if search else CLAY)
+    rect(0, 59, width, 47, PAPER)
     label(18, 29, title, 28, True, "white", "lm")
     label(
         width - 20, 29, metric + " (%)   /   rows × columns", 21, False, "white", "rm"
     )
     label(18, 82, "Model", 19, True, MUTED, "lm")
-    label(279, 82, "Effort", 19, True, MUTED)
+    label(304, 82, "Effort", 19, True, MUTED)
     for i, (r, c) in enumerate(grids):
         label(left + (i + 0.5) * cell, 82, f"{r}×{c}", 17, True, MUTED)
     for dx, heading in [
@@ -101,25 +107,17 @@ def chart(models, search):
         label(end + dx, 82, heading, 18, True, MUTED)
     if search:
         label(end + 259, 82, "Hall./reply", 17, True, MUTED)
-    colors = [
-        "#f1f5fa",
-        "#d7eaf0",
-        "#b4dfe0",
-        "#86cfce",
-        "#55b8b7",
-        "#269b9c",
-        "#147f85",
-        "#0d6877",
-        "#105569",
-        "#0b4158",
-        "#082f47",
-    ]
+    colors = (
+        "#f6f5eb #e0eee1 #c3e0d2 #9bcebe #75bfac #57aa97 #33806e #206959 #155449 #103f39 #092f2b"
+        if search
+        else "#fbf4e8 #fae5c9 #f9d3a6 #f4bd86 #eda077 #e18a66 #b5573c #a04430 #893528 #702a25 #552222"
+    ).split()
     for idx, (score, model, effort, ci, extra, cells, usd, bad) in enumerate(ranked):
         y = 128 + 44 * idx
         if not idx % 2:
-            rect(0, y - 22, width, 44, "#f3f6f9")
+            rect(0, y - 22, width, 44, "#f9f7f3")
         label(18, y, NAMES.get(model, model), 18, True, INK, "lm")
-        label(279, y, effort, 18, False, MUTED)
+        label(304, y, effort, 18, False, MUTED)
         for i, v in enumerate(cells):
             x = left + i * cell
             if v is None:
@@ -158,11 +156,57 @@ def chart(models, search):
     return image
 
 
+def overview(counting, search):
+    """Join complete profiles only. Each task contributes half, regardless of trial count."""
+
+    def scores(models):
+        grids = sorted(set().union(*models.values()))
+        return {k: estimate(panels, grids)[0] for k, panels in models.items()}
+
+    a, b = scores(counting), scores(search)
+    rows = sorted(
+        (
+            (mean((a[k], b[k])), k, a[k], b[k])
+            for k in a.keys() & b.keys()
+            if a[k] is not None and b[k] is not None
+        ),
+        reverse=True,
+    )
+    im = Image.new("RGB", (1800, 110 + 80 * len(rows)), PAPER)
+    draw = ImageDraw.Draw(im)
+    for x, title, color in [
+        (36, "Model", INK),
+        (550, "Effort", INK),
+        (785, "Counting", CLAY),
+        (1155, "Search", PINE),
+        (1530, "50 / 50", INK),
+    ]:
+        draw.text((x, 53), title, font=font(19, True), fill=color, anchor="lm")
+    for i, (avg, (model, effort, _, _), f, s) in enumerate(rows):
+        y = 145 + 80 * i
+        draw.line((35, y - 40, 1765, y - 40), fill="#e4ddce", width=2)
+        name = model.split("/")[-1]
+        draw.text(
+            (36, y), NAMES.get(name, name), font=font(18, True), fill=INK, anchor="lm"
+        )
+        draw.text((550, y), effort, font=font(18, False), fill=MUTED, anchor="lm")
+        for x, v, color in [(785, f, CLAY), (1155, s, PINE)]:
+            draw.rectangle((x, y - 9, x + 180, y + 9), fill="#e6dece")
+            if v:
+                draw.rectangle((x, y - 9, x + 180 * v, y + 9), fill=color)
+            draw.text(
+                (x + 300, y), f"{v:.1%}", font=font(18, False), fill=color, anchor="rm"
+            )
+        draw.text((1660, y), f"{avg:.1%}", font=font(20, True), fill=INK, anchor="rm")
+    return im
+
+
 if __name__ == "__main__":
     roots = sorted(p.parent for p in CORPUS.glob("*/manifest.json"))
     output = Path("results/charts")
     output.mkdir(exist_ok=True)
     seen = set()
+    pairs = {}
     for signature, models in merge(roots).items():
         task = json.loads(signature)
         filename = f"{task['type']}-{task['language']}-v{task['protocol']}.png"
@@ -170,3 +214,10 @@ if __name__ == "__main__":
             raise ValueError(f"Distinct settings would overwrite {filename}")
         seen.add(filename)
         chart(models, task["type"] == "word_search").save(output / filename)
+        if task["protocol"] == 1:
+            pairs.setdefault(task["language"], {})[task["type"]] = models
+    for lang, pair in pairs.items():
+        if {"letter_frequency", "word_search"} <= pair.keys():
+            overview(pair["letter_frequency"], pair["word_search"]).save(
+                output / f"overview-{lang}-v1.png"
+            )

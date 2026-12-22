@@ -37,8 +37,14 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 |---|---|---|
 | DeepSeek Flash, Flash 1214 | 1536×1152 | Near the documented ~1300² pixel / 1,024-token cap. |
 | Haiku 5.5 | 2176×1632 | Fits high-resolution limits (2,576 long edge, 4,784 visual tokens). |
-| Luna, Terra | 4096×3072 | Native with `detail: original`. |
+| Luna, Terra, Sol, Astra | 4096×3072 | Native with `detail: original`. |
 | GLM, Inkling, Qwen | 4096×3072 | Native fallback; exact effective limits unverified. |
+
+## Planned language comparison
+
+`uv run word-eval plan sol-astra` describes the English extension (540 calls). `uv run word-eval plan sol-astra-repeat` describes a separate replication (1,080 calls), using fresh English and Russian puzzles. Both use Sol 6.2 and Astra 6.3 at medium and high effort. Plan commands do not submit requests.
+
+For language comparisons, restrict analysis to the replication run (`word-eval leaderboard RUN_NAME`), not the pooled English leaderboard. Compare English and Russian side by side for each task, grid size, model and effort, with equal trial counts. Report changes in percentage points, hallucinations separately and unusable reply counts. Use independent puzzles, not paired differences. Instructions stay in English; the search prompt names the target language. Russian uses 33 letters including Ё, English 26. Alphabet size, dictionary composition, tokenization and letter shapes all change together, so differences cannot isolate script recognition.
 
 ## Scoring
 
@@ -46,5 +52,6 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 - Word search: `word-search` crosses seven models (excluding Inkling), medium and high effort, six sizes from 18×12 to 40×45, and ten independent puzzles per size. Words run only left to right or top to bottom. The prompt discloses neither the word count nor the length range. Configure `word_lengths` and either `cells_per_word` or `word_count` explicitly. The generator still excludes extra dictionary entries of four or more letters in eight directions.
 - Score the percentage of planted words recovered and the mean number of distinct guesses absent from permitted lines per usable reply. Real substrings that were not planted are neutral, since no minimum length was disclosed. Matching ignores case and duplicates but preserves accents. A valid empty list scores zero on both. Broken replies score zero found and have no hallucination count. Report coverage alongside both metrics.
 - Each task averages repetitions within puzzles, then puzzles within grids, then grid means. Invalid model answers score zero without retries. Transient network, HTTP 408/425/429/5xx and provider generation failures get up to three retries with exponential backoff and jitter. Each attempt counts against the same budget. After four failed attempts, `retry_exhausted` is counted as one zero and remains visible as an infrastructure error. Unresolved billing and permanent request errors still pause execution. Check answer rate and accuracy on parsed answers separately.
+- The secondary overview averages the two unrounded task scores within a language for matching model, effort, width and detail. A missing grid or unresolved score excludes that profile. The overview does not adjust for guessing, hallucinations or cost.
 - Confidence intervals use 10,000 bootstrap draws resampling puzzles within grids. The historical paired effort intervals rely on shared inputs. Small samples and adaptive grid selection limit interpretation; a degenerate interval does not imply certainty.
 - `scripts.select_grids` suggests three common word-search dimensions from the original frequency results. It chooses the largest consecutive eligible grid with median accuracy ≥90%, then the first grid at least two steps larger with median ≤50% (or the largest), and the intermediate grid with greatest dispersion. This is exploratory and does not change the catalog.

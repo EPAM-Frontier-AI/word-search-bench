@@ -13,7 +13,7 @@ SAMPLES = Path("assets/samples")
 def example(run, job, name):
     record = Path("results/v1") / run / f"{job}.jsonl"
     with record.open() as source:
-        trial = json.loads(next(source))
+        trial = json.loads(source.readlines()[0 if name == "frequency" else 10])
     rows, cols = trial["rows"], trial["cols"]
     photo = Image.open(SAMPLES / f"{name}-{rows}x{cols}.jpg").convert("RGB")
     w, h = 3500, 3150
@@ -30,7 +30,7 @@ def example(run, job, name):
         ]
         caption = f"F appears {len(spans)} times."
     else:
-        words = ["PENCIL", "JOYFUL", "BEAR"]
+        words = ["WOBBLY", "OPAQUE", "FIND"]
         spans = [trial["answers"][word] for word in words]
         caption = "  ·  ".join(words)
     for (r, c), (end_r, end_c) in spans:
@@ -50,7 +50,10 @@ def example(run, job, name):
         perspective(1, w, h),
         Image.Resampling.BICUBIC,
     ).resize(photo.size, Image.Resampling.LANCZOS)
-    highlighted = ImageChops.multiply(photo, Image.new("RGB", photo.size, "#ffe13a"))
+    highlighted = ImageChops.multiply(
+        photo,
+        Image.new("RGB", photo.size, "#ffc677" if name == "frequency" else "#92ebcb"),
+    )
     photo.paste(highlighted, mask=mask)
     return photo, caption
 
@@ -65,24 +68,27 @@ def main():
         ),
         ("Word search", "search-01", "flash1214.high.search", "search"),
     ]
-    canvas = Image.new("RGB", (2424, 1152), "#ffffff")
+    canvas = Image.new("RGB", (2472, 1160), "#fcf7ed")
     pen = ImageDraw.Draw(canvas)
     for index, (title, run, job, name) in enumerate(panels):
         photo, caption = example(run, job, name)
-        x = index * 1224
-        canvas.paste(photo.resize((1200, 900), Image.Resampling.LANCZOS), (x, 126))
-        for y, text, background, foreground, size in [
-            (0, title, "#12263b", "white", 62),
-            (1026, caption, "#e4f4f3", "#0b5563", 50),
-        ]:
-            pen.rectangle((x, y, x + 1199, y + 125), fill=background)
-            pen.text(
-                (x + 600, y + 62),
-                text,
-                anchor="mm",
-                fill=foreground,
-                font=ImageFont.truetype("LiberationSans-Bold.ttf", size),
-            )
+        x = 24 + index * 1224
+        accent = ["#923d2c", "#155449"][index]
+        canvas.paste(photo.resize((1200, 900), Image.Resampling.LANCZOS), (x, 132))
+        pen.text(
+            (x + 600, 66),
+            title,
+            anchor="mm",
+            fill=accent,
+            font=ImageFont.truetype("LiberationSerif-Bold.ttf", 75),
+        )
+        pen.text(
+            (x + 600, 1094),
+            caption,
+            anchor="mm",
+            fill=accent,
+            font=ImageFont.truetype("LiberationSans-Bold.ttf", 48),
+        )
     canvas.save(SAMPLES / "tasks.jpg", quality=93, subsampling=0, optimize=True)
 
 

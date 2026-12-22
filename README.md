@@ -1,15 +1,17 @@
 # Word Search Bench
 
-How large can a letter grid get before a vision model loses track? Word Search Bench tests models on photographed grids of increasing size, with two tasks:
+Around Christmas, a café gave me a word search to pass the time while I waited for my order. I tried it on ChatGPT and Claude. Then I wondered: **how small can the letters get before a model loses track?**
+
+I had the eye chart at the doctor’s office in mind. But on an eye chart you only have to read a line. On a word search you have to scan the whole page, remember what you’ve seen and keep looking. That gave me two ways to test the same photograph:
 
 - **Letter frequency:** Count each letter. The score is the percentage of letters counted exactly right.
 - **Word search:** Find words left to right or top to bottom, without hints about their number or lengths. We report the percentage found and hallucinated words per usable reply.
 
-[![Two benchmark examples: all six occurrences of F highlighted on the left; PENCIL, JOYFUL and BEAR highlighted on the right.](assets/samples/tasks.jpg)](assets/samples/README.md)
+[![Two benchmark examples: all six occurrences of F highlighted on the left; WOBBLY, OPAQUE and FIND highlighted on the right.](assets/samples/tasks.jpg)](assets/samples/README.md)
 
-Highlights show sample answers. Models see [unmarked grids](assets/samples/README.md).
+Highlights show sample answers. Models see [unmarked grids](assets/samples/README.md). We redraw the letters on the café photo, keeping the paper, camera angle and lighting. As more letters fit on the page, each gets smaller and there’s more to process. The scores capture both effects.
 
-## Results
+## English results
 
 **2,040 trials** across two tasks. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
 
@@ -26,6 +28,16 @@ Seven models × two reasoning efforts × six sizes × ten puzzles = 840 trials (
 Eight models, two reasoning efforts, five puzzles per size. Claude Haiku 5.5 at high effort had the highest mean (57.3%). No model averaged more than 2% at 112×126. These are end-to-end scores: missing answers and exhausted retries can also cause a drop. Inkling had 49 exhausted retries and one unresolved provider error.
 
 ![Exact letter-count accuracy across 15 grid sizes](results/charts/letter_frequency-en-v1.png)
+
+### Both tasks at a glance
+
+The counting leader, Claude Haiku 5.5 at high effort, found only 15.0% of the hidden words. GPT-6.1 Terra at high effort found 83.7% but counted fewer than half the letter categories exactly right. The two tasks reward different skills.
+
+![Counting and search scores side by side, sorted by their equal-weight mean](results/charts/overview-en-v1.png)
+
+The **50/50 column is a secondary summary**: the mean of the two unrounded task scores for the same model, effort and image settings. Only complete results on both tasks qualify. It gives no extra weight to counting for having more grid sizes and does not include hallucinations or cost.
+
+## Explore the data
 
 Explore the [published trials and scoring details](results/README.md) without an API key:
 

@@ -12,6 +12,8 @@ These are the original 1536×1152 JPEGs sent to DeepSeek V4.1 Flash 1214 at high
 
 ## Word search
 
+The [18×20 puzzle](search-18x20.jpg) in the main illustration contains 15 targets (line 11 in the answer file below). Regenerate the annotated image with `uv run -m scripts.task_examples`.
+
 | 18×12 · 9 targets | 24×27 · 27 targets | 40×45 · 75 targets |
 |---|---|---|
 | [![18×12 grid](search-18x12.jpg)](search-18x12.jpg) | [![24×27 grid](search-24x27.jpg)](search-24x27.jpg) | [![40×45 grid](search-40x45.jpg)](search-40x45.jpg) |
