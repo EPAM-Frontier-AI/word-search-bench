@@ -36,6 +36,20 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.catalog.resolve("missing:high:search")
 
+    def test_search_extension(self):
+        base = self.catalog.resolve("word-search") | self.catalog.resolve("sol-astra")
+        extension = self.catalog.resolve("word-search-large")
+        self.assertEqual(
+            set(extension), {k + "-large" for k in base if k.endswith(":search")}
+        )
+        for key, job in extension.items():
+            original = base[key.removesuffix("-large")]
+            self.assertEqual(job.model, original.model)
+            self.assertEqual(job.task.grids, [(56, 63)])
+            self.assertEqual(
+                job.task, original.task.model_copy(update={"grids": [(56, 63)]})
+            )
+
     def test_replication_changes_only_language(self):
         english = self.catalog.resolve("sol-astra")
         repeat = self.catalog.resolve("sol-astra-repeat")

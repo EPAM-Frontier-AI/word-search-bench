@@ -40,6 +40,10 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 | Luna, Terra, Sol, Astra | 4096×3072 | Native with `detail: original`. |
 | GLM, Inkling, Qwen | 4096×3072 | Native fallback; exact effective limits unverified. |
 
+## Larger search grids
+
+`word-search-large` adds 56×63 to the six English search sizes. The grid keeps the 8:9 aspect ratio of 40×45 and has 3,528 cells, almost twice as many. At one target per 24 cells that means 147 targets. This size was selected after seeing the first six, so report it separately as an extension. The plan covers all nine search models at both efforts with ten new puzzles per job (180 requests). Keep the six-grid baseline available and compare seven-grid means only for profiles with all seven sizes. No inference on the first six sizes needs repeating.
+
 ## Planned language comparison
 
 `uv run word-eval plan sol-astra` describes the English extension (540 calls). `uv run word-eval plan sol-astra-repeat` describes a separate replication (1,080 calls), using fresh English and Russian puzzles. Both use Sol 6.2 and Astra 6.3 at medium and high effort. Plan commands do not submit requests.
