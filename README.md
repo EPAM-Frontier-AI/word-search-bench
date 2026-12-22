@@ -11,7 +11,7 @@ I have created this eval, it reminds me of eye chart at the doctor’s office. B
 
 Highlights show sample answers. Models see [unmarked grids](assets/samples/README.md). We redraw the letters on the café photo, keeping the paper, camera angle and lighting. As more letters fit on the page, each gets smaller and there’s more to process. The scores capture both effects.
 
-**[Interactive leaderboard](docs/index.html)** · Open `docs/index.html` locally in a browser. Sort by grid size, filter by reasoning effort or select a model for confidence intervals, cost, tokens and latency. No server or API key required.
+**[Interactive leaderboard →](https://maxim-saplin.github.io/word-search-bench/)** · Sort by grid size, filter by reasoning effort or select a model for confidence intervals, cost, tokens and latency. Also works offline: open `docs/index.html` in a browser.
 
 ## English results
 
