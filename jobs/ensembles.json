@@ -1,5 +1,6 @@
 {
   "gpt41-en": [{"models": ["gpt41"], "efforts": ["none"], "tasks": ["frequency-v1", "search", "search-large"]}],
+  "sonnet55-mh-en": [{"models": ["sonnet55"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search", "search-large"]}],
   "sonnet55-en": [{"models": ["sonnet55"], "efforts": ["low"], "tasks": ["frequency-v1", "search", "search-large"]}],
   "french-core": [{"models": ["qwen", "glm", "haiku", "luna", "flash1214"], "efforts": ["medium", "high"], "tasks": ["frequency-fr-v1", "search-fr", "search-large-fr"]}],
   "sonnet-helium-en": [{"models": ["sonnet"], "efforts": ["low", "medium"], "tasks": ["frequency-v1", "search", "search-large"]}, {"models": ["helium"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search", "search-large"]}],
@@ -7,7 +8,8 @@
   "sol-astra": [{"models": ["sol", "astra"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search"]}],
   "russian-core": [{"models": ["qwen", "glm", "haiku", "luna", "flash1214"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru"]}],
   "multilingual-core": ["russian-core", "french-core"],
-  "multilingual-next": [{"models": ["flash", "terra"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],
+  "flash-ru-fr": [{"models": ["flash"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],
+  "multilingual-next": [{"models": ["terra"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],
   "counting": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "inkling", "qwen"], "efforts": ["medium", "high"], "tasks": ["frequency"]}],
   "counting-large": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "inkling", "qwen"], "efforts": ["medium", "high"], "tasks": ["frequency-large"]}],
   "word-search-large": [{"models": ["flash1214", "flash", "luna", "terra", "haiku", "glm", "qwen", "sol", "astra"], "efforts": ["medium", "high"], "tasks": ["search-large"]}],

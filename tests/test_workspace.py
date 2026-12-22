@@ -118,6 +118,17 @@ class LibraryTests(unittest.TestCase):
                 job.task, original.task.model_copy(update={"grids": [(48, 54)]})
             )
 
+    def test_additions_do_not_repeat_existing_profiles(self):
+        for selector, model, languages, expected in [
+            ("flash-ru-fr", "deepseek/deepseek-v4.1-flash", {"ru", "fr"}, 580),
+            ("sonnet55-mh-en", "anthropic/claude-sonnet-5.5", {"en"}, 290),
+        ]:
+            jobs = self.catalog.resolve(selector)
+            self.assertEqual({job.model.id for job in jobs.values()}, {model})
+            self.assertEqual({key.split(":")[1] for key in jobs}, {"medium", "high"})
+            self.assertEqual({job.task.language for job in jobs.values()}, languages)
+            self.assertEqual(sum(job.adapter().total for job in jobs.values()), expected)
+
     def test_language_plan_reuses_english_baseline(self):
         ru = self.catalog.resolve("russian-core")
         fr = self.catalog.resolve("french-core")

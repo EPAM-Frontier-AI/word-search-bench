@@ -51,9 +51,11 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 
 `sonnet55-en` uses low effort. For the refusal audit, the study reused all 145 Sonnet 5.6 low JPEGs and prompts, changing only the model ID. A fresh `prepare` creates new puzzles instead. Report native refusals separately from abstentions and wrong answers. Never retry a refusal.
 
+`sonnet55-mh-en` adds fresh English puzzles for Sonnet 5.5 at medium and high effort (290 calls). Only the low-effort comparison uses matched images.
+
 ## Planned language comparison
 
-`uv run word-eval plan multilingual-core` combines `russian-core` and `french-core` (1,450 calls each). Both cover Qwen, GLM, Haiku, Luna and Flash 1214 at medium and high effort, with 15 counting sizes and seven search sizes including 48×54. The existing English results serve as the baseline. No English replication is included. `multilingual-next` adds Flash and Terra for Russian and French (1,160 calls) if funds allow. Sol and Astra are deferred for cost. Plan commands do not submit requests.
+`uv run word-eval plan multilingual-core` combines `russian-core` and `french-core` (1,450 calls each). Both cover Qwen, GLM, Haiku, Luna and Flash 1214 at medium and high effort, with 15 counting sizes and seven search sizes including 48×54. The existing English results serve as the baseline. No English replication is included. `flash-ru-fr` adds the undated `deepseek/deepseek-v4.1-flash` for Russian and French (580 calls), separately from Flash 1214. `multilingual-next` adds Terra (580 calls) if funds allow. Sol and Astra are deferred for cost. Plan commands do not submit requests.
 
 For language comparisons, restrict the published English data to matching profiles and completed grid sizes. Compare English, Russian and French side by side for each task, grid size, model and effort, with equal trial counts. Report changes in percentage points, hallucinations separately and unusable reply counts. Use independent puzzles, not paired differences. Instructions stay in English; the search prompt names the target language. Russian uses 33 letters including Ё, English 26. Alphabet size, dictionary composition, tokenization and letter shapes all change together, so differences cannot isolate script recognition.
 
