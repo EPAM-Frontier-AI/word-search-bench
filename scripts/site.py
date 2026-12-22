@@ -84,10 +84,6 @@ def build(roots):
             raise ValueError(f"Incompatible {kind} protocols: {signature}")
         grids = sorted(set().union(*models.values()), key=lambda g: g[0] * g[1])
         boards[kind] = board(models, grids, search)
-        if search and (48, 54) in grids and len(grids) > 1:
-            boards["baseline"] = board(
-                models, [g for g in grids if g != (48, 54)], True
-            )
     return languages
 
 

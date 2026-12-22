@@ -29,7 +29,7 @@ Fourteen models, 28 model/effort combinations, seven sizes and ten puzzles per s
 
 ![Word-search recall by grid size, hallucinations per reply and cost](results/charts/word_search-en-v1.png)
 
-**48×54 extension:** Gemini Helium high found 51.5% of the 108 targets per puzzle, compared with 41.3% at medium effort. All profiles now cover seven grids. Select **Original six grids** to recover the baseline, where Astra high scored 95.9%.
+**48×54 extension:** Gemini Helium high found 51.5% of the 108 targets per puzzle, compared with 41.3% at medium effort. All profiles now cover seven grids. Astra high scored 95.9% on the original six sizes and 95.3% across all seven.
 
 ### Letter frequency
 

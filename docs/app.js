@@ -93,8 +93,7 @@ function rankingNote(r, grids) {
 }
 function render() {
   const data = boards[$("#lang").value];
-  const search =
-    data.baseline && $("#baseline").checked ? data.baseline : data.search;
+  const search = data.search;
   if (!data[task] && task !== "both") task = data.search ? "search" : "count";
   if (task === "both" && !(data.search && data.count))
     task = data.search ? "search" : "count";
@@ -122,7 +121,6 @@ function render() {
         ? !(data.search && data.count)
         : !data[b.dataset.task];
   }
-  $("#scope").hidden = !data.baseline || task === "count";
   $("#stats").textContent =
     `${new Set(rows.map((r) => r.key[0])).size} models  ·  ${fmt(rows.reduce((n, r) => n + r.n, 0))} trials`;
   $("#metric").textContent = {
@@ -163,7 +161,6 @@ function render() {
       const group = el(head, "th", null, "grid-group");
       const gallery = el(group, "a", "Grid size");
       const params = new URLSearchParams({ task, lang: $("#lang").value });
-      if (board === data.baseline) params.set("baseline", "1");
       gallery.href = `grids.html?${params}`;
       gallery.title = "View sample images for every grid size";
       gallery.target = "_blank";
@@ -237,6 +234,6 @@ for (const b of document.querySelectorAll("nav button"))
     task = b.dataset.task;
     reset();
   };
-$("#lang").onchange = $("#baseline").onchange = reset;
+$("#lang").onchange = reset;
 $("#effort").onchange = render;
 render();
