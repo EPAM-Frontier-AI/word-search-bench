@@ -36,6 +36,7 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 | Models | Input | Rationale |
 |---|---|---|
 | DeepSeek Flash, Flash 1214 | 1536×1152 | Near the documented ~1300² pixel / 1,024-token cap. |
+| GPT-4.1 | 4096×3072 | Native input, `detail: high` with provider resizing. Non-reasoning baseline: `none` in the tables, no reasoning parameter sent. |
 | Gemini Helium | 4096×3072 | Native with `detail: high`. |
 | Muse Glimmer 1.5 | 4096×3072 | Native fallback. |
 | Haiku 5.5, Sonnet 5.6 | 2176×1632 | Fits high-resolution limits (2,576 long edge, 4,784 visual tokens). |

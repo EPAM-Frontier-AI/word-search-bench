@@ -36,6 +36,26 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.catalog.resolve("missing:high:search")
 
+    def test_non_reasoning_baseline(self):
+        from word_search_bench.runner import make_payload
+
+        jobs = self.catalog.resolve("gpt41-en")
+        self.assertEqual(len(jobs), 3)
+        for job in jobs.values():
+            self.assertEqual(job.effort, "none")
+            payload = make_payload(
+                job.adapter(),
+                {"prompt": "Count"},
+                "image",
+                prices=job.model.prices,
+                detail=job.model.detail,
+            )
+            self.assertEqual(payload["model"], "openai/gpt-4.1")
+            self.assertEqual(set(payload), {"model", "messages", "provider"})
+            self.assertEqual(
+                payload["messages"][0]["content"][1]["image_url"]["detail"], "high"
+            )
+
     def test_search_extension(self):
         base = self.catalog.resolve("word-search") | self.catalog.resolve("sol-astra")
         extension = self.catalog.resolve("word-search-large")

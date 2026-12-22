@@ -1,4 +1,5 @@
 {
+  "gpt41-en": [{"models": ["gpt41"], "efforts": ["none"], "tasks": ["frequency-v1", "search", "search-large"]}],
   "sonnet-helium-en": [{"models": ["sonnet"], "efforts": ["low", "medium"], "tasks": ["frequency-v1", "search", "search-large"]}, {"models": ["helium"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search", "search-large"]}],
   "glimmer-en": [{"models": ["glimmer"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search", "search-large"]}],
   "sol-astra": [{"models": ["sol", "astra"], "efforts": ["medium", "high"], "tasks": ["frequency-v1", "search"]}],

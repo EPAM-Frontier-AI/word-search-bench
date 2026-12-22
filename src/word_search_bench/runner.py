@@ -23,15 +23,17 @@ def make_payload(job, case, image_url, *, prices, detail="default"):
         {"type": "text", "text": case["prompt"]},
         {"type": "image_url", "image_url": image},
     ]
-    return {
+    payload = {
         "model": job.model,
         "messages": [{"role": "user", "content": content}],
-        "reasoning": {"effort": job.reasoning},
         "provider": {
             "require_parameters": True,
             "max_price": {"prompt": prices[0], "completion": prices[1]},
         },
     }
+    if job.reasoning != "none":
+        payload["reasoning"] = {"effort": job.reasoning}
+    return payload
 
 
 def request(client, case, path, payload):

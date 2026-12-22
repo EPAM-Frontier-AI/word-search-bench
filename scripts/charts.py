@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 from word_search_bench.corpus import CORPUS, estimate, merge, samples
 
 NAMES = {
+    "gpt-4.1": "GPT-4.1",
     "claude-sonnet-5.6": "Claude Sonnet 5.6",
     "gemini-helium": "Gemini Helium",
     "muse-glimmer-1.5": "Muse Glimmer 1.5",
@@ -308,6 +309,15 @@ if __name__ == "__main__":
         if filename in seen:
             raise ValueError(f"Distinct settings would overwrite {filename}")
         seen.add(filename)
+        # Keep the shared six-size baseline comparable during the rolling extension.
+        if task["type"] == "word_search" and any(
+            (48, 54) not in p for p in models.values()
+        ):
+            models = {
+                key: {g: rows for g, rows in panels.items() if g != (48, 54)}
+                for key, panels in models.items()
+                if any(g != (48, 54) for g in panels)
+            }
         chart(
             models, task["type"] == "word_search", output / ("trends-" + filename)
         ).save(output / filename)
