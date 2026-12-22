@@ -131,7 +131,7 @@ function render() {
   if (!both) cols.push(["ci", "95% CI"]);
   if (task === "search") cols.push(["hall", "Hall./reply"]);
   board.grids.forEach((g, i) => cols.push([i, g]));
-  cols.push(["bad", "Invalid"], ["cost", "Cost"]);
+  cols.push(["bad", "Invalid/Total"], ["cost", "Cost"]);
   const val = (r, k) => (typeof k === "number" ? r.cells[k] : r[k]);
   rows.sort((a, b) => {
     const x = val(a, sort),
@@ -153,6 +153,8 @@ function render() {
     const th = el(grid ? sizes : head, "th");
     if (!both && !grid) th.rowSpan = 2;
     th.scope = "col";
+    if (k === "bad")
+      th.title = "Unusable replies and failed trials / all trials · Sort by invalid count";
     if (k === "ci") {
       th.textContent = title;
       continue;
@@ -181,6 +183,7 @@ function render() {
       const x = val(r, k);
       if (k === "name")
         el(td, "button", r.name).onclick = () => details(r, board.grids);
+      else if (k === "bad") td.textContent = `${x}/${r.n}`;
       else if (typeof k === "number" && x != null) {
         td.className = "heat";
         td.textContent = both ? pct(x) : Math.round(x * 100);

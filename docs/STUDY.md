@@ -35,7 +35,7 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 
 | Models | Input | Rationale |
 |---|---|---|
-| DeepSeek Flash, Flash 1214 | 1536×1152 | Near the documented ~1300² pixel / 1,024-token cap. |
+| DeepSeek Flash 0910, Flash 1214 | 1536×1152 | Near the documented ~1300² pixel / 1,024-token cap. |
 | GPT-4.1 | 4096×3072 | Native input, `detail: high` with provider resizing. Non-reasoning baseline: `none` in the tables, no reasoning parameter sent. |
 | Gemini Helium | 4096×3072 | Native with `detail: high`. |
 | Muse Glimmer 1.5 | 4096×3072 | Native fallback. |
@@ -52,6 +52,10 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 `sonnet55-en` uses low effort. For the refusal audit, the study reused all 145 Sonnet 5.6 low JPEGs and prompts, changing only the model ID. A fresh `prepare` creates new puzzles instead. Report native refusals separately from abstentions and wrong answers. Never retry a refusal.
 
 `sonnet55-mh-en` adds fresh English puzzles for Sonnet 5.5 at medium and high effort (290 calls). Only the low-effort comparison uses matched images.
+
+## DeepSeek Flash versions
+
+The leaderboard label **0910** identifies the undated API ID `deepseek/deepseek-v4.1-flash`. The [OpenRouter model catalog](https://openrouter.ai/api/v1/models) lists its canonical slug as `deepseek/deepseek-v4.1-flash-20260910` (September 10, 2026). October 17 (`-1017`) and December 14 (`-1214`) have separate API IDs. The label describes the catalog entry, not independent verification of each provider’s weights.
 
 ## Planned language comparison
 

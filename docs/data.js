@@ -178,7 +178,7 @@ const boards = {
             1536,
             "default"
           ],
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 0910",
           "effort": "high",
           "width": 1536,
           "score": null,
@@ -210,7 +210,7 @@ const boards = {
             1536,
             "default"
           ],
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 0910",
           "effort": "medium",
           "width": 1536,
           "score": null,
@@ -1030,7 +1030,7 @@ const boards = {
             1536,
             "default"
           ],
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 0910",
           "effort": "high",
           "width": 1536,
           "score": 0.593949074074074,
@@ -1061,7 +1061,7 @@ const boards = {
             1536,
             "default"
           ],
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 0910",
           "effort": "medium",
           "width": 1536,
           "score": 0.5980293209876543,
@@ -1905,7 +1905,7 @@ const boards = {
             1536,
             "default"
           ],
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 0910",
           "effort": "high",
           "width": 1536,
           "score": 0.4723076923076923,
@@ -1943,7 +1943,7 @@ const boards = {
             1536,
             "default"
           ],
-          "name": "DeepSeek V4.1 Flash",
+          "name": "DeepSeek V4.1 Flash 0910",
           "effort": "medium",
           "width": 1536,
           "score": 0.47435897435897434,

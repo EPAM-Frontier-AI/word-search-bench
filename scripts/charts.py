@@ -19,7 +19,7 @@ NAMES = {
     "gpt-6.3-astra": "GPT-6.3 Astra",
     "gpt-6.1-terra": "GPT-6.1 Terra",
     "gpt-6-luna": "GPT-6 Luna",
-    "deepseek-v4.1-flash": "DeepSeek V4.1 Flash",
+    "deepseek-v4.1-flash": "DeepSeek V4.1 Flash 0910",
     "deepseek-v4.1-flash-1214": "DeepSeek V4.1 Flash 1214",
     "claude-haiku-5.5": "Claude Haiku 5.5",
     "glm-5.3-flash": "GLM 5.3 Flash",
