@@ -18,10 +18,12 @@ from .workspace import read, trials
 def load_result(out):
     """Apply the same parser to pre-update and resumed trials without rewriting them."""
     row = accounting(read(out))
+    if row["status"] == "invalid" and row.get("finish_reason") == "content_filter":
+        return row | {"outcome": "content_filter"}
     if row["status"] not in ("ok", "invalid") or "parse_method" in row:
         return row
     case = read(out.parent / "input.json")
-    if case.get('task') == 'words':
+    if case.get("task") == "words":
         try:
             parsed = score(
                 "words", case["truth"], row.get("response"), grid=case["grid"]
@@ -30,7 +32,7 @@ def load_result(out):
             return row
         parsed.update(status="ok", parsed=True)
         row.pop("outcome", None)
-    elif case.get('task') == 'frequency' and 'parsed' not in row:
+    elif case.get("task") == "frequency" and "parsed" not in row:
         parsed = grade(case["truth"], row.get("response"), row.get("finish_reason"))
     else:
         return row

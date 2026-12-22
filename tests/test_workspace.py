@@ -70,9 +70,18 @@ class LibraryTests(unittest.TestCase):
                 1,
                 only_model=jobs["luna:medium:frequency"].model.id,
             )
+            with self.assertRaisesRegex(ValueError, "No such task"):
+                execute(root, "dummy-key", 2, 1, only_task="word_search")
             get.assert_not_called()
             with self.assertRaisesRegex(ValueError, "Budget guard"):
-                execute(root, "dummy-key", 2, 1, only_model=flash)
+                execute(
+                    root,
+                    "dummy-key",
+                    2,
+                    1,
+                    only_model=flash,
+                    only_task="letter_frequency",
+                )
             post.assert_not_called()
 
     def test_non_reasoning_baseline(self):

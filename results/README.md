@@ -18,6 +18,8 @@ The offline word parser accepts one unambiguous JSON object, including a fenced 
 
 The three `glimmer-*-en` panels contain all 290 Muse Glimmer 1.5 trials ($7.42). High effort improved counting from 46.7% to 70.5% and six-size word search from 35.6% to 41.5%. At 48×54, seven of ten high-effort answers ended with `finish_reason=length`; recall averaged 5.6% versus 16.3% at medium effort. No application token cap was used.
 
+The three `sonnet-*-en` panels include all 290 Sonnet 5.6 trials at low and medium effort. The provider reported `content_filter` on 60: three counting, 43 original search and 14 extension trials. These are unusable responses scored as zero, not evidence that the model misread the grid. No blocked responses were retried. Only the Sonnet jobs from `sonnet-helium-en` are included in these files.
+
 ## Static leaderboard
 
 Open `docs/index.html` directly or serve `docs/` with a static file server. Only `index.html`, `app.js`, `style.css` and `data.js` are needed. `uv run -m scripts.site` regenerates `data.js` using the same scoring code as the CLI, without trial payloads, images or credentials. Commit and push the refreshed data. On a supported plan, configure GitHub Pages to deploy from `main` → `/docs` once; each push then updates the site. The whole source folder will be served, including the study notes.

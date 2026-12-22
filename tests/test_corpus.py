@@ -13,6 +13,24 @@ from word_search_bench.workspace import save
 
 
 class CorpusTests(unittest.TestCase):
+    def test_filtered_response_is_not_a_json_error(self):
+        from word_search_bench.browser import load_result
+
+        with TemporaryDirectory() as tmp:
+            p = Path(tmp) / "output-1.json"
+            save(
+                p,
+                {
+                    "status": "invalid",
+                    "outcome": "malformed",
+                    "points": 0,
+                    "finish_reason": "content_filter",
+                },
+            )
+            self.assertEqual(load_result(p)["outcome"], "content_filter")
+            self.assertEqual(load_result(p)["points"], 0)
+            self.assertEqual(json.loads(p.read_text())["outcome"], "malformed")
+
     def test_search_plan(self):
         jobs = Catalog.load().resolve("word-search")
         self.assertEqual(len(jobs), 14)

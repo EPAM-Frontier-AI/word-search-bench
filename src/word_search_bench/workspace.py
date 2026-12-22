@@ -125,7 +125,7 @@ def reservation(spec, prices, observed_input=0):
     return (prompt * input_rate + output * output_rate) * 1.25 / 1e6
 
 
-def execute(root, token, budget, workers, only_model=None):
+def execute(root, token, budget, workers, only_model=None, only_task=None):
     if not math.isfinite(budget) or budget <= 0 or workers < 1:
         raise ValueError("Positive budget and worker count required")
     manifest = read(root / "run.json")
@@ -171,6 +171,10 @@ def execute(root, token, budget, workers, only_model=None):
             if only_model not in {job.model.id for job in jobs.values()}:
                 raise ValueError(f"No such model in this run: {only_model}")
             todo = [item for item in todo if jobs[item[1]].model.id == only_model]
+        if only_task is not None:
+            if only_task not in {job.task.type for job in jobs.values()}:
+                raise ValueError(f"No such task in this run: {only_task}")
+            todo = [item for item in todo if jobs[item[1]].task.type == only_task]
         if not todo:
             return
         # Interleave jobs instead of sending every worker to one provider.
@@ -437,6 +441,9 @@ def commands(subs):
         "--only-model",
         help="Dispatch only this model ID; count all jobs against the run budget",
     )
+    p.add_argument(
+        "--only-task", help="Dispatch only this task type; keep shared accounting"
+    )
     p.add_argument("--env", type=Path)
     p = subs.add_parser(
         "browse", help="navigate runs, compare leaderboards and inspect trials"
@@ -497,7 +504,12 @@ def dispatch(parser, args):
             if not token:
                 parser.error("Set OR_KEY or --env")
             return execute(
-                directory(args.run), token, args.budget, args.workers, args.only_model
+                directory(args.run),
+                token,
+                args.budget,
+                args.workers,
+                args.only_model,
+                args.only_task,
             )
         if args.cmd == "import-study":
             return import_study(args.source, args.stage, directory(args.run))
