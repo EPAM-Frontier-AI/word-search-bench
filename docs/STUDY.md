@@ -36,7 +36,9 @@ Resolution is fixed per model, not swept. These are input profiles, not measured
 | Models | Input | Rationale |
 |---|---|---|
 | DeepSeek Flash, Flash 1214 | 1536×1152 | Near the documented ~1300² pixel / 1,024-token cap. |
-| Haiku 5.5 | 2176×1632 | Fits high-resolution limits (2,576 long edge, 4,784 visual tokens). |
+| Gemini Helium | 4096×3072 | Native with `detail: high`. |
+| Muse Glimmer 1.5 | 4096×3072 | Native fallback. |
+| Haiku 5.5, Sonnet 5.6 | 2176×1632 | Fits high-resolution limits (2,576 long edge, 4,784 visual tokens). |
 | Luna, Terra, Sol, Astra | 4096×3072 | Native with `detail: original`. |
 | GLM, Inkling, Qwen | 4096×3072 | Native fallback; exact effective limits unverified. |
 

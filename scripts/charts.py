@@ -10,6 +10,8 @@ from PIL import Image, ImageDraw, ImageFont
 from word_search_bench.corpus import CORPUS, estimate, merge, samples
 
 NAMES = {
+    "claude-sonnet-5.6": "Claude Sonnet 5.6",
+    "gemini-helium": "Gemini Helium",
     "muse-glimmer-1.5": "Muse Glimmer 1.5",
     "gpt-6.2-sol": "GPT-6.2 Sol",
     "gpt-6.3-astra": "GPT-6.3 Astra",
