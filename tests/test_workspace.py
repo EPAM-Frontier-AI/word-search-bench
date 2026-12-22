@@ -126,7 +126,11 @@ class LibraryTests(unittest.TestCase):
                 json={"error": {"message": "rate limited"}},
             )
             post.side_effect = [rejected, post.return_value, post.return_value]
-            with patch("word_search_bench.workspace.time.sleep") as delay:
+            # Freeze the clock so writing the rejection cannot shorten the observed wait.
+            with (
+                patch("time.time", return_value=1_800_000_000),
+                patch("word_search_bench.workspace.time.sleep") as delay,
+            ):
                 execute(root, "dummy-key", 2, 1)
                 self.assertGreaterEqual(delay.call_args.args[0], 30)
             execute(root, "dummy-key", 2, 1)
