@@ -118,19 +118,26 @@ class LibraryTests(unittest.TestCase):
                 job.task, original.task.model_copy(update={"grids": [(48, 54)]})
             )
 
-    def test_replication_changes_only_language(self):
-        english = self.catalog.resolve("sol-astra")
-        repeat = self.catalog.resolve("sol-astra-repeat")
-        self.assertEqual(len(english), 8)
-        self.assertEqual(len(repeat), 16)
-        for key, job in english.items():
-            model, effort, task = key.split(":")
-            ru = "search-ru" if task == "search" else "frequency-ru-v1"
-            other = repeat[f"{model}:{effort}:{ru}"]
-            self.assertEqual(repeat[key], job)
-            self.assertEqual(other.model, job.model)
-            self.assertEqual(other.task.language, "ru")
-            self.assertEqual(other.task.model_copy(update={"language": "en"}), job.task)
+    def test_language_plan_reuses_english_baseline(self):
+        ru = self.catalog.resolve("russian-core")
+        fr = self.catalog.resolve("french-core")
+        self.assertEqual(self.catalog.resolve("multilingual-core"), ru | fr)
+        for language, jobs in [("ru", ru), ("fr", fr)]:
+            self.assertEqual(sum(job.adapter().total for job in jobs.values()), 1450)
+            for key, job in jobs.items():
+                self.assertEqual(job.task.language, language)
+                task = key.split(":")[-1].replace("-" + language, "")
+                self.assertEqual(
+                    job.task.model_copy(update={"language": "en"}),
+                    self.catalog.tasks[task],
+                )
+        self.assertEqual(
+            {
+                job.task.language
+                for job in self.catalog.resolve("multilingual-next").values()
+            },
+            {"ru", "fr"},
+        )
 
     def test_length_and_count(self):
         import random

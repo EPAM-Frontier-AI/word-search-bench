@@ -6,6 +6,7 @@ import math
 import os
 import secrets
 import shutil
+import socket
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
@@ -125,6 +126,19 @@ def reservation(spec, prices, observed_input=0):
     return (prompt * input_rate + output * output_rate) * 1.25 / 1e6
 
 
+def keepalive_options():
+    """Probe idle TCP connections, without setting a generation deadline."""
+    options = [(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)]
+    for name, value in [
+        ("TCP_KEEPIDLE", 60),
+        ("TCP_KEEPINTVL", 20),
+        ("TCP_KEEPCNT", 5),
+    ]:
+        if hasattr(socket, name):
+            options.append((socket.IPPROTO_TCP, getattr(socket, name), value))
+    return options
+
+
 def execute(root, token, budget, workers, only_model=None, only_task=None):
     if not math.isfinite(budget) or budget <= 0 or workers < 1:
         raise ValueError("Positive budget and worker count required")
@@ -229,6 +243,7 @@ def execute(root, token, budget, workers, only_model=None, only_task=None):
             httpx.Client(
                 headers={"Authorization": f"Bearer {token}"},
                 timeout=httpx.Timeout(120, read=None),
+                transport=httpx.HTTPTransport(socket_options=keepalive_options()),
             ) as client,
             ThreadPoolExecutor(workers) as pool,
         ):
