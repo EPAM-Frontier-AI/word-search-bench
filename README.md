@@ -5,6 +5,10 @@ How large can a letter grid get before a vision model loses track? Word Search B
 - **Letter frequency:** Count each letter. The score is the percentage of letters counted exactly right.
 - **Word search:** Find words left to right or top to bottom, without hints about their number or lengths. We report the percentage found and hallucinated words per usable reply.
 
+[![Two benchmark examples: all six occurrences of F highlighted on the left; PENCIL, JOYFUL and BEAR highlighted on the right.](assets/samples/tasks.jpg)](assets/samples/README.md)
+
+Highlights show sample answers. Models see [unmarked grids](assets/samples/README.md).
+
 ## Results
 
 **2,040 trials** across two tasks. Each cell is mean accuracy at one grid size. The overall score weights each size equally. The 95% bootstrap intervals reflect variation across puzzles. Compare rows within a task, not across tasks.
