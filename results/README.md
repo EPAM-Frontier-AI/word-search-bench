@@ -31,6 +31,12 @@ All 290 requests returned HTTP 200 from Claude Platform on AWS. All 60 `content_
 
 Both columns weight the six sizes equally. Filtering disproportionately affected larger grids. The usable-only comparison describes the surviving replies, not how the model would have scored on blocked puzzles. For counting, neither effort returned usable answers at every size, so no full-range conditional average is shown. Even on grids where all five medium replies were usable, counting dropped from 100% at 24×27 to 80% at 32×36 and 26.9% at 36×40.
 
+### Matched Sonnet 5.5 check
+
+`sonnet55-en` used the same 145 JPEGs, prompts, price ceilings, and low effort as Sonnet 5.6 low. Only the model ID changed. Sonnet 5.5 cost $1.83. No Sonnet 5.5 response had a native refusal or `content_filter`; 5.6 low had 30 (two counting, 20 original search, eight extension). On the 40 original search images where both returned usable answers, recall averaged 8.0% for 5.5 and 40.1% for 5.6, weighting the six sizes equally.
+
+All 70 Sonnet 5.5 search replies were usable. For counting, 57 of 75 were unusable under the original rules, including 13 graded ambiguous. In a sensitivity check, accepting just the JSON object in 12 ambiguous answers with a single `frequency` key raised counting from 7.2% to 22.3%. That is not the leaderboard score: the official parser rejects potentially competing prose and JSON counts for every model. No raw responses or grades were changed.
+
 ## Static leaderboard
 
 Open `docs/index.html` directly or serve `docs/` with a static file server. Only `index.html`, `app.js`, `style.css` and `data.js` are needed. `uv run -m scripts.site` regenerates `data.js` using the same scoring code as the CLI, without trial payloads, images or credentials. Commit and push the refreshed data. On a supported plan, configure GitHub Pages to deploy from `main` → `/docs` once; each push then updates the site. The whole source folder will be served, including the study notes.
