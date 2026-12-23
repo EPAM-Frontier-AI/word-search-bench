@@ -509,7 +509,8 @@ const boards = {
           "answeredScore": 0.6523931623931624,
           "cost": null,
           "seconds": 115.87507772492245,
-          "tokens": 2188034
+          "tokens": 2188034,
+          "estimatedGap": 0.907989
         },
         {
           "key": [
@@ -960,7 +961,8 @@ const boards = {
           "answeredScore": 0.7061538461538461,
           "cost": null,
           "seconds": 163.04482846194878,
-          "tokens": 1955937
+          "tokens": 1955937,
+          "estimatedGap": 1.116304
         },
         {
           "key": [
@@ -1165,7 +1167,8 @@ const boards = {
           "answeredScore": null,
           "cost": null,
           "seconds": 227.00514763209503,
-          "tokens": 1625090
+          "tokens": 1625090,
+          "estimatedGap": 0.01848847275
         },
         {
           "key": [
@@ -1206,7 +1209,8 @@ const boards = {
           "answeredScore": null,
           "cost": null,
           "seconds": 142.65485432196874,
-          "tokens": 1622474
+          "tokens": 1622474,
+          "estimatedGap": 0.00615569625
         },
         {
           "key": [
@@ -1636,6 +1640,7 @@ const boards = {
           "cost": null,
           "seconds": 160.21572574053425,
           "tokens": 3180174,
+          "estimatedGap": 0.01920552,
           "hallRate": 0.04255226001980959,
           "hall": 2.0,
           "hallCI": "1.21–2.94"
@@ -1672,6 +1677,7 @@ const boards = {
           "cost": null,
           "seconds": 215.81942521344172,
           "tokens": 4001721,
+          "estimatedGap": 0.01752902,
           "hallRate": 0.008502745408742888,
           "hall": 0.2650793650793651,
           "hallCI": "0.13–0.42"
@@ -1708,6 +1714,7 @@ const boards = {
           "cost": null,
           "seconds": 170.77862093650037,
           "tokens": 3450092,
+          "estimatedGap": 0.01681082,
           "hallRate": 0.004126403687606654,
           "hall": 0.11428571428571428,
           "hallCI": "0.03–0.21"
@@ -1924,6 +1931,7 @@ const boards = {
           "cost": null,
           "seconds": 124.04502953856718,
           "tokens": 2154250,
+          "estimatedGap": 0.0088018,
           "hallRate": 0.08079762754039167,
           "hall": 1.0714285714285714,
           "hallCI": "0.84–1.31"
@@ -1996,6 +2004,7 @@ const boards = {
           "cost": null,
           "seconds": 151.841363568441,
           "tokens": 1552692,
+          "estimatedGap": 0.083343,
           "hallRate": 0.0025191276500296446,
           "hall": 0.17142857142857143,
           "hallCI": "0.09–0.27"
@@ -2068,6 +2077,7 @@ const boards = {
           "cost": null,
           "seconds": 102.50064571655821,
           "tokens": 1399163,
+          "estimatedGap": 0.134496,
           "hallRate": 0.0020914504748245255,
           "hall": 0.08571428571428572,
           "hallCI": "0.01–0.17"
@@ -2140,6 +2150,7 @@ const boards = {
           "cost": null,
           "seconds": 119.6792756220093,
           "tokens": 1371976,
+          "estimatedGap": 0.586784,
           "hallRate": 0.006780992776152285,
           "hall": 0.45714285714285713,
           "hallCI": "0.31–0.61"
@@ -2212,6 +2223,7 @@ const boards = {
           "cost": null,
           "seconds": 60.53249538253294,
           "tokens": 1143120,
+          "estimatedGap": 0.291264,
           "hallRate": 0.01187156721713435,
           "hall": 0.6571428571428571,
           "hallCI": "0.49–0.84"
@@ -3926,6 +3938,7 @@ const boards = {
           "cost": null,
           "seconds": 260.15739999251673,
           "tokens": 4080306,
+          "estimatedGap": 0.010357120000000001,
           "hallRate": 0.04241721439836668,
           "hall": 0.9142857142857143,
           "hallCI": "0.62–1.25"
@@ -3962,6 +3975,7 @@ const boards = {
           "cost": null,
           "seconds": 198.34557734557893,
           "tokens": 3305402,
+          "estimatedGap": 0.00928722,
           "hallRate": 0.03889648951621562,
           "hall": 0.825,
           "hallCI": "0.65–1.01"
@@ -4070,6 +4084,7 @@ const boards = {
           "cost": null,
           "seconds": 7.446475380042102,
           "tokens": 62257,
+          "estimatedGap": 0.001966,
           "hallRate": null,
           "hall": 11.871428571428572,
           "hallCI": "9.53–14.34"
@@ -4106,6 +4121,7 @@ const boards = {
           "cost": null,
           "seconds": 134.13874652649974,
           "tokens": 2265473,
+          "estimatedGap": 0.0095403,
           "hallRate": 0.20512269535844518,
           "hall": 1.8571428571428572,
           "hallCI": "1.53–2.20"
@@ -5196,7 +5212,8 @@ const boards = {
           "answeredScore": 0.13503434553143456,
           "cost": null,
           "seconds": 24.790754614048637,
-          "tokens": 1417136
+          "tokens": 1417136,
+          "estimatedGap": 0.0026118
         },
         {
           "key": [
@@ -5606,7 +5623,8 @@ const boards = {
           "answeredScore": null,
           "cost": null,
           "seconds": 102.56739228894003,
-          "tokens": 1535589
+          "tokens": 1535589,
+          "estimatedGap": 0.00077836275
         },
         {
           "key": [
@@ -6072,6 +6090,7 @@ const boards = {
           "cost": null,
           "seconds": 226.1531148875365,
           "tokens": 4050783,
+          "estimatedGap": 0.012001620000000001,
           "hallRate": 0.04593639823756721,
           "hall": 0.7428571428571429,
           "hallCI": "0.54–0.96"
@@ -6108,6 +6127,7 @@ const boards = {
           "cost": null,
           "seconds": 218.19982843502657,
           "tokens": 3698673,
+          "estimatedGap": 0.01840048,
           "hallRate": 0.03997518333187668,
           "hall": 0.7142857142857143,
           "hallCI": "0.54–0.89"
@@ -6252,6 +6272,7 @@ const boards = {
           "cost": null,
           "seconds": 115.52596390747931,
           "tokens": 2095710,
+          "estimatedGap": 0.0161026,
           "hallRate": 0.21603404550133073,
           "hall": 1.6142857142857143,
           "hallCI": "1.31–1.93"
@@ -6360,6 +6381,7 @@ const boards = {
           "cost": null,
           "seconds": 63.83349642547546,
           "tokens": 1206288,
+          "estimatedGap": 0.025468,
           "hallRate": 0.01133667625552197,
           "hall": 0.24603174603174602,
           "hallCI": "0.15–0.35"
@@ -6612,6 +6634,7 @@ const boards = {
           "cost": null,
           "seconds": 183.2886719709495,
           "tokens": 2273214,
+          "estimatedGap": 0.010212484,
           "hallRate": 0.026600248736471644,
           "hall": 0.17936507936507937,
           "hallCI": "0.07–0.30"

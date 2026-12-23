@@ -294,6 +294,24 @@ nav button:hover:not(:disabled) {
   height: 9px;
   width: 84px;
 }
+#billing {
+  padding-top: 20px;
+  max-width: 760px;
+}
+#billing-rate, #billing-list small {
+  color: var(--muted);
+  font-weight: 400;
+}
+#billing-list {
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-variant-numeric: tabular-nums;
+}
+#billing-list small {
+  display: block;
+}
+#billing-list dt {
+  padding-right: 12px;
+}
 #method {
   padding: 20px 0 54px;
   max-width: 760px;

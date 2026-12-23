@@ -3,8 +3,7 @@ const $ = (s) => document.querySelector(s);
 const pct = (x) => (x == null ? "–" : (100 * x).toFixed(1) + "%");
 const usd = (x) => (x == null ? "–" : "$" + x.toFixed(2));
 const fmt = (x) => (x == null ? "–" : x.toLocaleString("en-US"));
-const costLabel = (r) =>
-  r.unknownBills ? `${usd(r.reportedCost)} + ?` : usd(r.cost);
+const costLabel = (r) => usd(r.reportedCost);
 const key = (r) => JSON.stringify(r.key);
 const add = (a, b) => (a == null || b == null ? null : a + b);
 let task = "search",
@@ -151,7 +150,7 @@ function details(r, grids) {
       "Usable-only scores weight grid sizes equally and require at least one usable reply at every size. Skipping difficult puzzles can inflate this score.",
     );
   }
-  line("Total cost", costLabel(r));
+  line("Reported cost", costLabel(r));
   if (r.unknownBills) line("Trials with incomplete billing", r.unknownBills);
   if (r.score == null)
     el(
@@ -170,6 +169,72 @@ function details(r, grids) {
   grids.forEach((g, i) => line(g, pct(r.cells[i])));
   $("dialog").showModal();
 }
+function billingSummary() {
+  const profiles = new Map();
+  let trials = 0,
+    affected = 0,
+    reported = 0,
+    gap = 0;
+  const rate = (n, total) => `${((100 * n) / total).toFixed(2)}%`;
+  for (const lang of langs) {
+    for (const [task, board] of Object.entries(boards[lang])) {
+      for (const r of board.rows) {
+        trials += r.n;
+        reported += r.reportedCost;
+        if (!r.unknownBills) continue;
+        affected += r.unknownBills;
+        gap = add(gap, r.estimatedGap);
+        const id = key(r);
+        const item = profiles.get(id) ?? {
+          id,
+          label: `${r.name} · ${r.effort}`,
+          parts: [],
+          gap: 0,
+          n: 0,
+        };
+        item.parts.push(
+          `${lang.toUpperCase()} ${task === "count" ? "counting" : "search"} (${r.unknownBills})`,
+        );
+        item.n += r.unknownBills;
+        item.gap = add(item.gap, r.estimatedGap);
+        profiles.set(id, item);
+      }
+    }
+  }
+  if (!affected) return;
+  $("#billing").hidden = false;
+  $("#billing-rate").textContent = `${rate(affected, trials)} of trials`;
+  $("#billing-totals").textContent =
+    `Across all languages and tasks, ${affected} of ${fmt(trials)} trials have incomplete billing. Reported: ${usd(reported)}.` +
+    (gap == null
+      ? " Not enough comparable trials to estimate the total gap."
+      : ` Estimated missing: ${usd(gap)} (${rate(gap, reported + gap)} of estimated total spend).`);
+  const totals = new Map(
+    multilingual().rows.map((r) => [key(r), r.reportedCost]),
+  );
+  const list = $("#billing-list");
+  for (const item of [...profiles.values()].sort(
+    (a, b) => (b.gap ?? -1) - (a.gap ?? -1),
+  )) {
+    const title = el(list, "dt", item.label);
+    el(title, "small", item.parts.join(" · "));
+    const estimate = el(
+      list,
+      "dd",
+      item.gap == null ? "–" : item.gap < 0.01 ? "< $0.01" : usd(item.gap),
+    );
+    const share =
+      item.gap == null
+        ? ""
+        : ` · ${rate(item.gap, totals.get(item.id) + item.gap)}`;
+    el(
+      estimate,
+      "small",
+      `${item.n} ${item.n === 1 ? "trial" : "trials"}${share}`,
+    );
+  }
+}
+billingSummary();
 function rankingNote(r, grids) {
   const missing = grids.filter((_, i) => r.cells[i] == null).join(", ");
   const reason = r.unresolved ? "unresolved trial" : "missing coverage";
@@ -190,7 +255,6 @@ function render() {
     (r) => !$("#effort").value || r.effort === $("#effort").value,
   );
   document.body.dataset.task = task;
-  $("#billing-note").hidden = !rows.some((r) => r.unknownBills);
   const measured = rows.filter((r) => !r.missing);
   $("#coverage-note").hidden = !multi && measured.length === rows.length;
   $("#coverage-note").textContent = multi
@@ -245,7 +309,8 @@ function render() {
     cols.push([i, multi ? langs[i % langs.length].toUpperCase() : g]),
   );
   cols.push(["bad", "Invalid/Total"], ["cost", "Cost"]);
-  const val = (r, k) => (typeof k === "number" ? r.cells[k] : r[k]);
+  const val = (r, k) =>
+    typeof k === "number" ? r.cells[k] : r[k === "cost" ? "reportedCost" : k];
   rows.sort((a, b) => {
     const x = val(a, sort),
       y = val(b, sort);

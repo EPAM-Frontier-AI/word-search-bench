@@ -88,7 +88,6 @@
       <span id="legend"></span><span id="metric"></span
       ><span>Select a model for details</span>
     </div>
-    <p id="billing-note" hidden>+ ? = reported cost plus unknown charges. Partial totals sort after complete costs.</p>
     <p id="coverage-note" hidden></p>
     <p id="ranking-note" hidden></p>
     <p id="refusal-note" hidden>
@@ -98,6 +97,13 @@
         >Read the audit ↗</a
       >
     </p>
+    <details id="billing" hidden>
+      <summary>Incomplete cost records · <span id="billing-rate"></span></summary>
+      <p id="billing-totals"></p>
+      <p>Cost shows reported charges only, including retries. For each affected trial we estimate one missing charge using the median positive cost of fully billed, single-attempt trials with the same model, effort, image settings, language, task and grid size. If no such trial exists, we pool grid sizes only. A disconnected request may have cost nothing. Estimates are not invoices and never enter the leaderboard.</p>
+      <p><b>Estimated missing charges</b> · USD and share of each profile’s estimated spend across all languages and tasks.</p>
+      <dl id="billing-list"></dl>
+    </details>
     <details id="method">
       <summary>How to read these results</summary>
       <p>
@@ -127,8 +133,7 @@
         For Found and letter counting, average repetitions within each puzzle, puzzles within each grid size,
         then weight grid sizes equally. The 95% intervals use 10,000 bootstrap
         draws within sizes. Unusable replies and exhausted retries count as
-        zero. A dash means unavailable or incomplete, not zero. Cost is total
-        reported USD for the displayed trials. The secondary view averages the
+        zero. A dash means unavailable or incomplete, not zero. Cost shows reported USD for the displayed trials, excluding estimates. See Incomplete cost records for the full benchmark breakdown. The secondary view averages the
         two task scores for matching complete profiles, without adjusting for
         cost or hallucinations.
       </p>

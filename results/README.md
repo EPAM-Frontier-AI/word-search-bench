@@ -47,6 +47,10 @@ All 70 Sonnet 5.5 search replies were usable. For counting, 57 of 75 were unusab
 
 Open `docs/index.html` directly or serve `docs/` with a static file server. Keep the directory intact for bundled fonts and the grid gallery. GitHub Pages deploys `main` → `/docs`. The site reads only aggregate data from `docs/data.js`. The trial corpus and chart images live under `results/`.
 
+### Billing coverage
+
+The web leaderboard displays and sorts by reported USD only. Expand **Incomplete cost records** for a benchmark-wide breakdown. The affected-trial fraction is exact. The missing dollar share is estimated as `gap / (reported + gap)`. The attempt logs for the first 12,195 trials confirm one unpriced attempt per affected trial. For each, use the median positive charge of fully billed, single-attempt peers at the same model, effort, image profile, language, task and grid size. If none exist, pool sizes within that profile, language and task; if still unavailable, suppress the estimate. An interrupted generation may cost nothing or differ substantially from its peers. The estimate is neither a bill nor a budget reserve.
+
 ## Add another model
 
 Follow the [operations guide](../AGENTS.md#add-a-profile) to add, run and verify a profile. One complete English effort needs `frequency-v1`, `search` **and** `search-large`. Check that no trial has already been exported under another run name. After execution:

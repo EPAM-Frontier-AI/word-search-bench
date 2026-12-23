@@ -14,6 +14,32 @@ from word_search_bench.corpus import (
 )
 
 
+def billing_gap(panels):
+    """Price one unreported attempt per affected trial using same-grid peers."""
+
+    def comparable(r):
+        return (
+            not r.get("unknown_cost")
+            and (r["usd"] or 0) > 0
+            and r.get("attempt", 1) == 1
+        )
+
+    total = 0.0
+    for group in panels.values():
+        missing = sum(r["usd"] is None or bool(r.get("unknown_cost")) for r in group)
+        if not missing:
+            continue
+        peers = [r["usd"] for r in group if comparable(r)]
+        if not peers:
+            peers = [
+                r["usd"] for panel in panels.values() for r in panel if comparable(r)
+            ]
+        if not peers:
+            return None
+        total += missing * median(peers)
+    return total
+
+
 def board(models, grids, search):
     items = []
     for key, panels in sorted(models.items()):
@@ -67,6 +93,8 @@ def board(models, grids, search):
             if all(r.get("tokens") is not None for r in rows)
             else None,
         }
+        if item["unknownBills"]:
+            item["estimatedGap"] = billing_gap(panels)
         if search:
             item["hallRate"] = hallucination_rate(panels, grids)
             item["hall"], item["hallCI"] = estimate(panels, grids, "hallucinated")

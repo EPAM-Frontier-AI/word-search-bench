@@ -6,7 +6,7 @@ from PIL import Image
 
 from scripts.grid_samples import DEST, RUNS
 from scripts.refresh import validate
-from scripts.site import CORPUS, board, build
+from scripts.site import CORPUS, billing_gap, board, build
 
 
 class SiteTests(unittest.TestCase):
@@ -33,6 +33,15 @@ class SiteTests(unittest.TestCase):
         data["en"]["search"]["grids"].pop()
         with self.assertRaisesRegex(ValueError, "grid coverage"):
             validate(data, tasks)
+
+    def test_billing_gap(self):
+        partial = {"usd": 99, "unknown_cost": True}
+        panels = {1: [partial, {"usd": None}, {"usd": 0}, {"usd": 22, "attempt": 2}]}
+        self.assertIsNone(billing_gap(panels))
+        panels[2] = [{"usd": 8}]
+        self.assertEqual(billing_gap(panels), 16)
+        panels[1].extend([{"usd": 1}, {"usd": 3}, {"usd": 15}])
+        self.assertEqual(billing_gap(panels), 6)
 
     def test_gallery_matches_boards(self):
         sizes = json.loads(
