@@ -1,5 +1,9 @@
 # Benchmark results
 
+The published corpus contains **12,195 trials**: 4,355 English, 3,920 Russian and 3,920 French. Each language has 26 matching profiles across both tasks. The totals also include Inkling counting and additional English profiles.
+
+`astra-low-en` completes `astra-low-ru-fr`. `astra-medium-ru-fr` reuses the English medium baseline for comparison without duplicating it. `inkling-ru-fr` adds 300 counting trials: 120 usable, 179 invalid and one exhausted HTTP 429. Responses rejected before inference because of a key spending limit were resubmitted after the limit was raised, not counted as additional trials.
+
 ```sh
 uv run word-eval leaderboard
 uv run word-eval watch ensemble large-01 --results --once

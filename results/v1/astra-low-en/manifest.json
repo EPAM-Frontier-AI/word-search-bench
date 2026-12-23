@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "run": "astra-low-en",
+  "created": "2026-12-23T09:20:21.818902+00:00",
+  "jobs": {
+    "astra.low.frequency-v1": {
+      "model": {
+        "id": "openai/gpt-6.3-astra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 8.0,
+        "output_usd_per_million": 40.0
+      },
+      "effort": "low",
+      "task": {
+        "type": "letter_frequency",
+        "grids": [
+          [
+            5,
+            6
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            14,
+            16
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ],
+          [
+            48,
+            54
+          ],
+          [
+            56,
+            63
+          ],
+          [
+            64,
+            72
+          ],
+          [
+            80,
+            90
+          ],
+          [
+            96,
+            108
+          ],
+          [
+            112,
+            126
+          ]
+        ],
+        "language": "en",
+        "trials": 5,
+        "repetitions": 1,
+        "word_lengths": null,
+        "frequency_protocol": 1,
+        "directions": null,
+        "cells_per_word": null,
+        "word_count": null
+      },
+      "prompt": "Count occurrences of each distinct letter in the grid. Preserve accents. Return only JSON: {\"frequency\":{\"A\": integer, ...}}.",
+      "protocol": 1
+    },
+    "astra.low.search": {
+      "model": {
+        "id": "openai/gpt-6.3-astra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 8.0,
+        "output_usd_per_million": 40.0
+      },
+      "effort": "low",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            18,
+            12
+          ],
+          [
+            18,
+            20
+          ],
+          [
+            24,
+            27
+          ],
+          [
+            32,
+            36
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            40,
+            45
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    },
+    "astra.low.search-large": {
+      "model": {
+        "id": "openai/gpt-6.3-astra",
+        "width": 4096,
+        "detail": "original",
+        "input_usd_per_million": 8.0,
+        "output_usd_per_million": 40.0
+      },
+      "effort": "low",
+      "task": {
+        "type": "word_search",
+        "grids": [
+          [
+            48,
+            54
+          ]
+        ],
+        "language": "en",
+        "trials": 10,
+        "repetitions": 1,
+        "word_lengths": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "frequency_protocol": null,
+        "directions": "right_down",
+        "cells_per_word": 24,
+        "word_count": null
+      },
+      "prompt": "Find all hidden English words in the grid. Read horizontally from left to right or vertically from top to bottom only. Return only a JSON object with a single key \"words\" containing an array of distinct words. Preserve accents. If none are found, return {\"words\":[]}.",
+      "protocol": 1
+    }
+  }
+}
