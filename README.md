@@ -23,7 +23,9 @@ Read each pair of graphs left to right as grids get denser. The left graph avera
 
 **GPT-6.3 Astra at high effort found 95.3% of targets** across seven sizes (95% CI 94.7–95.9%). On the largest grids it found 91.9%, compared with 69.5% for GPT-6.2 Sol high. Astra high averaged 0.46 hallucinations per reply versus Sol high’s 0.09.
 
-Fourteen models, 28 model/effort combinations, seven sizes and ten puzzles per size: 1,960 trials ($92.65 in reported charges, plus unknown charges). Grids contain 9 to 108 targets. **Hall./reply** counts distinct guesses absent from the grid in the allowed directions. The 95 unusable replies scored zero for words found and were excluded from the hallucination average. These include [57 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 29 truncated Muse Glimmer high replies.
+Fourteen models, 28 model/effort combinations, seven sizes and ten puzzles per size: 1,960 trials ($92.65 in reported charges, plus unknown charges). Grids contain 9 to 108 targets. **Absent/reply** on the leaderboard (**Hall./reply** in the charts) is the average number of distinct hallucinated words per usable reply. Lower is better. It is a count, not a percentage. The 95 unusable replies scored zero for words found and were excluded from the hallucination average. These include [57 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 29 truncated Muse Glimmer high replies.
+
+For example, suppose **STONE** is planted and **STAR** is absent. A reply of `STONE, TONE, STAR, STAR` finds one target and makes **one hallucination**. `TONE` appears inside `STONE`, so it is neutral; `STAR` counts only once. Only left-to-right and top-to-bottom matches qualify. If another usable reply at that size has no hallucinations, the two average **0.50 absent words per reply**. We weight grid sizes equally. An empty list also scores zero hallucinations, so compare this number with the percentage of targets found.
 
 ![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
 
@@ -55,7 +57,7 @@ The **50/50 column is a secondary summary**: the mean of the two unrounded task 
 
 ## English, Russian and French
 
-Open **Languages** on the [leaderboard](https://epam-frontier-ai.github.io/word-search-bench/) to compare English, Russian and French side by side. The multilingual mean gives each language equal weight and averages both tasks within that language. It is shown only for profiles with all six scores. Dashes indicate unavailable results, not zeros.
+Open **Languages** on the [leaderboard](https://epam-frontier-ai.github.io/word-search-bench/) to compare English, Russian and French side by side. **Multi**, the default ranking, averages the three language scores, each weighted 50/50 between tasks. **Spread** is their population standard deviation in percentage points: lower means more consistent, not necessarily more accurate. For example, 80%, 70% and 60% give 70% Multi and 8.2 pp Spread. Both metrics require all six scores at the same effort. Dashes indicate unavailable results, not zeros.
 
 Across **12 models tested on both tasks in all three languages**, English had the highest average on both tasks. The gap was larger for word search: 12.5 percentage points over Russian and 16.4 over French. Each language contributes 3,480 trials to this comparison: 1,800 counting puzzles and 1,680 word searches. Select a score to see the full grid-by-grid results.
 

@@ -57,6 +57,7 @@ function withEnglishRoster(board, english) {
   return { ...board, rows: [...board.rows, ...missing] };
 }
 const comparisonGroups = ["Word search", "Letter counts", "50/50"];
+const formatSpread = (x) => (x == null ? "–" : `${(100 * x).toFixed(1)} pp`);
 function multilingual() {
   const maps = langs.map((code) => {
     const { count, search } = boards[code];
@@ -68,7 +69,12 @@ function multilingual() {
     langs.map((lang) => `${group} · ${languageNames[lang]}`),
   );
   const profiles = new Map(
-    [...boards.en.search.rows, ...boards.en.count.rows].map((r) => [key(r), r]),
+    langs
+      .flatMap((code) => [
+        ...boards[code].search.rows,
+        ...boards[code].count.rows,
+      ])
+      .map((r) => [key(r), r]),
   );
   const rows = Array.from(profiles, ([id, { name, effort, key, width }]) => {
     const entries = maps.map((pair) => pair.map((m) => m.get(id)));
@@ -76,6 +82,13 @@ function multilingual() {
     const means = entries.map(([s, c]) =>
       s?.score == null || c?.score == null ? null : (s.score + c.score) / 2,
     );
+    const average = (values) =>
+      values.reduce((a, b) => a + b, 0) / values.length;
+    const score = means.every((x) => x != null) ? average(means) : null;
+    const spread =
+      score == null
+        ? null
+        : Math.sqrt(average(means.map((x) => (x - score) ** 2)));
     const sum = (field) => samples.reduce((a, r) => a + r[field], 0);
     return {
       name,
@@ -87,9 +100,8 @@ function multilingual() {
         ...entries.map(([, c]) => c?.score ?? null),
         ...means,
       ],
-      score: means.every((x) => x != null)
-        ? means.reduce((a, b) => a + b, 0) / langs.length
-        : null,
+      score,
+      spread,
       n: sum("n"),
       bad: sum("bad"),
       reportedCost: sum("reportedCost"),
@@ -119,6 +131,7 @@ function details(r, grids) {
         : "Mean score",
     pct(r.score),
   );
+  if (task === "multi") line("Language spread (SD)", formatSpread(r.spread));
   if (single) line("95% interval", r.ci);
   if (task === "search")
     line(
@@ -171,6 +184,8 @@ function render() {
     ? multilingual()
     : withEnglishRoster(panel(data), panel(boards.en));
   $("#language").hidden = multi || langs.length < 2;
+  $("#search-help").hidden = task !== "search";
+  $("#multi-help").hidden = !multi;
   const rows = board.rows.filter(
     (r) => !$("#effort").value || r.effort === $("#effort").value,
   );
@@ -179,7 +194,7 @@ function render() {
   const measured = rows.filter((r) => !r.missing);
   $("#coverage-note").hidden = !multi && measured.length === rows.length;
   $("#coverage-note").textContent = multi
-    ? "Mean weights English, Russian and French equally, with a 50/50 split between tasks. A dash means no complete result, not zero. Trial totals and costs cover available data."
+    ? "The multilingual score and spread require both tasks in all three languages at the same effort. Dashes mean unavailable, not zero. Totals and costs include available trials."
     : "Dashes mark profiles without published results in this language. They are excluded from the totals.";
   const unranked = multi ? [] : measured.filter((r) => r.score == null);
   $("#ranking-note").hidden = !unranked.length;
@@ -218,10 +233,11 @@ function render() {
   const cols = [
     ["name", "Model"],
     ["effort", "Effort"],
-    ["score", both ? "50/50" : "Mean"],
+    ["score", multi ? "Multi" : both ? "50/50" : "Mean"],
   ];
   if (single) cols.push(["ci", "95% CI"]);
-  if (task === "search") cols.push(["hall", "Hall./reply"]);
+  if (multi) cols.push(["spread", "Spread"]);
+  if (task === "search") cols.push(["hall", "Absent/reply"]);
   board.grids.forEach((g, i) =>
     cols.push([i, multi ? langs[i % langs.length].toUpperCase() : g]),
   );
@@ -264,6 +280,14 @@ function render() {
     if (!both && !grid) th.rowSpan = 2;
     th.scope = "col";
     if (multi && grid) th.title = board.grids[k];
+    if (k === "spread")
+      th.title =
+        "Population standard deviation of the three 50/50 scores in percentage points. Lower is more consistent.";
+    if (multi && k === "score")
+      th.title = "Mean of the three language scores. Higher is better.";
+    if (k === "hall")
+      th.title =
+        "Hallucinations: average distinct words absent from the grid per usable reply. Lower is better.";
     if (k === "bad")
       th.title =
         "Unusable replies and failed trials / all trials · Sort by invalid count";
@@ -281,7 +305,7 @@ function render() {
       dir =
         sort === k
           ? -dir
-          : ["cost", "name", "effort", "bad", "hall"].includes(k)
+          : ["cost", "name", "effort", "bad", "hall", "spread"].includes(k)
             ? 1
             : -1;
       sort = k;
@@ -303,6 +327,7 @@ function render() {
               : "–";
       else if (k === "name")
         el(td, "button", r.name).onclick = () => details(r, board.grids);
+      else if (k === "spread") td.textContent = formatSpread(x);
       else if (k === "bad") td.textContent = `${x}/${r.n}`;
       else if (typeof k === "number" && x != null) {
         td.className = "heat";

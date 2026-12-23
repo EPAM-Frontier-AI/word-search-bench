@@ -73,6 +73,16 @@
         </select></label
       >
     </div>
+    <details class="metric-help" id="search-help">
+      <summary><b>Absent/reply</b> · Hallucinated words per usable reply. Lower is better. <span>Example</span></summary>
+      <p>Suppose the grid contains the target <b>STONE</b> but no <b>STAR</b>. A reply of <b>STONE, TONE, STAR, STAR</b> finds one target and adds <b>one hallucination</b>. TONE is visible inside STONE, so it is neutral. STAR is absent and counts only once. Only left-to-right and top-to-bottom matches count.</p>
+      <p>Two usable replies with one and zero hallucinations average <b>0.50 absent words per reply</b>, not 50% of guesses. We average within each grid size, then weight sizes equally. Unusable replies score zero for discovery but are excluded here. An empty list has zero hallucinations and finds nothing, so read this alongside Mean.</p>
+    </details>
+    <details class="metric-help" id="multi-help" hidden>
+      <summary><b>Multi</b> · Mean of EN, RU and FR. <b>Spread</b> · Lower means more consistent across languages. <span>Example</span></summary>
+      <p>Each language score weights word search and letter counts equally. Scores of 80%, 70% and 60% give <b>70% Multi</b> and <b>8.2 pp Spread</b>. Three scores of 70% have the same mean but zero spread.</p>
+      <p>Spread is the population standard deviation of the three unrounded language scores, in percentage points (pp). It measures consistency, not accuracy or statistical uncertainty. It does not change the default ranking.</p>
+    </details>
     <div
       class="scroll"
       tabindex="0"
@@ -109,7 +119,7 @@
       <p>
         <b>Word search.</b> Find hidden words left to right or top to bottom,
         without a list or target count. The score is the fraction of planted
-        words found. Hall./reply counts distinct guesses absent in both
+        words found. Absent/reply counts distinct guesses absent in both
         permitted directions per usable reply. Other real substrings are
         neutral.
       </p>
