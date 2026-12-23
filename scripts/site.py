@@ -94,11 +94,17 @@ def build(roots):
     return languages
 
 
-if __name__ == "__main__":
-    data = build(sorted(p.parent for p in CORPUS.glob("*/manifest.json")))
-    Path("docs/data.js").write_text(
+def write_data(data, path):
+    path.write_text(
         "const boards = "
         + json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2)
         + ";\n",
         encoding="utf8",
+    )
+
+
+if __name__ == "__main__":
+    write_data(
+        build(sorted(p.parent for p in CORPUS.glob("*/manifest.json"))),
+        Path("docs/data.js"),
     )

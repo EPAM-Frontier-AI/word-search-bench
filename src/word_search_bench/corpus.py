@@ -1,7 +1,7 @@
 """One versioned, append-only result format for live runs and Git exports."""
 
 import json
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 from tempfile import TemporaryDirectory
@@ -135,8 +135,14 @@ def published_jobs(root):
         with (root / f"{name}.jsonl").open(encoding="utf8") as f:
             rows = [score_terminal_failure(json.loads(line)) for line in f]
         t = job["task"]
-        if len(rows) != len(t["grids"]) * t["trials"] * t["repetitions"]:
-            raise ValueError(f"Incomplete published job: {name}")
+        expected = {
+            (h, w, repeat): t["trials"]
+            for h, w in t["grids"]
+            for repeat in range(1, t["repetitions"] + 1)
+        }
+        actual = Counter((r["rows"], r["cols"], r["repeat"]) for r in rows)
+        if actual != expected:
+            raise ValueError(f"Unexpected grid or repetition counts: {root.name}/{name}")
         yield name, job, rows
 
 
@@ -232,7 +238,7 @@ def leaderboard(roots, effort=None):
             "Effort",
             "Found" if search else "Exact",
             "95% CI",
-            *(["Hall./reply", "95% CI"] if search else []),
+            *(["Hall. rate", "Hall./reply", "95% CI"] if search else []),
             "Bad",
             "N",
             "USD",
@@ -253,6 +259,8 @@ def leaderboard(roots, effort=None):
                 ci,
             ]
             if search:
+                rate = hallucination_rate(panels, grids)
+                cells.append("–" if rate is None else f"{rate:.1%}")
                 hall, hci = estimate(panels, grids, "hallucinated")
                 cells.extend(["–" if hall is None else f"{hall:.2f}", hci])
             rows = [r for g in panels.values() for r in g]
@@ -274,7 +282,7 @@ def leaderboard(roots, effort=None):
         raise ValueError("No matching results")
     blocks.append(
         Text(
-            "– incomplete coverage or unresolved error. Bad = invalid or failed trials."
+            "– unavailable, including sizes with no guesses for Hall. rate. Bad = invalid or failed trials."
         )
     )
     return Group(*blocks)

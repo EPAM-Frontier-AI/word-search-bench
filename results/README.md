@@ -41,23 +41,17 @@ All 70 Sonnet 5.5 search replies were usable. For counting, 57 of 75 were unusab
 
 ## Static leaderboard
 
-Open `docs/index.html` directly or serve `docs/` with a static file server. Only `index.html`, `app.js`, `style.css` and `data.js` are needed. `uv run -m scripts.site` regenerates `data.js` using the same scoring code as the CLI, without trial payloads, images or credentials. Commit and push the refreshed data. On a supported plan, configure GitHub Pages to deploy from `main` → `/docs` once; each push then updates the site. The whole source folder will be served, including the study notes.
+Open `docs/index.html` directly or serve `docs/` with a static file server. Keep the directory intact for bundled fonts and the grid gallery. GitHub Pages deploys `main` → `/docs`. The site reads only aggregate data from `docs/data.js`. The trial corpus and chart images live under `results/`.
 
 ## Add another model
 
-1. Add its profile to [models.json](../jobs/models.json). Use `alias:high:frequency-v1` for the original counting protocol or `alias:high:search` for word discovery. The newer `frequency` prompt is a separate comparison.
-2. [Prepare and execute](../README.md) under a new run name. Never overwrite existing runs.
-3. Export the completed run, review the diff and commit it:
+Follow the [operations guide](../AGENTS.md#add-a-profile) to add, run and verify a profile. One complete English effort needs `frequency-v1`, `search` **and** `search-large`. Check that no trial has already been exported under another run name. After execution:
 
 ```sh
 uv run word-eval publish my-run
 uv run word-eval leaderboard
-uv run -m scripts.charts  # Refresh the README heatmaps
-uv run -m scripts.site    # Refresh the static leaderboard from published v1 results
-git add docs/data.js
-git add results/v1/my-run results/charts jobs/models.json
-git diff --cached --stat
-git commit -m 'Add my-run benchmark results'
+uv run -m scripts.refresh          # Validate coverage and regenerate data + charts
+uv run -m scripts.refresh --check  # Offline verification, no checkout writes
 ```
 
 `publish` writes local files only. `leaderboard` discovers all published runs. Pass run names to restrict the comparison. `watch ... --results` prefers a local run to its published copy and never counts both.
@@ -68,4 +62,4 @@ git commit -m 'Add my-run benchmark results'
 
 Only compatible prompts, languages and task settings pool. Within each model, effort and image profile, repetitions of the same grid are averaged first, then distinct puzzles and then grid sizes, equally weighted. The 95% intervals resample puzzles within grids. Scores are withheld if a model lacks a grid size or has an unresolved observation. For the original Inkling high-effort 14×16 trial (seed 104), the pre-retry provider failure is scored as zero on read. The archived record retains `points: null`, `outcome: provider_error`, 9,098 tokens and the reported $0.00. Pending and retrying trials remain unscored. Later `retry_exhausted` outcomes are recorded as zero after retries; 49 such outcomes in `large-01` affect Inkling. `+ ?` means some charges were unavailable.
 
-Word search reports target recall and the share of guesses hallucinated separately. The model details also show hallucinations per usable response. See [scoring rules](../docs/STUDY.md#scoring). No composite across tasks is implied.
+Word search reports target recall and the share of guesses hallucinated separately. The model details also show hallucinations per usable response. See [scoring rules](../docs/STUDY.md#scoring). The secondary 50/50 and Multi scores use Found and counting only. Live `watch --results` and `browse` show the absolute count labeled Hall./reply; `leaderboard` shows both the rate and count.

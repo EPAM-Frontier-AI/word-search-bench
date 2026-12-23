@@ -5,6 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 from scripts.grid_samples import DEST, RUNS
+from scripts.refresh import validate
 from scripts.site import CORPUS, board, build
 
 
@@ -18,6 +19,20 @@ class SiteTests(unittest.TestCase):
         )
         self.assertNotIn("raw_response", stored)
         self.assertNotIn("predicted", stored)
+
+    def test_refresh_rejects_incomplete_or_duplicated_profiles(self):
+        tasks = json.loads(Path("jobs/tasks.json").read_text())
+        data = json.loads(
+            Path("docs/data.js").read_text().split("=", 1)[1].strip().rstrip(";")
+        )
+        row = data["en"]["search"]["rows"][0]
+        for n in [60, 140]:
+            row["n"] = n
+            with self.assertRaisesRegex(ValueError, "expected 70"):
+                validate(data, tasks)
+        data["en"]["search"]["grids"].pop()
+        with self.assertRaisesRegex(ValueError, "grid coverage"):
+            validate(data, tasks)
 
     def test_gallery_matches_boards(self):
         sizes = json.loads(

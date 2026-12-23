@@ -1,8 +1,8 @@
 # Word Search Bench
 
-Around Christmas, a café gave me a word search to pass the time while I waited for my order. I tried it on ChatGPT and Claude, they did suprisingly well finding 10-12 words out of 16. Then I had plenty of questions - whats the limmit, how many letters in teh grid weould make the model struggle, what's the perception limits (the smallest cell size), comprehension (keeping in the head individul represenattions of letters) and reasoinining (processing those letters and finding words).
+Around Christmas, a café gave me a word search to pass the time while I waited for my order. I tried it on ChatGPT and Claude. They did surprisingly well, finding 10–12 words out of 16. How many more letters could I fit on the page before they started to struggle? Would they have trouble seeing the letters, keeping track of them, or spotting the words?
 
-I have created this eval, it reminds me of eye chart at the doctor’s office. But on an eye chart you only have to read a line. On a word search you have to scan the whole page, remember what you’ve seen and keep looking. That gave me two ways to test the same photograph:
+I built this benchmark to find out. It reminds me of the eye chart at the doctor’s office. But on an eye chart you only have to read a line. On a word search you have to scan the whole page, remember what you’ve seen and keep looking. That gave me two ways to test the same photograph:
 
 - **Letter frequency:** Count each letter. The score is the percentage of letters counted exactly right.
 - **Word search:** Find words left to right or top to bottom, without hints about their number or lengths. We report the percentage of targets found and the percentage of guesses absent from the grid.
@@ -67,7 +67,7 @@ Across **12 models tested on both tasks in all three languages**, English had th
 | Russian | [38.8%](results/charts/letter_frequency-ru-v1.png) | [23.0%](results/charts/word_search-ru-v1.png) |
 | French | [37.0%](results/charts/letter_frequency-fr-v1.png) | [19.1%](results/charts/word_search-fr-v1.png) |
 
-These averages weight the 24 shared model/effort profiles equally, reusing their English results. They exclude Helium (English only), Inkling (counting only) and Astra (medium/high in English, low in Russian and French). Unusable replies, including refusals, score zero. The puzzles are independent, and the alphabets, dictionaries and tokenization differ. These results do not isolate script recognition. [Comparison protocol](docs/STUDY.md#planned-language-comparison)
+These averages weight the 24 shared model/effort profiles equally, reusing their English results. They exclude Helium (English only), Inkling (counting only) and Astra (medium/high in English, low in Russian and French). Unusable replies, including refusals, score zero. The puzzles are independent, and the alphabets, dictionaries and tokenization differ. These results do not isolate script recognition. [Comparison protocol](docs/STUDY.md#language-comparison)
 
 ## Explore the data
 
@@ -80,17 +80,22 @@ uv run word-eval watch ensemble large-01 search-01 sol-en --results --once
 
 ## Run an evaluation
 
-Install [uv](https://docs.astral.sh/uv/) and Liberation Sans Bold. Put `OR_KEY=your_openrouter_key` in `.env`.
+Install [uv](https://docs.astral.sh/uv/) and Liberation Sans Bold. This example is a six-size pilot, not a full leaderboard submission. For a new model, the seven-size search protocol, recovery and publication, follow the [operations guide](AGENTS.md).
 
 ```sh
-uv sync
+uv sync --locked
+uv run word-eval plan search-pilot     # Two models, 120 requests
 uv run word-search-bench dictionaries  # Once, for word search only
-uv run word-eval plan search-pilot
 uv run word-eval prepare search-pilot demo
+```
+
+For paid inference, put `OR_KEY=your_openrouter_key` in an untracked `.env` file. The example budget is not a cost estimate or a guarantee of completion.
+
+```sh
 uv run word-eval execute demo --env .env --budget 5 --workers 2
 ```
 
-`plan` shows the request count. `prepare` generates the puzzles locally. **Only `execute` spends money**; `--budget` is the USD budget for this run. Repeat the same command to resume unsent requests. To resume just one model, add `--only-model anthropic/claude-sonnet-5.6` with the relevant OpenRouter ID. The budget still includes all jobs in the run.
+`plan` shows the request count. `prepare` generates the puzzles locally. **Only `execute` spends money**; `--budget` is the USD budget for this run. Repeat the same command to resume unsent requests after the worker stops. Reconcile any pending requests first. To resume just one model, add `--only-model anthropic/claude-sonnet-5.6` with the relevant OpenRouter ID. The budget still includes all jobs in the run.
 
 Use an ensemble like `search-pilot` or a single job like `flash1214:medium:search` (`model:effort:task`). Configure [models](jobs/models.json), [tasks](jobs/tasks.json) and [ensembles](jobs/ensembles.json) separately. `trials` generates different puzzles per grid size; `repetitions` repeats each puzzle.
 

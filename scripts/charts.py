@@ -328,9 +328,7 @@ def overview(counting, search):
     return im
 
 
-if __name__ == "__main__":
-    roots = sorted(p.parent for p in CORPUS.glob("*/manifest.json"))
-    output = Path("results/charts")
+def render(roots, output):
     output.mkdir(exist_ok=True)
     seen = set()
     pairs = {}
@@ -340,15 +338,6 @@ if __name__ == "__main__":
         if filename in seen:
             raise ValueError(f"Distinct settings would overwrite {filename}")
         seen.add(filename)
-        # Keep the shared six-size baseline comparable during the rolling extension.
-        if task["type"] == "word_search" and any(
-            (48, 54) not in p for p in models.values()
-        ):
-            models = {
-                key: {g: rows for g, rows in panels.items() if g != (48, 54)}
-                for key, panels in models.items()
-                if any(g != (48, 54) for g in panels)
-            }
         chart(
             models, task["type"] == "word_search", output / ("trends-" + filename)
         ).save(output / filename)
@@ -359,3 +348,9 @@ if __name__ == "__main__":
             overview(pair["letter_frequency"], pair["word_search"]).save(
                 output / f"overview-{lang}-v1.png"
             )
+
+
+if __name__ == "__main__":
+    render(
+        sorted(p.parent for p in CORPUS.glob("*/manifest.json")), Path("results/charts")
+    )
