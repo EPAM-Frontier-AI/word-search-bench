@@ -67,7 +67,7 @@ Across **12 models tested on both tasks in all three languages**, English had th
 | Russian | [38.8%](results/charts/letter_frequency-ru-v1.png) | [23.0%](results/charts/word_search-ru-v1.png) |
 | French | [37.0%](results/charts/letter_frequency-fr-v1.png) | [19.1%](results/charts/word_search-fr-v1.png) |
 
-These averages weight the 24 shared model/effort profiles equally, reusing their English results. They exclude English-only Astra and Helium, and counting-only Inkling. Unusable replies, including refusals, score zero. The puzzles are independent, and the alphabets, dictionaries and tokenization differ. These results do not isolate script recognition. [Comparison protocol](docs/STUDY.md#planned-language-comparison)
+These averages weight the 24 shared model/effort profiles equally, reusing their English results. They exclude Helium (English only), Inkling (counting only) and Astra (medium/high in English, low in Russian and French). Unusable replies, including refusals, score zero. The puzzles are independent, and the alphabets, dictionaries and tokenization differ. These results do not isolate script recognition. [Comparison protocol](docs/STUDY.md#planned-language-comparison)
 
 ## Explore the data
 
