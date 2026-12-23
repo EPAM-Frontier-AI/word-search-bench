@@ -5,7 +5,13 @@ from pathlib import Path
 from statistics import mean, median
 
 from scripts.charts import NAMES, PALETTE
-from word_search_bench.corpus import CORPUS, estimate, merge, samples
+from word_search_bench.corpus import (
+    CORPUS,
+    estimate,
+    hallucination_rate,
+    merge,
+    samples,
+)
 
 
 def board(models, grids, search):
@@ -62,6 +68,7 @@ def board(models, grids, search):
             else None,
         }
         if search:
+            item["hallRate"] = hallucination_rate(panels, grids)
             item["hall"], item["hallCI"] = estimate(panels, grids, "hallucinated")
         items.append(item)
     return {

@@ -40,6 +40,31 @@ class SiteTests(unittest.TestCase):
                         self.assertEqual(image.size, (1536, 1152))
                         image.verify()
 
+    def test_hallucination_rate(self):
+        from word_search_bench.corpus import hallucination_rate
+
+        def reply(words, absent):
+            return {
+                "status": "ok",
+                "points": 0,
+                "predicted": words,
+                "hallucinated": absent,
+            }
+
+        grids = [(1, 1), (2, 2)]
+        panels = {
+            grids[0]: [
+                reply(["STONE", "TONE", "STAR", "STAR"], ["STAR"]),
+                reply(["STONE"], []),
+                reply([], []),
+                {"status": "invalid", "points": 0},
+            ],
+            grids[1]: [reply(["STAR"], ["STAR"])],
+        }
+        self.assertEqual(hallucination_rate(panels, grids), (1 / 4 + 1) / 2)
+        panels[grids[1]] = [reply([], [])]
+        self.assertIsNone(hallucination_rate(panels, grids))
+
     def test_metrics_and_missing_grid(self):
         rows = [
             {
@@ -47,6 +72,7 @@ class SiteTests(unittest.TestCase):
                 "points": 1,
                 "usd": 0.5,
                 "status": "ok",
+                "predicted": ["A", "FOO"],
                 "hallucinated": ["FOO"],
             },
             {"grid": ["B"], "points": 0, "usd": None, "status": "invalid"},
@@ -55,6 +81,7 @@ class SiteTests(unittest.TestCase):
         full = board(models, [(1, 1)], True)["rows"][0]
         self.assertEqual(full["score"], 0.5)
         self.assertEqual(full["hall"], 1)
+        self.assertEqual(full["hallRate"], 0.5)
         self.assertEqual(full["bad"], 1)
         self.assertEqual(full["answeredScore"], 1)
         self.assertIsNone(full["cost"])

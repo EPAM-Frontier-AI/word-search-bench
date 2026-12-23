@@ -73,16 +73,6 @@
         </select></label
       >
     </div>
-    <details class="metric-help" id="search-help">
-      <summary><b>Absent/reply</b> · Hallucinated words per usable reply. Lower is better. <span>Example</span></summary>
-      <p>Suppose the grid contains the target <b>STONE</b> but no <b>STAR</b>. A reply of <b>STONE, TONE, STAR, STAR</b> finds one target and adds <b>one hallucination</b>. TONE is visible inside STONE, so it is neutral. STAR is absent and counts only once. Only left-to-right and top-to-bottom matches count.</p>
-      <p>Two usable replies with one and zero hallucinations average <b>0.50 absent words per reply</b>, not 50% of guesses. We average within each grid size, then weight sizes equally. Unusable replies score zero for discovery but are excluded here. An empty list has zero hallucinations and finds nothing, so read this alongside Mean.</p>
-    </details>
-    <details class="metric-help" id="multi-help" hidden>
-      <summary><b>Multi</b> · Mean of EN, RU and FR. <b>Spread</b> · Lower means more consistent across languages. <span>Example</span></summary>
-      <p>Each language score weights word search and letter counts equally. Scores of 80%, 70% and 60% give <b>70% Multi</b> and <b>8.2 pp Spread</b>. Three scores of 70% have the same mean but zero spread.</p>
-      <p>Spread is the population standard deviation of the three unrounded language scores, in percentage points (pp). It measures consistency, not accuracy or statistical uncertainty. It does not change the default ranking.</p>
-    </details>
     <div
       class="scroll"
       tabindex="0"
@@ -117,11 +107,13 @@
         letters get smaller. Unlike an eye chart, there’s also more to remember.
       </p>
       <p>
-        <b>Word search.</b> Find hidden words left to right or top to bottom,
-        without a list or target count. The score is the fraction of planted
-        words found. Absent/reply counts distinct guesses absent in both
-        permitted directions per usable reply. Other real substrings are
-        neutral.
+        <b>Found ↑</b> is the percentage of planted words the model finds without a word list or target count. <b>Hallucinated ↓</b> is the percentage of its guesses absent from the grid. These percentages use different denominators and need not add to 100%.
+      </p>
+      <p>
+        Suppose <b>STONE</b> is planted and <b>STAR</b> is absent. A reply of <b>STONE, TONE, STAR, STAR</b> finds one target. TONE is visible inside STONE, so it counts as a guess but neither a hit nor a hallucination. STAR counts once. That makes <b>1 of 3 guesses hallucinated (33.3%)</b>. Only left-to-right and top-to-bottom matches qualify.
+      </p>
+      <p>
+        We count each distinct word once per reply, pool guesses within each grid size, then average the seven rates equally. Empty and unusable replies score zero for Found but contribute no guesses. If any size has no guesses, the rate is unavailable (–). Select a model for the absolute count per usable reply, where an empty list counts as zero.
       </p>
       <p>
         <b>Letter counts.</b> Count every distinct letter. The score is the
@@ -129,7 +121,10 @@
         any extra categories predicted.
       </p>
       <p>
-        Average repetitions within each puzzle, puzzles within each grid size,
+        <b>Multi ↑</b> averages the English, Russian and French 50/50 scores at the same effort. <b>Spread ↓</b> is their population standard deviation in percentage points (pp). Scores of 80%, 70% and 60% give 70% Multi and 8.2 pp Spread. Three scores of 70% give the same mean and zero spread. Lower spread means greater consistency, not higher accuracy. Both require all six task scores.
+      </p>
+      <p>
+        For Found and letter counting, average repetitions within each puzzle, puzzles within each grid size,
         then weight grid sizes equally. The 95% intervals use 10,000 bootstrap
         draws within sizes. Unusable replies and exhausted retries count as
         zero. A dash means unavailable or incomplete, not zero. Cost is total

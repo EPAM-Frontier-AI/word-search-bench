@@ -7,7 +7,13 @@ from statistics import mean
 
 from PIL import Image, ImageDraw, ImageFont
 
-from word_search_bench.corpus import CORPUS, estimate, merge, samples
+from word_search_bench.corpus import (
+    CORPUS,
+    estimate,
+    hallucination_rate,
+    merge,
+    samples,
+)
 
 NAMES = {
     "gpt-4.1": "GPT-4.1",
@@ -78,7 +84,7 @@ def chart(models, search, trend_path=None):
         rows = [r for group in panels.values() for r in group]
         spent = sum(r["usd"] or 0 for r in rows)
         incomplete = any(r["unknown_cost"] or r["usd"] is None for r in rows)
-        extra = estimate(panels, grids, "hallucinated")[0] if search else None
+        extra = hallucination_rate(panels, grids) if search else None
         cells = []
         for grid in grids:
             group = panels.get(grid, [])
@@ -143,7 +149,7 @@ def chart(models, search, trend_path=None):
     ]:
         label(end + dx, 96, heading, 18, True, MUTED)
     if search:
-        label(end + 259, 96, "Hall./reply", 17, True, MUTED)
+        label(end + 259, 96, "Hall. rate", 17, True, MUTED)
     colors = PALETTE["search" if search else "count"]
     for idx, (score, model, effort, ci, extra, cells, usd, bad) in enumerate(ranked):
         y = 155 + 44 * idx
@@ -169,11 +175,11 @@ def chart(models, search, trend_path=None):
         label(end + 42, y, "–" if score is None else f"{score * 100:.1f}", 21, True)
         label(end + 145, y, ci.replace("%", ""), 18, False, MUTED)
         if search:
-            label(end + 259, y, "–" if extra is None else f"{extra:.2f}")
+            label(end + 259, y, "–" if extra is None else f"{extra:.1%}")
         label(width - 124, y, str(bad), 18)
         label(width - 48, y, usd, 18)
     note = (
-        "Hall./reply = absent words per usable reply."
+        "Hall. rate = share of guesses absent from the grid."
         if search
         else "Dash = incomplete coverage. + = cost partly unknown."
     )

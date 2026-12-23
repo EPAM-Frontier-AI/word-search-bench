@@ -182,6 +182,23 @@ def samples(rows, metric="points"):
     return out
 
 
+def hallucination_rate(panels, grids):
+    """Pool distinct guesses per reply within sizes, then weight sizes equally."""
+    rates = []
+    for grid in grids:
+        absent = guesses = 0
+        for row in panels.get(grid, []):
+            if row["points"] is None:
+                return None
+            if row["status"] == "ok":
+                absent += len(set(row["hallucinated"]))
+                guesses += len(set(row["predicted"]))
+        if not guesses:
+            return None
+        rates.append(absent / guesses)
+    return mean(rates) if rates else None
+
+
 def estimate(panels, grids, metric="points"):
     rng = np.random.default_rng(42)
     means = []

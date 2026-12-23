@@ -5,7 +5,7 @@ Around Christmas, a café gave me a word search to pass the time while I waited 
 I have created this eval, it reminds me of eye chart at the doctor’s office. But on an eye chart you only have to read a line. On a word search you have to scan the whole page, remember what you’ve seen and keep looking. That gave me two ways to test the same photograph:
 
 - **Letter frequency:** Count each letter. The score is the percentage of letters counted exactly right.
-- **Word search:** Find words left to right or top to bottom, without hints about their number or lengths. We report the percentage found and hallucinated words per usable reply.
+- **Word search:** Find words left to right or top to bottom, without hints about their number or lengths. We report the percentage of targets found and the percentage of guesses absent from the grid.
 
 [![Two benchmark examples: all six occurrences of F highlighted on the left; WOBBLY, OPAQUE and FIND highlighted on the right.](assets/samples/tasks.jpg)](assets/samples/README.md)
 
@@ -21,15 +21,15 @@ Read each pair of graphs left to right as grids get denser. The left graph avera
 
 ### Word search
 
-**GPT-6.3 Astra at high effort found 95.3% of targets** across seven sizes (95% CI 94.7–95.9%). On the largest grids it found 91.9%, compared with 69.5% for GPT-6.2 Sol high. Astra high averaged 0.46 hallucinations per reply versus Sol high’s 0.09.
+**GPT-6.3 Astra at high effort found 95.3% of targets** across seven sizes (95% CI 94.7–95.9%). On the largest grids it found 91.9%, compared with 69.5% for GPT-6.2 Sol high. Astra high hallucinated 0.7% of guesses versus Sol high’s 0.2%, averaging grid sizes equally.
 
-Fourteen models, 28 model/effort combinations, seven sizes and ten puzzles per size: 1,960 trials ($92.65 in reported charges, plus unknown charges). Grids contain 9 to 108 targets. **Absent/reply** on the leaderboard (**Hall./reply** in the charts) is the average number of distinct hallucinated words per usable reply. Lower is better. It is a count, not a percentage. The 95 unusable replies scored zero for words found and were excluded from the hallucination average. These include [57 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 29 truncated Muse Glimmer high replies.
+Fourteen models, 28 model/effort combinations, seven sizes and ten puzzles per size: 1,960 trials ($92.65 in reported charges, plus unknown charges). Grids contain 9 to 108 targets. **Hallucinated** measures the share of guesses absent from the grid. Lower is better. It is not the complement of **Found**, which measures the share of planted targets recovered. The 95 unusable replies scored zero for words found and were excluded from the hallucination average. These include [57 Sonnet 5.6 refusals](results/README.md#sonnet-56-audit) attributed to Claude’s cryptanalysis classifier and 29 truncated Muse Glimmer high replies.
 
-For example, suppose **STONE** is planted and **STAR** is absent. A reply of `STONE, TONE, STAR, STAR` finds one target and makes **one hallucination**. `TONE` appears inside `STONE`, so it is neutral; `STAR` counts only once. Only left-to-right and top-to-bottom matches qualify. If another usable reply at that size has no hallucinations, the two average **0.50 absent words per reply**. We weight grid sizes equally. An empty list also scores zero hallucinations, so compare this number with the percentage of targets found.
+For example, suppose **STONE** is planted and **STAR** is absent. A reply of `STONE, TONE, STAR, STAR` finds one target and makes **one hallucination**. `TONE` appears inside `STONE`, so it is neutral; `STAR` counts only once. Only left-to-right and top-to-bottom matches qualify. That is **1 of 3 distinct guesses, or 33.3% hallucinated**. We pool guesses within each grid size and average the seven rates equally. Empty lists contribute no guesses. If any size has no guesses, the rate is unavailable (–). Model details retain the absolute count per usable reply.
 
 ![Word search by grid size: model average and the overall leader](results/charts/trends-word_search-en-v1.png)
 
-![Word-search recall by grid size, hallucinations per reply and cost](results/charts/word_search-en-v1.png)
+![Word-search recall by grid size, hallucination rate and cost](results/charts/word_search-en-v1.png)
 
 **48×54 extension:** Gemini Helium high found 51.5% of the 108 targets per puzzle, compared with 41.3% at medium effort. All profiles now cover seven grids. Astra high scored 95.9% on the original six sizes and 95.3% across all seven.
 

@@ -201,25 +201,6 @@ body[data-task="multi"] td:nth-child(8),
 body[data-task="multi"] td:nth-child(11) {
   border-left: 4px solid white;
 }
-.metric-help {
-  font-size: 14px;
-  color: var(--muted);
-  margin: 0 0 14px;
-  line-height: 1.5;
-}
-.metric-help summary {
-  font-weight: 400;
-}
-.metric-help b {
-  color: var(--ink);
-}
-.metric-help span {
-  color: var(--accent);
-  text-decoration: underline;
-}
-.metric-help p {
-  max-width: 84ch;
-}
 #coverage-note {
   font-size: 14px;
   color: var(--muted);
@@ -435,9 +416,8 @@ dd {
   table {
     font-size: 12px;
   }
-  body:is([data-task="search"], [data-task="count"])
-    tr:not(.sizes)
-    > :nth-child(4) {
+  body[data-task="search"] tr:not(.sizes) > :nth-child(5),
+  body[data-task="count"] tr:not(.sizes) > :nth-child(4) {
     display: none;
   }
   .scroll {

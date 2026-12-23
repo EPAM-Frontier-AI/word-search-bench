@@ -133,11 +133,13 @@ function details(r, grids) {
   );
   if (task === "multi") line("Language spread (SD)", formatSpread(r.spread));
   if (single) line("95% interval", r.ci);
-  if (task === "search")
+  if (task === "search") {
+    line("Hallucinated guesses", pct(r.hallRate));
     line(
       "Hallucinations / reply",
       r.hall == null ? "–" : `${r.hall.toFixed(2)} (${r.hallCI})`,
     );
+  }
   line("Unusable replies", `${r.bad} / ${r.n}`);
   if (single && r.bad) {
     if (r.filtered) line("Provider filtered", r.filtered);
@@ -184,8 +186,6 @@ function render() {
     ? multilingual()
     : withEnglishRoster(panel(data), panel(boards.en));
   $("#language").hidden = multi || langs.length < 2;
-  $("#search-help").hidden = task !== "search";
-  $("#multi-help").hidden = !multi;
   const rows = board.rows.filter(
     (r) => !$("#effort").value || r.effort === $("#effort").value,
   );
@@ -216,7 +216,7 @@ function render() {
   $("#stats").textContent =
     `${new Set(measured.map((r) => r.key[0])).size} models  ·  ${fmt(rows.reduce((n, r) => n + r.n, 0))} trials`;
   $("#metric").textContent = {
-    search: "Hidden words found · Hallucinations per usable reply ↓",
+    search: "Found ↑ · Hallucinated ↓",
     count: "Letter categories counted exactly right",
     both: "Secondary view · Equal weight per task, complete profiles only",
     multi: "Equal weight per language · Complete profiles only",
@@ -233,11 +233,14 @@ function render() {
   const cols = [
     ["name", "Model"],
     ["effort", "Effort"],
-    ["score", multi ? "Multi" : both ? "50/50" : "Mean"],
+    [
+      "score",
+      multi ? "Multi" : both ? "50/50" : task === "search" ? "Found" : "Mean",
+    ],
   ];
-  if (single) cols.push(["ci", "95% CI"]);
+  if (task === "search") cols.push(["hallRate", "Hallucinated"]);
+  if (single) cols.push(["ci", task === "search" ? "Found 95% CI" : "95% CI"]);
   if (multi) cols.push(["spread", "Spread"]);
-  if (task === "search") cols.push(["hall", "Absent/reply"]);
   board.grids.forEach((g, i) =>
     cols.push([i, multi ? langs[i % langs.length].toUpperCase() : g]),
   );
@@ -285,9 +288,9 @@ function render() {
         "Population standard deviation of the three 50/50 scores in percentage points. Lower is more consistent.";
     if (multi && k === "score")
       th.title = "Mean of the three language scores. Higher is better.";
-    if (k === "hall")
+    if (k === "hallRate")
       th.title =
-        "Hallucinations: average distinct words absent from the grid per usable reply. Lower is better.";
+        "Share of guesses absent from the grid, averaged across sizes. Lower is better.";
     if (k === "bad")
       th.title =
         "Unusable replies and failed trials / all trials · Sort by invalid count";
@@ -305,7 +308,7 @@ function render() {
       dir =
         sort === k
           ? -dir
-          : ["cost", "name", "effort", "bad", "hall", "spread"].includes(k)
+          : ["cost", "name", "effort", "bad", "hallRate", "spread"].includes(k)
             ? 1
             : -1;
       sort = k;
@@ -343,13 +346,11 @@ function render() {
         if (level >= 6) td.style.color = "white";
       } else
         td.textContent =
-          k === "score"
+          k === "score" || k === "hallRate"
             ? pct(x)
             : k === "cost"
               ? costLabel(r)
-              : k === "hall"
-                ? (x?.toFixed(2) ?? "–")
-                : (x ?? "–");
+              : (x ?? "–");
     }
   }
 }
