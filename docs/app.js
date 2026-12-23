@@ -6,10 +6,10 @@ const fmt = (x) => (x == null ? "–" : x.toLocaleString("en-US"));
 const costLabel = (r) => usd(r.reportedCost);
 const key = (r) => JSON.stringify(r.key);
 const add = (a, b) => (a == null || b == null ? null : a + b);
-let task = "search",
+const langs = ["en", "ru", "fr"].filter((code) => boards[code]);
+let task = langs.length === 3 ? "multi" : "search",
   sort = "score",
   dir = -1;
-const langs = ["en", "ru", "fr"].filter((code) => boards[code]);
 const languageNames = { en: "English", ru: "Russian", fr: "French" };
 for (const code of langs) $("#lang").add(new Option(languageNames[code], code));
 $("#language").hidden = langs.length < 2;

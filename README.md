@@ -57,7 +57,7 @@ The **50/50 column is a secondary summary**: the mean of the two unrounded task 
 
 ## English, Russian and French
 
-Open **Languages** on the [leaderboard](https://epam-frontier-ai.github.io/word-search-bench/) to compare English, Russian and French side by side. **Multi**, the default ranking, averages the three language scores, each weighted 50/50 between tasks. **Spread** is their population standard deviation in percentage points: lower means more consistent, not necessarily more accurate. For example, 80%, 70% and 60% give 70% Multi and 8.2 pp Spread. Both metrics require all six scores at the same effort. Dashes indicate unavailable results, not zeros.
+The [leaderboard](https://epam-frontier-ai.github.io/word-search-bench/) opens on **Overall**, comparing English, Russian and French side by side. **Multi**, the default ranking, averages the three language scores, each weighted 50/50 between tasks. **Spread** is their population standard deviation in percentage points: lower means more consistent, not necessarily more accurate. For example, 80%, 70% and 60% give 70% Multi and 8.2 pp Spread. Both metrics require all six scores at the same effort. Dashes indicate unavailable results, not zeros.
 
 Across **13 models tested on both tasks in all three languages**, English had the highest average on both tasks. The gap was larger for word search: 13.2 percentage points over Russian and 18.1 over French. Each language contributes 3,770 trials to this comparison: 1,950 counting puzzles and 1,820 word searches. Select a score to see the full grid-by-grid results.
 

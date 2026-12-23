@@ -10,7 +10,16 @@
     <a href="https://github.com/EPAM-Frontier-AI/word-search-bench">GitHub ↗</a>
   </header>
   <main>
-    <nav aria-label="Task">
+    <nav aria-label="Leaderboard view">
+      <button data-task="multi">
+        <svg viewBox="0 0 64 48" aria-hidden="true">
+          <rect x="0" y="0" width="59" height="14" rx="7" />
+          <rect x="0" y="17" width="42" height="14" rx="7" />
+          <rect x="0" y="34" width="50" height="14" rx="7" />
+          <text x="5" y="12">EN</text><text x="5" y="29">RU</text><text x="5" y="46">FR</text>
+        </svg>
+        <span>Overall<small>Both tasks across EN, RU and FR</small></span>
+      </button>
       <button data-task="search">
         <svg viewBox="0 0 64 48" aria-hidden="true">
           <rect x="0" y="16" width="63" height="16" rx="8" />
@@ -44,16 +53,7 @@
             stroke="#bc462c"
             stroke-width="7"
           /></svg
-        ><span>Both tasks<small>Equal weight per task</small></span>
-      </button>
-      <button data-task="multi">
-        <svg viewBox="0 0 64 48" aria-hidden="true">
-          <rect x="0" y="0" width="59" height="14" rx="7" />
-          <rect x="0" y="17" width="42" height="14" rx="7" />
-          <rect x="0" y="34" width="50" height="14" rx="7" />
-          <text x="5" y="12">EN</text><text x="5" y="29">RU</text><text x="5" y="46">FR</text>
-        </svg>
-        <span>Languages<small>Compare EN, RU and FR</small></span>
+        ><span>Both tasks<small>50/50 for one language</small></span>
       </button>
     </nav>
     <div class="controls">
