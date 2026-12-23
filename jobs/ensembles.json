@@ -10,6 +10,8 @@
   "multilingual-core": ["russian-core", "french-core"],
   "flash-ru-fr": [{"models": ["flash"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],
   "multilingual-next": ["terra-ru-fr", "sol-ru-fr", "gpt41-ru-fr", "glimmer-ru-fr", "sonnet55-ru-fr", "sonnet56-ru-fr", "inkling-ru-fr"],
+  "astra-medium-ru-fr": [{"models": ["astra"], "efforts": ["medium"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],
+  "astra-low-en": [{"models": ["astra"], "efforts": ["low"], "tasks": ["frequency-v1", "search", "search-large"]}],
   "astra-low-ru-fr": [{"models": ["astra"], "efforts": ["low"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],
   "terra-ru-fr": [{"models": ["terra"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],
   "sol-ru-fr": [{"models": ["sol"], "efforts": ["medium", "high"], "tasks": ["frequency-ru-v1", "search-ru", "search-large-ru", "frequency-fr-v1", "search-fr", "search-large-fr"]}],

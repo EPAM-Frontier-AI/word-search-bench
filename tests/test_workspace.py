@@ -131,6 +131,29 @@ class LibraryTests(unittest.TestCase):
                 sum(job.adapter().total for job in jobs.values()), expected
             )
 
+    def test_astra_language_extensions(self):
+        for selector, effort, languages in [
+            ("astra-low-en", "low", {"en"}),
+            ("astra-low-ru-fr", "low", {"ru", "fr"}),
+            ("astra-medium-ru-fr", "medium", {"ru", "fr"}),
+        ]:
+            jobs = self.catalog.resolve(selector)
+            self.assertEqual({job.task.language for job in jobs.values()}, languages)
+            for language in languages:
+                suffix = "" if language == "en" else f"-{language}"
+                self.assertEqual(
+                    {
+                        key: job.adapter().total
+                        for key, job in jobs.items()
+                        if job.task.language == language
+                    },
+                    {
+                        f"astra:{effort}:frequency{suffix}-v1": 75,
+                        f"astra:{effort}:search{suffix}": 60,
+                        f"astra:{effort}:search-large{suffix}": 10,
+                    },
+                )
+
     def test_multilingual_expansion(self):
         jobs = self.catalog.resolve("multilingual-next")
         self.assertEqual(sum(job.adapter().total for job in jobs.values()), 3780)
